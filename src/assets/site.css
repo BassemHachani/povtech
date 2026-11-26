@@ -205,3 +205,8 @@ html[lang="fr"] .l10n[data-l="fr"],html[lang="en"] .l10n[data-l="en"],html[lang=
 .page-cover img{width:100%;height:auto;border-radius:16px;display:block}
 .page-body{padding-top:0;padding-bottom:0}
 .empty{color:var(--muted)}
+.prose table{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:15px}
+.prose th,.prose td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start}
+.prose th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.prose td:last-child,.prose th:last-child{text-align:end;white-space:nowrap}
+html[dir="rtl"] .prose th{letter-spacing:normal}
