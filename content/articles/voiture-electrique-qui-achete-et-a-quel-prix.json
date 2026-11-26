@@ -1,0 +1,24 @@
+{
+  "title": "Voiture électrique : qui achète, et à quel prix ?",
+  "status": "upcoming",
+  "date": "2027-01-12",
+  "vertical": "auto",
+  "kind": "Enquête",
+  "author": "Bassem Hachani",
+  "image": "",
+  "image_alt": "",
+  "video": "",
+  "video_format": "16:9",
+  "summary": "Prix, recharge, entretien : le point avec des conducteurs et des professionnels.",
+  "body": "",
+  "en": {
+    "title": "Electric cars: who is buying, and at what price?",
+    "summary": "Prices, charging and servicing, with drivers and professionals.",
+    "body": ""
+  },
+  "ar": {
+    "title": "السيارة الكهربائية: من يشتري وبأي سعر؟",
+    "summary": "الأسعار والشحن والصيانة، مع سائقين ومهنيين.",
+    "body": ""
+  }
+}

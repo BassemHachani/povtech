@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "label_fr": "Médias",
+      "label_en": "Media",
+      "label_ar": "ميديا",
+      "link": "media.html"
+    },
+    {
+      "label_fr": "Studio",
+      "label_en": "Studio",
+      "label_ar": "الاستوديو",
+      "link": "studio.html"
+    },
+    {
+      "label_fr": "Contenus",
+      "label_en": "Content",
+      "label_ar": "المحتوى",
+      "link": "",
+      "children": [
+        {
+          "label_fr": "Actualités",
+          "label_en": "News",
+          "label_ar": "الأخبار",
+          "link": "actualites.html"
+        },
+        {
+          "label_fr": "Épisodes",
+          "label_en": "Episodes",
+          "label_ar": "الحلقات",
+          "link": "episodes.html"
+        },
+        {
+          "label_fr": "Galerie",
+          "label_en": "Gallery",
+          "label_ar": "معرض الصور",
+          "link": "gallery.html"
+        }
+      ]
+    },
+    {
+      "label_fr": "À propos",
+      "label_en": "About",
+      "label_ar": "من نحن",
+      "link": "#apropos"
+    },
+    {
+      "label_fr": "Contact",
+      "label_en": "Contact",
+      "label_ar": "اتصل بنا",
+      "link": "#contact"
+    }
+  ]
+}

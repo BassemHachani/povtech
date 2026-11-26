@@ -1,0 +1,365 @@
+// POV Tech site build: content/*.json + src/ -> _site/
+// Run: npm run build   (Netlify runs it on every change saved in the control panel)
+import fs from 'node:fs';
+import path from 'node:path';
+import { marked } from 'marked';
+
+const SRC = 'src', OUT = '_site', C = 'content';
+const SITE_URL = (process.env.URL || 'https://povtech.netlify.app').replace(/\/$/, '');
+const LANGS = ['fr', 'en', 'ar'];
+
+// ---------------------------------------------------------------- helpers
+const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const listJSON = dir => fs.existsSync(dir)
+  ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({ slug: f.replace(/\.json$/, ''), ...readJSON(path.join(dir, f)) }))
+  : [];
+const write = (rel, html) => { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, html); };
+
+/** Trilingual value: FR is the main field, EN/AR live in obj.en / obj.ar and fall back to FR. */
+const tri = (o, key) => { const fr = o?.[key] ?? ''; return { fr, en: o?.en?.[key] || fr, ar: o?.ar?.[key] || fr }; };
+const triLabel = it => ({ fr: it.label_fr || '', en: it.label_en || it.label_fr || '', ar: it.label_ar || it.label_fr || '' });
+const t3 = (fr, en, ar) => ({ fr, en, ar });
+/** Element whose text is switched by site.js */
+const T = (tag, t, attrs = '') => `<${tag}${attrs ? ' ' + attrs : ''} data-fr="${esc(t.fr)}" data-en="${esc(t.en)}" data-ar="${esc(t.ar)}">${esc(t.fr)}</${tag}>`;
+/** Long rich content: one block per language, shown by CSS from <html lang> */
+const blocks = (t, cls = '') => LANGS.map(l => `<div class="l10n ${cls}" data-l="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>${t[l]}</div>`).join('');
+const md = s => (s ? marked.parse(String(s)) : '');
+const fmtDate = d => {
+  if (!d) return t3('', '', '');
+  const dt = new Date(String(d).slice(0, 10) + 'T12:00:00Z');
+  if (isNaN(dt)) return t3('', '', '');
+  const f = loc => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(dt);
+  return t3(f('fr-FR'), f('en-GB'), f('ar-TN'));
+};
+const isExternal = l => /^(https?:|mailto:|tel:|\/)/.test(l);
+const imgSrc = (p, base) => (!p ? '' : isExternal(p) && !p.startsWith('/') ? p : base + p.replace(/^\//, ''));
+
+const site = readJSON(`${C}/settings/site.json`);
+const menu = readJSON(`${C}/settings/menu.json`).items || [];
+const articles = listJSON(`${C}/articles`).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const episodes = listJSON(`${C}/episodes`).filter(e => e.status !== 'draft').sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const RESERVED = new Set(['index', 'media', 'studio', 'gallery', 'actualites', 'episodes', 'mentions-legales', 'merci', 'admin', 'articles', 'assets']);
+const pages = listJSON(`${C}/pages`).filter(p => p.status !== 'draft').map(p => ({ ...p, file: (RESERVED.has(p.slug) ? p.slug + '-page' : p.slug) + '.html' }));
+const pageFileBySlug = Object.fromEntries(pages.map(p => [p.slug, p.file]));
+
+const VERTICALS = {
+  ai: t3('AI & DeepTech', 'AI & DeepTech', 'الذكاء الاصطناعي'),
+  fintech: t3('Fintech', 'Fintech', 'التكنولوجيا المالية'),
+  green: t3('GreenTech', 'GreenTech', 'التكنولوجيا الخضراء'),
+  mobility: t3('Mobilité intelligente', 'Smart Mobility', 'التنقل الذكي'),
+  auto: t3('Auto / New Tech', 'Auto / New Tech', 'السيارات والتقنيات الحديثة'),
+  other: t3('Tech', 'Tech', 'تكنولوجيا'),
+};
+const VERTICAL_ART = { ai: 'articles', fintech: 'shorts', green: 'reportages', mobility: 'shorts', auto: 'articles', other: 'articles' };
+const KINDS = {
+  'Article': t3('Article', 'Article', 'مقال'), 'Portrait': t3('Portrait', 'Profile', 'بورتريه'),
+  'Enquête': t3('Enquête', 'Feature', 'تحقيق'), 'Décryptage': t3('Décryptage', 'Explainer', 'شرح'),
+  'Reportage': t3('Reportage', 'Field report', 'ريبورتاج'), 'Vidéo courte': t3('Vidéo courte', 'Short video', 'فيديو قصير'),
+  'Interview': t3('Interview', 'Interview', 'مقابلة'), 'Podcast': t3('Podcast', 'Podcast', 'بودكاست'),
+};
+const SHOWS = {
+  'pov-talks': { name: t3('POV Talks', 'POV Talks', 'POV Talks'), art: 'podcast',
+    desc: t3('Conversations de 20 à 30 minutes avec des fondateurs, experts et créateurs.', '20–30 minute conversations with founders, experts and creators.', 'حوارات من 20 إلى 30 دقيقة مع مؤسسين وخبراء ومبدعين.'),
+    freq: t3('Mensuel', 'Monthly', 'شهري') },
+  '60-secondes': { name: t3('En 60 secondes', 'In 60 seconds', 'في 60 ثانية'), art: 'shorts',
+    desc: t3('Une notion tech expliquée simplement, en format vertical sous-titré.', 'One tech idea explained simply, in captioned vertical video.', 'فكرة تقنية واحدة بشرح مبسط، بفيديو عمودي مترجم.'),
+    freq: t3('Hebdomadaire', 'Weekly', 'أسبوعي') },
+  'terrain': { name: t3('Terrain', 'On the ground', 'من الميدان'), art: 'reportages',
+    desc: t3('Reportages courts au cœur des projets et des entreprises.', 'Short reports from inside projects and companies.', 'ريبورتاجات قصيرة من قلب المشاريع والشركات.'),
+    freq: t3('Mensuel', 'Monthly', 'شهري') },
+  'autre': { name: t3('Autre', 'Other', 'أخرى'), art: 'events', desc: t3('', '', ''), freq: t3('', '', '') },
+};
+const kindT = k => KINDS[k] || t3(k || '', k || '', k || '');
+
+// ---------------------------------------------------------------- video
+function parseVideo(url) {
+  if (!url) return null;
+  let m;
+  if ((m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/)))
+    return { kind: 'embed', embed: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1`, thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` };
+  if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/)))
+    return { kind: 'embed', embed: `https://player.vimeo.com/video/${m[1]}?autoplay=1${m[2] ? '&h=' + m[2] : ''}`, thumb: '' };
+  if (/\.(mp4|webm|mov|m4v)(\?|$)/i.test(url)) return { kind: 'file', src: url };
+  return { kind: 'link', href: url };
+}
+const PLAY = '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>';
+function player(url, format, thumb, label, base) {
+  const v = parseVideo(url);
+  if (!v) return '';
+  const ratio = format === '9:16' ? 'vertical' : 'wide';
+  const poster = thumb ? imgSrc(thumb, base) : (v.thumb || '');
+  const img = poster ? `<img src="${esc(poster)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
+  if (v.kind === 'file') return `<div class="player ${ratio}"><video controls preload="none" playsinline${poster ? ` poster="${esc(poster)}"` : ''} src="${esc(v.src)}"></video></div>`;
+  if (v.kind === 'link') return `<a class="player ${ratio} facade" href="${esc(v.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}">${img}${PLAY}</a>`;
+  return `<div class="player ${ratio}"><button type="button" class="facade" data-embed="${esc(v.embed)}" aria-label="${esc(label)}">${img}${PLAY}</button></div>`;
+}
+
+// ---------------------------------------------------------------- shared chrome
+const resolveLink = (it, base, onIndex) => {
+  if (it.page) return base + (pageFileBySlug[it.page] || it.page + '.html');
+  const l = (it.link || '').trim();
+  if (!l) return '';
+  if (isExternal(l)) return l;
+  if (l.startsWith('#')) return onIndex ? l : base + 'index.html' + l;
+  return base + l;
+};
+const CHEVRON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function navHTML(current, base, onIndex) {
+  const linkAttrs = (href, curFile) => {
+    const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+    const cur = curFile && current && href.replace(base, '') === current ? ' aria-current="page"' : '';
+    return `href="${esc(href)}"${ext}${cur}`;
+  };
+  const items = menu.map((it, i) => {
+    const kids = (it.children || []).filter(k => k.label_fr);
+    const href = resolveLink(it, base, onIndex);
+    if (!kids.length) return href ? T('a', triLabel(it), linkAttrs(href, true)) : '';
+    const sub = (href ? [it] : []).concat(kids).map(k => {
+      const h = resolveLink(k, base, onIndex);
+      return h ? T('a', triLabel(k), linkAttrs(h, true)) : '';
+    }).join('');
+    const active = kids.some(k => resolveLink(k, base, onIndex).replace(base, '') === current) ? ' is-current' : '';
+    const lab = triLabel(it);
+    return `<div class="nav-item has-sub${active}"><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-${i}">${T('span', lab)}${CHEVRON}</button><div class="sub" id="sub-${i}">${sub}</div></div>`;
+  }).join('');
+  return `<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-fr-label="Ouvrir le menu" data-en-label="Open menu" data-ar-label="فتح القائمة"><span></span><span></span><span></span></button>`
+    + `<nav class="nav-links" id="site-nav" aria-label="Navigation" data-fr-label="Navigation" data-en-label="Navigation" data-ar-label="التنقل">${items}</nav>`;
+}
+
+function footerHTML(base, onIndex) {
+  const flat = [];
+  for (const it of menu) {
+    if (it.children?.length) for (const k of it.children) flat.push(k); else flat.push(it);
+  }
+  const pageLinks = [T('a', t3('Accueil', 'Home', 'الرئيسية'), `href="${base}index.html"`)].concat(
+    flat.filter(it => (it.page || (it.link && !it.link.startsWith('#') && !/^https?:/.test(it.link))))
+      .map(it => T('a', triLabel(it), `href="${esc(resolveLink(it, base, onIndex))}"`))).join('');
+  const socials = (site.socials || []).filter(s => s.url && s.name);
+  const social = socials.length ? `<div class="footer-social">${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`).join('')}</div>` : '';
+  const line = t3(site.footer_line_fr || '', site.footer_line_en || site.footer_line_fr || '', site.footer_line_ar || site.footer_line_fr || '');
+  return `<footer><div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">POV <span>Tech</span></div>
+        <nav class="footer-pages" aria-label="Pages">${pageLinks}</nav>
+        ${line.fr ? T('div', line, 'class="footer-meta" style="text-align:start;margin-top:5px"') : ''}
+        ${social}
+      </div>
+      <div class="footer-meta"><a href="mailto:${esc(site.email)}" dir="ltr">${esc(site.email)}</a><br><a href="tel:${esc(site.phone)}" dir="ltr">${esc(site.phone_display || site.phone)}</a><br><a href="https://wa.me/${esc(site.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+    </div>
+    <div class="footer-legal">
+      <span dir="ltr">© ${new Date().getFullYear()} POV Tech</span>
+      ${T('span', t3('Tous droits réservés', 'All rights reserved', 'جميع الحقوق محفوظة'))}
+      ${T('a', t3('Mentions légales & confidentialité', 'Legal notice & privacy', 'الإشعار القانوني والخصوصية'), `href="${base}mentions-legales.html"`)}
+    </div>
+  </div></footer>`;
+}
+
+const whatsappHTML = () => `<a class="whatsapp" href="https://wa.me/${esc(site.whatsapp)}" target="_blank" rel="noopener noreferrer" aria-label="Contacter POV Tech sur WhatsApp (nouvel onglet)" data-fr-label="Contacter POV Tech sur WhatsApp (nouvel onglet)" data-en-label="Contact POV Tech on WhatsApp (new tab)" data-ar-label="تواصل مع POV Tech عبر واتساب (علامة تبويب جديدة)"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><path d="M27 15.5a11 11 0 0 1-16.5 9.6L5 27l1.8-5.4A11 11 0 1 1 27 15.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10.5c.4-.5 1.2-.4 1.4.2l.8 2c.1.4 0 .8-.3 1.1l-.7.7c.9 1.8 2.3 3.2 4.1 4.1l.7-.7c.3-.3.7-.4 1.1-.3l2 .8c.6.2.7 1 .2 1.4l-1.1 1c-.7.6-1.7.8-2.6.4-3.3-1.3-5.9-3.9-7.2-7.2-.4-.9-.2-1.9.4-2.6Z" fill="currentColor"/></svg><span>WhatsApp</span></a>`;
+
+const IDENTITY = `<script>if(/(invite|recovery|confirmation|email_change)_token|access_token/.test(location.hash)){var s=document.createElement('script');s.src='https://identity.netlify.com/v1/netlify-identity-widget.js';s.onload=function(){netlifyIdentity.on('login',function(){location.href='/admin/'})};document.head.appendChild(s)}</script>`;
+
+const LANG_SWITCH = `<div class="lang" role="group" aria-label="Choisir la langue" data-fr-label="Choisir la langue" data-en-label="Choose language" data-ar-label="اختر اللغة" dir="ltr"><button type="button" class="active" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button><button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-set-lang="ar" lang="ar" aria-label="العربية" aria-pressed="false">العربية</button></div>`;
+
+function layout({ file, base = '', title, desc, body, image, noindex = false, script = '' }) {
+  const url = `${SITE_URL}/${file === 'index.html' ? '' : file}`;
+  const og = image ? (isExternal(image) && !image.startsWith('/') ? image : SITE_URL + (image.startsWith('/') ? image : '/' + image)) : `${SITE_URL}/assets/og-image.jpg`;
+  return `<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b132b">
+  <meta name="description" content="${esc(desc.fr)}" data-fr="${esc(desc.fr)}" data-en="${esc(desc.en)}" data-ar="${esc(desc.ar)}">
+  <title data-fr="${esc(title.fr)}" data-en="${esc(title.en)}" data-ar="${esc(title.ar)}">${esc(title.fr)}</title>
+  <link rel="stylesheet" href="${base}assets/site.css">
+  <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
+  <link rel="canonical" href="${url}">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}
+  <meta property="og:type" content="${file.startsWith('articles/') ? 'article' : 'website'}">
+  <meta property="og:site_name" content="POV Tech">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="${esc(title.fr)}">
+  <meta property="og:description" content="${esc(desc.fr)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${esc(og)}">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <header class="topbar"><div class="wrap nav">
+    <a class="brand" href="${base}index.html" aria-label="POV Tech, accueil" data-fr-label="POV Tech, accueil" data-en-label="POV Tech, home" data-ar-label="POV Tech، الصفحة الرئيسية"><span class="brand-mark">POV</span><span>POV Tech<small data-fr="Média / studio" data-en="Media / studio" data-ar="إعلام / استوديو">Média / studio</small></span></a>
+    <div class="nav-right">${navHTML(file, base, false)}${LANG_SWITCH}</div>
+  </div></header>
+  <main id="home">
+${body}
+  </main>
+  ${footerHTML(base, false)}
+  ${whatsappHTML()}
+  <script src="${base}assets/site.js" defer></script>${script}
+</body>
+</html>
+`;
+}
+
+const pageHero = (eyebrow, h1, copy, marker) => `    <section class="page-hero"><div class="wrap">
+      ${T('div', eyebrow, 'class="eyebrow"')}
+      ${T('h1', h1)}
+      <div class="hero-bottom">
+        ${copy && copy.fr ? T('p', copy, 'class="hero-copy"') : ''}
+        ${marker ? T('span', marker, 'class="page-marker"') : ''}
+      </div>
+    </div></section>`;
+
+const FILTER_JS = `
+  <script>
+  {const chips=[...document.querySelectorAll('.chip')];const cards=[...document.querySelectorAll('[data-filter-key]')];
+   chips.forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.filter;
+     chips.forEach(x=>{const on=x===c;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});
+     cards.forEach(k=>{k.hidden=!(f==='all'||k.dataset.filterKey===f)})}))}
+  </script>`;
+const chipsHTML = (entries, label) => `<div class="chips" role="group" aria-label="${esc(label.fr)}" data-fr-label="${esc(label.fr)}" data-en-label="${esc(label.en)}" data-ar-label="${esc(label.ar)}">`
+  + T('button', t3('Tout', 'All', 'الكل'), 'type="button" class="chip active" data-filter="all" aria-pressed="true"')
+  + entries.map(([k, t]) => T('button', t, `type="button" class="chip" data-filter="${esc(k)}" aria-pressed="false"`)).join('') + '</div>';
+const ctaHTML = (h, p, btn, href) => `<div class="page-cta"><div>${T('h2', h)}${T('p', p)}</div><a class="btn btn-primary" href="${href}">${T('span', btn)}<span aria-hidden="true">↗</span></a></div>`;
+
+// ================================================================ build
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.cpSync(SRC, OUT, { recursive: true });
+fs.cpSync('admin', path.join(OUT, 'admin'), { recursive: true });
+
+// 1. static pages: inject menu, footer, WhatsApp button
+for (const f of fs.readdirSync(OUT).filter(f => f.endsWith('.html'))) {
+  const onIndex = f === 'index.html';
+  let s = fs.readFileSync(path.join(OUT, f), 'utf8');
+  s = s.replace('<!--NAV-->', navHTML(onIndex ? '' : f, '', onIndex))
+       .replace('<!--FOOTER-->', footerHTML('', onIndex))
+       .replace('<!--WHATSAPP-->', whatsappHTML())
+       .replace('<!--IDENTITY-->', IDENTITY);
+  fs.writeFileSync(path.join(OUT, f), s);
+}
+
+// 2. articles
+const published = articles.filter(a => a.status === 'published');
+const upcoming = articles.filter(a => a.status === 'upcoming').reverse();
+const readMin = a => Math.max(1, Math.round(String(a.body || '').split(/\s+/).filter(Boolean).length / 200));
+
+function articleCard(a) {
+  const v = VERTICALS[a.vertical] || VERTICALS.other;
+  const live = a.status === 'published';
+  const href = `articles/${a.slug}.html`;
+  const img = a.image ? `<img src="${esc(imgSrc(a.image, ''))}" width="800" height="500" alt="${esc(a.image_alt || '')}" loading="lazy" decoding="async">`
+    : `<img src="assets/media-${VERTICAL_ART[a.vertical] || 'articles'}.svg" width="800" height="500" alt="" loading="lazy" decoding="async">`;
+  const badge = live ? '' : T('span', t3('Bientôt', 'Coming soon', 'قريبًا'), 'class="soon"');
+  const title = tri(a, 'title');
+  return `<article class="news-card${live ? ' is-live' : ''}" data-filter-key="${esc(a.vertical || 'other')}">
+          <div class="news-media">${img}${badge}</div>
+          <div class="news-copy">
+            <div class="news-meta">${T('span', v, 'class="pill"')}${T('span', kindT(a.kind))}${live ? T('span', fmtDate(a.date)) : ''}</div>
+            ${live ? `<h2><a href="${href}">${T('span', title)}</a></h2>` : T('h2', title)}
+            ${T('p', tri(a, 'summary'))}
+          </div>
+        </article>`;
+}
+
+for (const a of published) {
+  const base = '../';
+  const v = VERTICALS[a.vertical] || VERTICALS.other;
+  const title = tri(a, 'title');
+  const bodies = { fr: md(a.body), en: md(a.en?.body || a.body), ar: md(a.ar?.body || a.body) };
+  const url = `${SITE_URL}/articles/${a.slug}.html`;
+  const enc = encodeURIComponent(url);
+  const cover = a.image ? `<figure><img src="${esc(imgSrc(a.image, base))}" alt="${esc(a.image_alt || '')}">${a.image_alt ? `<figcaption>${esc(a.image_alt)}</figcaption>` : ''}</figure>` : '';
+  const vid = a.video ? `<div class="article-player">${player(a.video, a.video_format, '', 'Lire la vidéo', base)}</div>` : '';
+  const body = `    <article class="article">
+      <header class="article-hero"><div class="wrap article-wrap">
+        <div class="news-meta">${T('span', v, 'class="pill"')}${T('span', kindT(a.kind))}<span dir="ltr">${readMin(a)} min</span></div>
+        ${T('h1', title)}
+        ${T('p', tri(a, 'summary'), 'class="article-standfirst"')}
+        <div class="byline"><span class="about-avatar small" aria-hidden="true">${esc((a.author || 'POV').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span><span>${esc(a.author || 'POV Tech')} · ${T('time', fmtDate(a.date), `datetime="${esc(String(a.date).slice(0, 10))}"`)}</span></div>
+      </div></header>
+      <div class="wrap article-wrap article-body">
+        ${cover}${vid}
+        ${blocks(bodies, 'prose')}
+        <div class="share">${T('span', t3('Partager', 'Share', 'شارك'))}<a href="https://wa.me/?text=${enc}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${enc}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener noreferrer">Facebook</a></div>
+        <p class="back">${T('a', t3('← Toutes les actualités', '← All news', 'كل الأخبار →'), `href="${base}actualites.html"`)}</p>
+      </div>
+    </article>`;
+  write(`articles/${a.slug}.html`, layout({ file: `articles/${a.slug}.html`, base, title: { fr: title.fr + ' | POV Tech', en: title.en + ' | POV Tech', ar: title.ar + ' | POV Tech' }, desc: tri(a, 'summary'), body, image: a.image }));
+}
+
+const shownArticles = published.concat(upcoming);
+const usedVerticals = Object.entries(VERTICALS).filter(([k]) => shownArticles.some(a => (a.vertical || 'other') === k));
+const newsBody = pageHero(t3('POV Tech / Actualités', 'POV Tech / News', 'POV Tech / الأخبار'),
+  published.length ? t3('L’actualité tech, de Tunis vers l’Afrique.', 'Tech news, from Tunis to Africa.', 'أخبار التكنولوجيا، من تونس إلى أفريقيا.') : t3('Les premières histoires arrivent.', 'The first stories are on their way.', 'القصص الأولى في الطريق.'),
+  t3('Articles, reportages et vidéos sur la tech en Tunisie et en Afrique.', 'Articles, field reports and videos on tech in Tunisia and Africa.', 'مقالات وريبورتاجات وفيديوهات عن التكنولوجيا في تونس وأفريقيا.'),
+  published.length ? t3(`${published.length} article${published.length > 1 ? 's' : ''}`, `${published.length} article${published.length > 1 ? 's' : ''}`, `${published.length} مقال`) : t3('Lancement · Décembre 2026', 'Launch · December 2026', 'الانطلاقة · ديسمبر 2026'))
+  + `
+    <section class="section news-section"><div class="wrap">
+      ${usedVerticals.length > 1 ? chipsHTML(usedVerticals, t3('Filtrer par verticale', 'Filter by vertical', 'تصفية حسب المجال')) : ''}
+      <div class="news-grid">
+        ${shownArticles.map(articleCard).join('\n        ') || T('p', t3('Aucun article pour le moment.', 'No articles yet.', 'لا توجد مقالات حاليًا.'), 'class="empty"')}
+      </div>
+      ${ctaHTML(t3('Vous avez une histoire tech à raconter ?', 'Got a tech story to tell?', 'لديك قصة تقنية ترويها؟'), t3('Startup, chercheur, initiative locale : proposez votre sujet à la rédaction.', 'Startup, researcher or local initiative: suggest your story to the newsroom.', 'شركة ناشئة أو باحث أو مبادرة محلية: اقترح موضوعك على فريق التحرير.'), t3('Proposer un sujet', 'Suggest a story', 'اقترح موضوعًا'), 'index.html#contact')}
+    </div></section>`;
+write('actualites.html', layout({ file: 'actualites.html', title: t3('Actualités — POV Tech', 'News — POV Tech', 'الأخبار — POV Tech'), desc: t3('Articles, reportages et vidéos sur la tech en Tunisie et en Afrique.', 'Articles, field reports and videos on tech in Tunisia and Africa.', 'مقالات وريبورتاجات وفيديوهات عن التكنولوجيا في تونس وأفريقيا.'), body: newsBody, script: FILTER_JS }));
+
+// 3. episodes
+function episodeCard(e) {
+  const show = SHOWS[e.show] || SHOWS.autre;
+  const title = tri(e, 'title');
+  const fmt = e.format === '9:16' ? '9:16' : '16:9';
+  return `<article class="episode ${fmt === '9:16' ? 'is-vertical' : 'is-wide'}" data-filter-key="${esc(e.show || 'autre')}">
+          ${player(e.video, fmt, e.thumbnail, 'Lire : ' + title.fr, '')}
+          <div class="episode-copy">
+            <div class="news-meta">${T('span', show.name, 'class="pill"')}<span class="fmt" dir="ltr">${fmt}</span>${e.duration ? `<span dir="ltr">${esc(e.duration)}</span>` : ''}${e.date ? T('span', fmtDate(e.date)) : ''}</div>
+            ${T('h3', title)}
+            ${tri(e, 'description').fr ? T('p', tri(e, 'description')) : ''}
+          </div>
+        </article>`;
+}
+const showCards = ['pov-talks', '60-secondes', 'terrain'].map(k => {
+  const s = SHOWS[k];
+  const n = episodes.filter(e => e.show === k).length;
+  const count = n ? T('span', t3(`${n} épisode${n > 1 ? 's' : ''}`, `${n} episode${n > 1 ? 's' : ''}`, `${n} حلقة`), 'class="soon-inline"') : T('span', t3('Premier épisode bientôt', 'First episode coming soon', 'الحلقة الأولى قريبًا'), 'class="soon-inline"');
+  return `<article class="show">
+          <img src="assets/media-${s.art}.svg" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="show-copy">${T('span', s.freq, 'class="pill"')}${T('h3', s.name)}${T('p', s.desc)}${count}</div>
+        </article>`;
+}).join('');
+const usedShows = Object.entries(SHOWS).filter(([k]) => episodes.some(e => (e.show || 'autre') === k)).map(([k, s]) => [k, s.name]);
+const epBody = pageHero(t3('POV Tech / Épisodes', 'POV Tech / Episodes', 'POV Tech / الحلقات'), t3('À écouter. À regarder.', 'Listen. Watch.', 'استمع. شاهد.'),
+  t3('Podcasts vidéo, formats courts et reportages : nos programmes, en arabe, en français et en anglais.', 'Video podcasts, short formats and field reports: our shows, in Arabic, French and English.', 'بودكاست فيديو وصيغ قصيرة وريبورتاجات: برامجنا بالعربية والفرنسية والإنجليزية.'),
+  episodes.length ? t3(`${episodes.length} épisode${episodes.length > 1 ? 's' : ''}`, `${episodes.length} episode${episodes.length > 1 ? 's' : ''}`, `${episodes.length} حلقة`) : t3('03 programmes', '03 shows', '03 برامج'))
+  + `
+    <section class="section"><div class="wrap">
+      ${episodes.length ? `${T('h2', t3('Derniers épisodes', 'Latest episodes', 'أحدث الحلقات'), 'class="section-title"')}
+      ${usedShows.length > 1 ? chipsHTML(usedShows, t3('Filtrer par programme', 'Filter by show', 'تصفية حسب البرنامج')) : ''}
+      <div class="episode-grid">
+        ${episodes.map(episodeCard).join('\n        ')}
+      </div>
+      ${T('h2', t3('Nos programmes', 'Our shows', 'برامجنا'), 'class="section-title"')}` : ''}
+      <div class="show-grid">${showCards}</div>
+      ${ctaHTML(t3('Invité ou partenaire d’un épisode ?', 'Guest or episode partner?', 'ضيف أو شريك في حلقة؟'), t3('Nous cherchons des voix de l’écosystème tech et des marques pour accompagner nos programmes.', 'We’re looking for voices from the tech ecosystem and brands to support our shows.', 'نبحث عن أصوات من منظومة التكنولوجيا وعن علامات تجارية لمرافقة برامجنا.'), t3('Nous contacter', 'Contact us', 'اتصل بنا'), 'index.html#contact')}
+    </div></section>`;
+write('episodes.html', layout({ file: 'episodes.html', title: t3('Épisodes — Podcasts & vidéos | POV Tech', 'Episodes — Podcasts & videos | POV Tech', 'الحلقات — بودكاست وفيديو | POV Tech'), desc: t3('Les programmes de POV Tech : podcast vidéo, formats courts et reportages.', 'POV Tech shows: video podcast, short formats and field reports.', 'برامج POV Tech: بودكاست فيديو وصيغ قصيرة وريبورتاجات.'), body: epBody, script: FILTER_JS }));
+
+// 4. custom pages
+for (const p of pages) {
+  const title = tri(p, 'title');
+  const intro = tri(p, 'intro');
+  const bodies = { fr: md(p.body), en: md(p.en?.body || p.body), ar: md(p.ar?.body || p.body) };
+  const cover = p.image ? `<figure class="page-cover"><img src="${esc(imgSrc(p.image, ''))}" alt="${esc(p.image_alt || '')}"></figure>` : '';
+  const vid = p.video ? `<div class="article-player">${player(p.video, p.video_format, '', 'Lire la vidéo', '')}</div>` : '';
+  const body = pageHero(t3('POV Tech', 'POV Tech', 'POV Tech'), title, intro, null)
+    + `\n    <section class="section"><div class="wrap article-wrap article-body page-body">${cover}${vid}${blocks(bodies, 'prose')}</div></section>`;
+  write(p.file, layout({ file: p.file, title: { fr: title.fr + ' | POV Tech', en: title.en + ' | POV Tech', ar: title.ar + ' | POV Tech' }, desc: intro.fr ? intro : title, body, image: p.image }));
+}
+
+// 5. sitemap
+const urls = ['', 'media.html', 'studio.html', 'actualites.html', 'episodes.html', 'gallery.html', 'mentions-legales.html']
+  .concat(published.map(a => `articles/${a.slug}.html`), pages.map(p => p.file));
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE_URL}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+
+console.log(`Built: ${published.length} published + ${upcoming.length} upcoming articles, ${episodes.length} episodes, ${pages.length} pages, ${menu.length} menu items.`);

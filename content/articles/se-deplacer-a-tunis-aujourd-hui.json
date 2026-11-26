@@ -1,0 +1,24 @@
+{
+  "title": "Se déplacer à Tunis aujourd’hui",
+  "status": "upcoming",
+  "date": "2027-01-05",
+  "vertical": "mobility",
+  "kind": "Vidéo courte",
+  "author": "Bassem Hachani",
+  "image": "",
+  "image_alt": "",
+  "video": "",
+  "video_format": "16:9",
+  "summary": "VTC, trottinettes, applis de transport : ce qui change dans nos trajets quotidiens.",
+  "body": "",
+  "en": {
+    "title": "Getting around Tunis today",
+    "summary": "Ride-hailing, scooters and transport apps: what is changing in daily trips.",
+    "body": ""
+  },
+  "ar": {
+    "title": "التنقل في تونس اليوم",
+    "summary": "سيارات النقل عبر التطبيقات والدراجات وتطبيقات النقل: ما الذي يتغير في تنقلاتنا اليومية.",
+    "body": ""
+  }
+}

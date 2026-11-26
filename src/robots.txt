@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /modele-article.html
+Disallow: /merci.html
+
+Sitemap: https://povtech.netlify.app/sitemap.xml

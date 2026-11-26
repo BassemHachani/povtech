@@ -1,0 +1,52 @@
+    (()=>{
+      const languages=['fr','en','ar'];
+      const buttons=[...document.querySelectorAll('[data-set-lang]')];
+      const textNodes=[...document.querySelectorAll('[data-fr][data-en][data-ar]:not(meta)')];
+      const htmlNodes=[...document.querySelectorAll('[data-fr-html][data-en-html][data-ar-html]')];
+      const labelNodes=[...document.querySelectorAll('[data-fr-label][data-en-label][data-ar-label]')];
+      const phNodes=[...document.querySelectorAll('[data-fr-ph][data-en-ph][data-ar-ph]')];
+      const altNodes=[...document.querySelectorAll('[data-fr-alt][data-en-alt][data-ar-alt]')];
+      const description=document.querySelector('meta[name="description"]');
+      function setLanguage(lang){
+        if(!languages.includes(lang))return;
+        document.documentElement.lang=lang;
+        document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+        for(const element of textNodes)element.textContent=element.dataset[lang];
+        for(const element of htmlNodes)element.innerHTML=element.dataset[lang+'Html'];
+        for(const element of labelNodes)element.setAttribute('aria-label',element.dataset[lang+'Label']);
+        for(const element of phNodes)element.setAttribute('placeholder',element.dataset[lang+'Ph']);
+        for(const element of altNodes)element.setAttribute('alt',element.dataset[lang+'Alt']);
+        description.setAttribute('content',description.dataset[lang]);
+        for(const button of buttons){
+          const active=button.dataset.setLang===lang;
+          button.classList.toggle('active',active);
+          button.setAttribute('aria-pressed',String(active));
+        }
+        try{localStorage.setItem('povtech-language',lang)}catch{}
+      }
+      buttons.forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.setLang)));
+      let initial='fr';
+      try{const saved=localStorage.getItem('povtech-language');if(languages.includes(saved))initial=saved}catch{}
+      setLanguage(initial);
+    })();
+
+    (()=>{
+      const toggle=document.querySelector('.menu-toggle');
+      const nav=document.getElementById('site-nav');
+      const closeSubs=except=>document.querySelectorAll('.nav-item.open').forEach(item=>{if(item!==except){item.classList.remove('open');item.querySelector('.sub-toggle')?.setAttribute('aria-expanded','false')}});
+      const closeMenu=()=>{document.body.classList.remove('nav-open');toggle?.setAttribute('aria-expanded','false')};
+      toggle?.addEventListener('click',()=>{const open=document.body.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',String(open))});
+      document.querySelectorAll('.sub-toggle').forEach(button=>button.addEventListener('click',()=>{
+        const item=button.closest('.nav-item');const open=!item.classList.contains('open');
+        closeSubs(item);item.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open));
+      }));
+      document.addEventListener('click',event=>{if(!event.target.closest('.nav-item'))closeSubs(null)});
+      document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeSubs(null);closeMenu()}});
+      nav?.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu()});
+      document.querySelectorAll('[data-embed]').forEach(button=>button.addEventListener('click',()=>{
+        const frame=document.createElement('iframe');
+        frame.src=button.dataset.embed;frame.title=button.getAttribute('aria-label')||'Vidéo';
+        frame.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';frame.allowFullscreen=true;
+        button.replaceWith(frame);
+      }));
+    })();

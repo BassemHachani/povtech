@@ -1,0 +1,292 @@
+# POV Tech — configuration du panneau de contrôle (Decap CMS)
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: "Ajout {{collection}} « {{slug}} »"
+    update: "Modification {{collection}} « {{slug}} »"
+    delete: "Suppression {{collection}} « {{slug}} »"
+    uploadMedia: "Ajout média « {{path}} »"
+    deleteMedia: "Suppression média « {{path}} »"
+
+# Pour tester sur un ordinateur : npx decap-server, puis ouvrir http://localhost:8080/admin/
+local_backend: true
+
+locale: fr
+site_url: https://povtech.netlify.app
+display_url: https://povtech.netlify.app
+logo_url: /assets/apple-touch-icon.png
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  # ------------------------------------------------------------------ ARTICLES
+  - name: articles
+    editor:
+      preview: false
+    label: Articles
+    label_singular: Article
+    description: "Articles de la page Actualités. « Publié » = visible avec sa propre page. « Bientôt » = carte d’annonce sans lien. « Brouillon » = caché."
+    folder: content/articles
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - {label: Publiés, field: status, pattern: published}
+      - {label: Bientôt, field: status, pattern: upcoming}
+      - {label: Brouillons, field: status, pattern: draft}
+    fields:
+      - {label: "Titre (français)", name: title, widget: string}
+      - label: Statut
+        name: status
+        widget: select
+        default: draft
+        options:
+          - {label: "Publié", value: published}
+          - {label: "Bientôt (annonce sans lien)", value: upcoming}
+          - {label: "Brouillon (caché)", value: draft}
+      - {label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, default: "{{now}}"}
+      - label: Verticale
+        name: vertical
+        widget: select
+        default: ai
+        options:
+          - {label: "AI & DeepTech", value: ai}
+          - {label: "Fintech", value: fintech}
+          - {label: "GreenTech", value: green}
+          - {label: "Mobilité intelligente", value: mobility}
+          - {label: "Auto / New Tech", value: auto}
+          - {label: "Autre", value: other}
+      - label: Type
+        name: kind
+        widget: select
+        default: Article
+        options: [Article, Portrait, Enquête, Décryptage, Reportage, Interview, Vidéo courte, Podcast]
+      - {label: Auteur, name: author, widget: string, default: "Bassem Hachani"}
+      - {label: "Image principale", name: image, widget: image, required: false, choose_url: true}
+      - {label: "Description de l’image", name: image_alt, widget: string, required: false, hint: "Ce que montre l’image (lu par Google et les lecteurs d’écran)."}
+      - {label: "Vidéo (lien YouTube, Vimeo ou fichier MP4)", name: video, widget: string, required: false}
+      - label: "Format de la vidéo"
+        name: video_format
+        widget: select
+        default: "16:9"
+        required: false
+        options:
+          - {label: "16:9 — horizontal", value: "16:9"}
+          - {label: "9:16 — vertical (Reels, Shorts, TikTok)", value: "9:16"}
+      - {label: "Résumé (français)", name: summary, widget: text, hint: "1 à 2 phrases, affichées sur la carte et sous le titre."}
+      - {label: "Texte (français)", name: body, widget: markdown, required: false, hint: "Utilisez les boutons pour les intertitres, le gras, les liens et les images."}
+      - label: "English"
+        name: en
+        widget: object
+        collapsed: true
+        required: false
+        summary: "{{fields.title}}"
+        hint: "Laissez vide pour afficher le texte français."
+        fields:
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Summary, name: summary, widget: text, required: false}
+          - {label: Text, name: body, widget: markdown, required: false}
+      - label: "العربية"
+        name: ar
+        widget: object
+        collapsed: true
+        required: false
+        summary: "{{fields.title}}"
+        hint: "اتركه فارغًا لعرض النص الفرنسي."
+        fields:
+          - {label: "العنوان", name: title, widget: string, required: false}
+          - {label: "الملخص", name: summary, widget: text, required: false}
+          - {label: "النص", name: body, widget: markdown, required: false}
+
+  # ------------------------------------------------------------------ EPISODES
+  - name: episodes
+    editor:
+      preview: false
+    label: Épisodes
+    label_singular: Épisode
+    description: "Vidéos de la page Épisodes : podcasts, formats courts, reportages."
+    folder: content/episodes
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{show}} · {{format}}"
+    sortable_fields: [date, title]
+    view_groups:
+      - {label: Programme, field: show}
+    fields:
+      - {label: "Titre (français)", name: title, widget: string}
+      - label: Statut
+        name: status
+        widget: select
+        default: published
+        options:
+          - {label: "Publié", value: published}
+          - {label: "Brouillon (caché)", value: draft}
+      - {label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, default: "{{now}}"}
+      - label: Programme
+        name: show
+        widget: select
+        default: pov-talks
+        options:
+          - {label: "POV Talks (podcast vidéo)", value: pov-talks}
+          - {label: "En 60 secondes (vidéo courte)", value: 60-secondes}
+          - {label: "Terrain (reportage)", value: terrain}
+          - {label: "Autre", value: autre}
+      - {label: "Lien de la vidéo", name: video, widget: string, hint: "Lien YouTube (y compris Shorts), Vimeo, ou fichier MP4."}
+      - label: Format
+        name: format
+        widget: select
+        default: "16:9"
+        options:
+          - {label: "16:9 — horizontal", value: "16:9"}
+          - {label: "9:16 — vertical (Reels, Shorts, TikTok)", value: "9:16"}
+      - {label: "Miniature", name: thumbnail, widget: image, required: false, choose_url: true, hint: "Facultatif pour YouTube (miniature automatique). Conseillé pour Vimeo et MP4."}
+      - {label: "Durée", name: duration, widget: string, required: false, hint: "Ex. 24 min ou 0:58"}
+      - {label: "Description (français)", name: description, widget: text, required: false}
+      - label: "English"
+        name: en
+        widget: object
+        collapsed: true
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Description, name: description, widget: text, required: false}
+      - label: "العربية"
+        name: ar
+        widget: object
+        collapsed: true
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - {label: "العنوان", name: title, widget: string, required: false}
+          - {label: "الوصف", name: description, widget: text, required: false}
+
+  # ------------------------------------------------------------------ PAGES
+  - name: pages
+    editor:
+      preview: false
+    label: Pages
+    label_singular: Page
+    description: "Nouvelles pages du site (ex. Qui sommes-nous, Partenaires, Offres). Pour les afficher dans le menu, ajoutez-les dans Réglages → Menu."
+    folder: content/pages
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}}"
+    fields:
+      - {label: "Titre (français)", name: title, widget: string, hint: "L’adresse de la page est créée à partir du titre, ex. « Nos offres » → nos-offres.html"}
+      - label: Statut
+        name: status
+        widget: select
+        default: published
+        options:
+          - {label: "Publiée", value: published}
+          - {label: "Brouillon (cachée)", value: draft}
+      - {label: "Introduction (français)", name: intro, widget: text, required: false}
+      - {label: "Image", name: image, widget: image, required: false, choose_url: true}
+      - {label: "Description de l’image", name: image_alt, widget: string, required: false}
+      - {label: "Vidéo (lien YouTube, Vimeo ou MP4)", name: video, widget: string, required: false}
+      - label: "Format de la vidéo"
+        name: video_format
+        widget: select
+        default: "16:9"
+        required: false
+        options:
+          - {label: "16:9 — horizontal", value: "16:9"}
+          - {label: "9:16 — vertical", value: "9:16"}
+      - {label: "Contenu (français)", name: body, widget: markdown, required: false}
+      - label: "English"
+        name: en
+        widget: object
+        collapsed: true
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Introduction, name: intro, widget: text, required: false}
+          - {label: Content, name: body, widget: markdown, required: false}
+      - label: "العربية"
+        name: ar
+        widget: object
+        collapsed: true
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - {label: "العنوان", name: title, widget: string, required: false}
+          - {label: "المقدمة", name: intro, widget: text, required: false}
+          - {label: "المحتوى", name: body, widget: markdown, required: false}
+
+  # ------------------------------------------------------------------ SETTINGS
+  - name: settings
+    label: Réglages
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: menu
+        label: Menu
+        file: content/settings/menu.json
+        description: "Menu du haut. Glissez les éléments pour changer l’ordre. Ajoutez des sous-éléments pour créer un sous-menu."
+        fields:
+          - label: "Éléments du menu"
+            name: items
+            widget: list
+            summary: "{{fields.label_fr}}"
+            fields:
+              - {label: "Libellé (français)", name: label_fr, widget: string}
+              - {label: "Libellé (anglais)", name: label_en, widget: string, required: false}
+              - {label: "Libellé (arabe)", name: label_ar, widget: string, required: false}
+              - {label: "Page créée dans le panneau", name: page, widget: relation, collection: pages, search_fields: [title], value_field: "{{slug}}", display_fields: [title], required: false, hint: "Choisissez une page, OU remplissez le lien ci-dessous."}
+              - {label: "Lien", name: link, widget: string, required: false, hint: "Pages du site : media.html, studio.html, actualites.html, episodes.html, gallery.html · Sections de l’accueil : #apropos, #contact, #sponsors · ou une adresse complète https://… Laissez vide pour un titre de sous-menu."}
+              - label: "Sous-menu"
+                name: children
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.label_fr}}"
+                hint: "Ajoutez des éléments ici pour transformer cet élément en menu déroulant."
+                fields:
+                  - {label: "Libellé (français)", name: label_fr, widget: string}
+                  - {label: "Libellé (anglais)", name: label_en, widget: string, required: false}
+                  - {label: "Libellé (arabe)", name: label_ar, widget: string, required: false}
+                  - {label: "Page créée dans le panneau", name: page, widget: relation, collection: pages, search_fields: [title], value_field: "{{slug}}", display_fields: [title], required: false, hint: "Choisissez une page, OU remplissez le lien ci-dessous."}
+                  - {label: "Lien", name: link, widget: string, required: false, hint: "Pages du site : media.html, studio.html, actualites.html, episodes.html, gallery.html · Sections de l’accueil : #apropos, #contact, #sponsors · ou une adresse complète https://… Laissez vide pour un titre de sous-menu."}
+      - name: site
+        label: "Contact et réseaux sociaux"
+        file: content/settings/site.json
+        fields:
+          - {label: "E-mail", name: email, widget: string}
+          - {label: "Téléphone (format international)", name: phone, widget: string, hint: "Ex. +21650699075"}
+          - {label: "Téléphone (affiché)", name: phone_display, widget: string}
+          - {label: "Numéro WhatsApp (chiffres seulement)", name: whatsapp, widget: string, hint: "Ex. 21650699075"}
+          - {label: "Ligne du pied de page (français)", name: footer_line_fr, widget: string, required: false}
+          - {label: "Ligne du pied de page (anglais)", name: footer_line_en, widget: string, required: false}
+          - {label: "Ligne du pied de page (arabe)", name: footer_line_ar, widget: string, required: false}
+          - label: "Réseaux sociaux"
+            name: socials
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - label: Réseau
+                name: name
+                widget: select
+                options: [LinkedIn, Instagram, Facebook, YouTube, TikTok, X, Spotify]
+              - {label: "Lien du profil", name: url, widget: string, hint: "Adresse complète, ex. https://www.linkedin.com/company/…"}

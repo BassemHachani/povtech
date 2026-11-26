@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#14263d"/>
+  <path d="M0 370L160 242L272 340L462 142L800 350V500H0Z" fill="#254157"/>
+  <path d="M0 431L225 313L415 425L650 281L800 352V500H0Z" fill="#315c69"/>
+  <circle cx="627" cy="111" r="43" fill="#d8ff48"/>
+  <path d="M400 336L318 500M400 336L482 500M400 336V500" stroke="#a6bac9" stroke-width="9"/>
+  <rect x="202" y="157" width="316" height="186" rx="22" fill="#0b132b" stroke="#55e3eb" stroke-width="3"/>
+  <rect x="248" y="116" width="139" height="44" rx="8" fill="#0b132b" stroke="#55e3eb" stroke-width="3"/>
+  <path d="M518 207L599 174V323L518 293Z" fill="#0b132b" stroke="#55e3eb" stroke-width="3"/>
+  <circle cx="387" cy="250" r="63" fill="#24425a" stroke="#8db4c8" stroke-width="5"/>
+  <circle cx="387" cy="250" r="42" fill="#0b132b" stroke="#55e3eb" stroke-width="3"/>
+  <circle cx="399" cy="237" r="12" fill="#55e3eb" fill-opacity=".5"/>
+  <circle cx="236" cy="188" r="7" fill="#d8ff48"/>
+  <path d="M228 299H271M650 199V292" stroke="#d8ff48" stroke-width="5"/>
+  <rect x="632" y="143" width="36" height="91" rx="18" fill="#eaf1f6"/>
+  <path d="M640 167H660M640 179H660M640 191H660M650 292L627 403" stroke="#8db4c8" stroke-width="4"/>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "title": "L’IA dans les médias : comment POV Tech l’utilise",
+  "status": "upcoming",
+  "date": "2027-01-19",
+  "vertical": "ai",
+  "kind": "Article",
+  "author": "Bassem Hachani",
+  "image": "",
+  "image_alt": "",
+  "video": "",
+  "video_format": "16:9",
+  "summary": "Ce que l’IA fait dans notre production, ce qu’elle ne fait pas, et comment chaque contenu est vérifié.",
+  "body": "",
+  "en": {
+    "title": "AI in media: how POV Tech uses it",
+    "summary": "What AI does in our production, what it doesn’t, and how every piece is checked.",
+    "body": ""
+  },
+  "ar": {
+    "title": "الذكاء الاصطناعي في الإعلام: كيف يستخدمه POV Tech",
+    "summary": "ما الذي يفعله الذكاء الاصطناعي في إنتاجنا وما الذي لا يفعله، وكيف يُدقَّق كل محتوى.",
+    "body": ""
+  }
+}
