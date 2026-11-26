@@ -134,7 +134,7 @@ function footerHTML(base, onIndex) {
     if (it.children?.length) for (const k of it.children) flat.push(k); else flat.push(it);
   }
   const pageLinks = [T('a', t3('Accueil', 'Home', 'الرئيسية'), `href="${base}index.html"`)].concat(
-    flat.filter(it => (it.page || (it.link && !it.link.startsWith('#') && !/^https?:/.test(it.link))))
+    flat.filter(it => (it.page || (it.link && it.link !== 'index.html' && !it.link.startsWith('#') && !/^https?:/.test(it.link))))
       .map(it => T('a', triLabel(it), `href="${esc(resolveLink(it, base, onIndex))}"`))).join('');
   const socials = (site.socials || []).filter(s => s.url && s.name);
   const social = socials.length ? `<div class="footer-social">${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`).join('')}</div>` : '';
@@ -329,7 +329,7 @@ const showCards = ['pov-talks', '60-secondes', 'terrain'].map(k => {
         </article>`;
 }).join('');
 const usedShows = Object.entries(SHOWS).filter(([k]) => episodes.some(e => (e.show || 'autre') === k)).map(([k, s]) => [k, s.name]);
-const epBody = pageHero(t3('POV Tech / Épisodes', 'POV Tech / Episodes', 'POV Tech / الحلقات'), t3('À écouter. À regarder.', 'Listen. Watch.', 'استمع. شاهد.'),
+const epBody = pageHero(t3('POV Tech / Vidéos & podcasts', 'POV Tech / Videos & podcasts', 'POV Tech / فيديو وبودكاست'), t3('À écouter. À regarder.', 'Listen. Watch.', 'استمع. شاهد.'),
   t3('Podcasts vidéo, formats courts et reportages : nos programmes, en arabe, en français et en anglais.', 'Video podcasts, short formats and field reports: our shows, in Arabic, French and English.', 'بودكاست فيديو وصيغ قصيرة وريبورتاجات: برامجنا بالعربية والفرنسية والإنجليزية.'),
   episodes.length ? t3(`${episodes.length} épisode${episodes.length > 1 ? 's' : ''}`, `${episodes.length} episode${episodes.length > 1 ? 's' : ''}`, `${episodes.length} حلقة`) : t3('03 programmes', '03 shows', '03 برامج'))
   + `
@@ -343,7 +343,7 @@ const epBody = pageHero(t3('POV Tech / Épisodes', 'POV Tech / Episodes', 'POV T
       <div class="show-grid">${showCards}</div>
       ${ctaHTML(t3('Invité ou partenaire d’un épisode ?', 'Guest or episode partner?', 'ضيف أو شريك في حلقة؟'), t3('Nous cherchons des voix de l’écosystème tech et des marques pour accompagner nos programmes.', 'We’re looking for voices from the tech ecosystem and brands to support our shows.', 'نبحث عن أصوات من منظومة التكنولوجيا وعن علامات تجارية لمرافقة برامجنا.'), t3('Nous contacter', 'Contact us', 'اتصل بنا'), 'index.html#contact')}
     </div></section>`;
-write('episodes.html', layout({ file: 'episodes.html', title: t3('Épisodes — Podcasts & vidéos | POV Tech', 'Episodes — Podcasts & videos | POV Tech', 'الحلقات — بودكاست وفيديو | POV Tech'), desc: t3('Les programmes de POV Tech : podcast vidéo, formats courts et reportages.', 'POV Tech shows: video podcast, short formats and field reports.', 'برامج POV Tech: بودكاست فيديو وصيغ قصيرة وريبورتاجات.'), body: epBody, script: FILTER_JS }));
+write('episodes.html', layout({ file: 'episodes.html', title: t3('Vidéos & podcasts | POV Tech', 'Videos & podcasts | POV Tech', 'فيديو وبودكاست | POV Tech'), desc: t3('Les programmes de POV Tech : podcast vidéo, formats courts et reportages.', 'POV Tech shows: video podcast, short formats and field reports.', 'برامج POV Tech: بودكاست فيديو وصيغ قصيرة وريبورتاجات.'), body: epBody, script: FILTER_JS }));
 
 // 4. custom pages
 for (const p of pages) {

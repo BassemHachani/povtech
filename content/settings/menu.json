@@ -1,10 +1,22 @@
 {
   "items": [
     {
-      "label_fr": "Médias",
-      "label_en": "Media",
-      "label_ar": "ميديا",
-      "link": "media.html"
+      "label_fr": "Accueil",
+      "label_en": "Home",
+      "label_ar": "الرئيسية",
+      "link": "index.html"
+    },
+    {
+      "label_fr": "Actualités",
+      "label_en": "News",
+      "label_ar": "الأخبار",
+      "link": "actualites.html"
+    },
+    {
+      "label_fr": "Vidéos",
+      "label_en": "Videos",
+      "label_ar": "فيديو",
+      "link": "episodes.html"
     },
     {
       "label_fr": "Studio",
@@ -13,42 +25,42 @@
       "link": "studio.html"
     },
     {
-      "label_fr": "Contenus",
-      "label_en": "Content",
-      "label_ar": "المحتوى",
+      "label_fr": "Partenaires",
+      "label_en": "Partners",
+      "label_ar": "الشركاء",
+      "link": "#sponsors"
+    },
+    {
+      "label_fr": "À propos",
+      "label_en": "About",
+      "label_ar": "من نحن",
       "link": "",
       "children": [
         {
-          "label_fr": "Actualités",
-          "label_en": "News",
-          "label_ar": "الأخبار",
-          "link": "actualites.html"
-        },
-        {
-          "label_fr": "Épisodes",
-          "label_en": "Episodes",
-          "label_ar": "الحلقات",
-          "link": "episodes.html"
+          "label_fr": "Nos formats",
+          "label_en": "Our formats",
+          "label_ar": "صيغنا",
+          "link": "media.html"
         },
         {
           "label_fr": "Galerie",
           "label_en": "Gallery",
           "label_ar": "معرض الصور",
           "link": "gallery.html"
+        },
+        {
+          "label_fr": "L’équipe",
+          "label_en": "The team",
+          "label_ar": "الفريق",
+          "link": "#apropos"
+        },
+        {
+          "label_fr": "Contact",
+          "label_en": "Contact",
+          "label_ar": "اتصل بنا",
+          "link": "#contact"
         }
       ]
-    },
-    {
-      "label_fr": "À propos",
-      "label_en": "About",
-      "label_ar": "من نحن",
-      "link": "#apropos"
-    },
-    {
-      "label_fr": "Contact",
-      "label_en": "Contact",
-      "label_ar": "اتصل بنا",
-      "link": "#contact"
     }
   ]
 }
