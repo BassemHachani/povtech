@@ -1,11 +1,13 @@
 // POV Tech site build: content/*.json + src/ -> _site/
-// Run: npm run build   (Netlify runs it on every change saved in the control panel)
+// Run: npm run build   (GitHub Actions runs it on every change saved in the control panel)
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
 
 const SRC = 'src', OUT = '_site', C = 'content';
-const SITE_URL = (process.env.URL || 'https://povtech.netlify.app').replace(/\/$/, '');
+// Public address of the site (GitHub Pages). Override with the SITE_URL env variable, e.g. for a custom domain.
+const SITE_URL = (process.env.SITE_URL || 'https://bassemhachani.github.io/povtech').replace(/\/$/, '');
+const OLD_URL = 'https://povtech.netlify.app';
 const LANGS = ['fr', 'en', 'ar'];
 
 // ---------------------------------------------------------------- helpers
@@ -159,7 +161,7 @@ function footerHTML(base, onIndex) {
 
 const whatsappHTML = () => `<a class="whatsapp" href="https://wa.me/${esc(site.whatsapp)}" target="_blank" rel="noopener noreferrer" aria-label="Contacter POV Tech sur WhatsApp (nouvel onglet)" data-fr-label="Contacter POV Tech sur WhatsApp (nouvel onglet)" data-en-label="Contact POV Tech on WhatsApp (new tab)" data-ar-label="تواصل مع POV Tech عبر واتساب (علامة تبويب جديدة)"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><path d="M27 15.5a11 11 0 0 1-16.5 9.6L5 27l1.8-5.4A11 11 0 1 1 27 15.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10.5c.4-.5 1.2-.4 1.4.2l.8 2c.1.4 0 .8-.3 1.1l-.7.7c.9 1.8 2.3 3.2 4.1 4.1l.7-.7c.3-.3.7-.4 1.1-.3l2 .8c.6.2.7 1 .2 1.4l-1.1 1c-.7.6-1.7.8-2.6.4-3.3-1.3-5.9-3.9-7.2-7.2-.4-.9-.2-1.9.4-2.6Z" fill="currentColor"/></svg><span>WhatsApp</span></a>`;
 
-const IDENTITY = `<script>if(/(invite|recovery|confirmation|email_change)_token|access_token/.test(location.hash)){var s=document.createElement('script');s.src='https://identity.netlify.com/v1/netlify-identity-widget.js';s.onload=function(){netlifyIdentity.on('login',function(){location.href='/admin/'})};document.head.appendChild(s)}</script>`;
+const IDENTITY = '';
 
 const LANG_SWITCH = `<div class="lang" role="group" aria-label="Choisir la langue" data-fr-label="Choisir la langue" data-en-label="Choose language" data-ar-label="اختر اللغة" dir="ltr"><button type="button" class="active" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button><button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-set-lang="ar" lang="ar" aria-label="العربية" aria-pressed="false">العربية</button></div>`;
 
@@ -236,9 +238,12 @@ for (const f of fs.readdirSync(OUT).filter(f => f.endsWith('.html'))) {
   s = s.replace('<!--NAV-->', navHTML(onIndex ? '' : f, '', onIndex))
        .replace('<!--FOOTER-->', footerHTML('', onIndex))
        .replace('<!--WHATSAPP-->', whatsappHTML())
-       .replace('<!--IDENTITY-->', IDENTITY);
+       .replace('<!--IDENTITY-->', IDENTITY)
+       .split(OLD_URL).join(SITE_URL);
   fs.writeFileSync(path.join(OUT, f), s);
 }
+fs.writeFileSync(path.join(OUT, 'robots.txt'), fs.readFileSync(path.join(OUT, 'robots.txt'), 'utf8').split(OLD_URL).join(SITE_URL));
+fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
 // 2. articles
 const published = articles.filter(a => a.status === 'published');
@@ -363,3 +368,14 @@ const urls = ['', 'media.html', 'studio.html', 'actualites.html', 'episodes.html
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE_URL}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 console.log(`Built: ${published.length} published + ${upcoming.length} upcoming articles, ${episodes.length} episodes, ${pages.length} pages, ${menu.length} menu items.`);
+
+// 7. root-relative links (/assets/…) -> site sub-path, so the site works under github.io/povtech/
+const BASE_PATH = new URL(SITE_URL + '/').pathname.replace(/\/$/, '');
+if (BASE_PATH) {
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  for (const f of walk(OUT).filter(f => f.endsWith('.html') && !f.includes(`${path.sep}admin${path.sep}`))) {
+    const s = fs.readFileSync(f, 'utf8');
+    const t = s.replace(/(\s(?:src|href|poster|action)=")\/(?!\/)/g, `$1${BASE_PATH}/`);
+    if (t !== s) fs.writeFileSync(f, t);
+  }
+}

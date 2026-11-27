@@ -49,4 +49,13 @@
         frame.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';frame.allowFullscreen=true;
         button.replaceWith(frame);
       }));
+      document.querySelectorAll('form[data-whatsapp]').forEach(form=>form.addEventListener('submit',event=>{
+        event.preventDefault();
+        if(form.querySelector('[name=bot-field]')?.value)return;
+        const v=n=>(form.elements[n]?.value||'').trim();
+        const need=form.elements.need;const needText=need?need.options[need.selectedIndex].text:'';
+        const text=['Bonjour POV Tech,','',v('message'),'','— '+v('name')+(v('company')?' ('+v('company')+')':''),v('email'),needText?'Sujet : '+needText:''].filter((l,i)=>l!==''||i<3).join('\n');
+        window.open('https://wa.me/'+form.dataset.whatsapp+'?text='+encodeURIComponent(text),'_blank','noopener');
+        setTimeout(()=>{location.href='merci.html'},400);
+      }));
     })();

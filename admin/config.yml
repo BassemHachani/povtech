@@ -1,6 +1,7 @@
-# POV Tech — configuration du panneau de contrôle (Decap CMS)
+# POV Tech — configuration du panneau de contrôle (Sveltia CMS, compatible Decap)
 backend:
-  name: git-gateway
+  name: github
+  repo: BassemHachani/povtech
   branch: main
   commit_messages:
     create: "Ajout {{collection}} « {{slug}} »"
@@ -9,13 +10,11 @@ backend:
     uploadMedia: "Ajout média « {{path}} »"
     deleteMedia: "Suppression média « {{path}} »"
 
-# Pour tester sur un ordinateur : npx decap-server, puis ouvrir http://localhost:8080/admin/
-local_backend: true
 
 locale: fr
-site_url: https://povtech.netlify.app
-display_url: https://povtech.netlify.app
-logo_url: /assets/apple-touch-icon.png
+site_url: https://bassemhachani.github.io/povtech/
+display_url: https://bassemhachani.github.io/povtech/
+logo_url: https://bassemhachani.github.io/povtech/assets/apple-touch-icon.png
 media_folder: src/assets/uploads
 public_folder: /assets/uploads
 slug:

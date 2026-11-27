@@ -1,6 +1,6 @@
 # POV Tech — site et panneau de contrôle
 
-Site : https://povtech.netlify.app · Panneau : https://povtech.netlify.app/admin/
+Site : https://bassemhachani.github.io/povtech/ · Panneau : https://bassemhachani.github.io/povtech/admin/
 
 ## Utiliser le panneau
 
@@ -24,12 +24,16 @@ Les pages conçues à la main (accueil, Médias, Studio, Galerie, mentions léga
 
 - `content/` : tout ce que le panneau modifie (fichiers JSON)
 - `src/` : pages et fichiers fixes (CSS, images, script)
-- `admin/` : le panneau (Decap CMS) et sa configuration `config.yml`
+- `admin/` : le panneau (Sveltia CMS, compatible Decap) et sa configuration `config.yml`
 - `build.mjs` : fabrique le site dans `_site/` (`npm run build`)
 
 ## Mise en service (une seule fois)
 
-1. Netlify → povtech → *Project configuration* → *Build & deploy* → lier ce dépôt GitHub (branche `main`).
-2. Netlify → *Identity* → activer ; *Registration* : **Invite only** ; *Services* → **Git Gateway** : activer.
-3. Identity → **Invite users** → votre e-mail. Ouvrez l’e-mail reçu, choisissez un mot de passe : vous arrivez dans le panneau.
-4. Netlify → *Forms* → activer la détection des formulaires (messages du formulaire de contact).
+Le site est publié par GitHub Pages : à chaque enregistrement dans le panneau, GitHub Actions (`.github/workflows/pages.yml`) reconstruit et publie le site en 1 à 2 minutes. C'est gratuit et illimité (dépôt public).
+
+Connexion au panneau : ouvrez `/admin/`, choisissez **Se connecter avec un jeton (token)** et collez un jeton GitHub.
+Créer le jeton : GitHub → *Settings* → *Developer settings* → *Personal access tokens* → *Fine-grained tokens* → *Generate new token* ; *Repository access* : **povtech** seulement ; *Permissions* : **Contents : Read and write**. Le navigateur s'en souvient ; ne le partagez jamais.
+
+Formulaire de contact : il ouvre WhatsApp avec le message déjà rempli.
+
+Nom de domaine (option) : GitHub → povtech → *Settings* → *Pages* → *Custom domain*, puis changer `SITE_URL` dans `.github/workflows/pages.yml`.
