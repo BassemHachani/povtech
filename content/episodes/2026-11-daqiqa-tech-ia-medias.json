@@ -1,0 +1,19 @@
+{
+  "title": "دقيقة Tech · L'IA a-t-elle écrit cette info ?",
+  "status": "published",
+  "date": "2026-11-28",
+  "show": "60-secondes",
+  "video": "assets/uploads/daqiqa-tech-ia-medias.mp4",
+  "format": "9:16",
+  "thumbnail": "/assets/uploads/daqiqa-tech-ia-medias.jpg",
+  "duration": "1:00",
+  "description": "Comment POV Tech utilise l'IA, ce qu'elle ne fait jamais, la Charte de Paris de RSF et le projet de charte tunisienne à trois niveaux : autorisé, acceptable avec transparence, interdit.",
+  "en": {
+    "title": "دقيقة Tech · Did AI write this news story?",
+    "description": "How POV Tech uses AI, what it never does, RSF's Paris Charter and Tunisia's draft three-level charter: allowed, acceptable with transparency, forbidden."
+  },
+  "ar": {
+    "title": "دقيقة Tech · هل كتب الذكاء الاصطناعي هذا الخبر؟",
+    "description": "كيف تستخدم POV Tech الذكاء الاصطناعي، وما الذي لا يفعله أبدًا، وميثاق باريس لمراسلون بلا حدود، ومشروع الميثاق التونسي بثلاثة مستويات: مسموح، مقبول مع الشفافية، ممنوع."
+  }
+}

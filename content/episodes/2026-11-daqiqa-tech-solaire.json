@@ -1,0 +1,19 @@
+{
+  "title": "دقيقة Tech · Le premier producteur solaire de Tunisie, c'est vous",
+  "status": "published",
+  "date": "2026-11-28",
+  "show": "60-secondes",
+  "video": "assets/uploads/daqiqa-tech-solaire.mp4",
+  "format": "9:16",
+  "thumbnail": "/assets/uploads/daqiqa-tech-solaire.jpg",
+  "duration": "1:00",
+  "description": "Environ 630 MW installés, dont 500 MW sur les toits des ménages grâce à Prosol Elec. Mais les renouvelables ne pèsent que 9,2 % de l'électricité, loin de l'objectif de 35 % en 2030.",
+  "en": {
+    "title": "دقيقة Tech · Tunisia's biggest solar producer is you",
+    "description": "About 630 MW installed, 500 MW of it on household rooftops thanks to Prosol Elec. But renewables are only 9.2% of electricity, far from the 35% target for 2030."
+  },
+  "ar": {
+    "title": "دقيقة Tech · أكبر منتج للطاقة الشمسية في تونس... أنت",
+    "description": "نحو 630 ميغاواط مركّبة، منها 500 على أسطح المنازل بفضل بروسول إلك. لكن الطاقات المتجددة لا تمثّل سوى 9.2% من الكهرباء، بعيدًا عن هدف 35% في 2030."
+  }
+}
