@@ -210,3 +210,5 @@ html[lang="fr"] .l10n[data-l="fr"],html[lang="en"] .l10n[data-l="en"],html[lang=
 .prose th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .prose td:last-child,.prose th:last-child{text-align:end;white-space:nowrap}
 html[dir="rtl"] .prose th{letter-spacing:normal}
+
+.track-record{margin-top:24px}.tr-chips{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}.tr-chips li{font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
