@@ -154,6 +154,7 @@ function footerHTML(base, onIndex) {
     <div class="footer-legal">
       <span dir="ltr">© ${new Date().getFullYear()} POV Tech</span>
       ${T('span', t3('Tous droits réservés', 'All rights reserved', 'جميع الحقوق محفوظة'))}
+      ${T('a', t3('Une marque média de Chillout Prod, Istanbul', 'A media brand of Chillout Prod, Istanbul', 'علامة إعلامية تابعة لـ Chillout Prod، إسطنبول'), 'href="https://bassemhachani.github.io/chilloutprod/" target="_blank" rel="noopener"')}
       ${T('a', t3('Mentions légales & confidentialité', 'Legal notice & privacy', 'الإشعار القانوني والخصوصية'), `href="${base}mentions-legales.html"`)}
     </div>
   </div></footer>`;
