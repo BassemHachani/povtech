@@ -1,5 +1,5 @@
     (()=>{
-      const languages=['fr','en','ar'];
+      const languages=['fr','en','ar','tr'];
       const buttons=[...document.querySelectorAll('[data-set-lang]')];
       const textNodes=[...document.querySelectorAll('[data-fr][data-en][data-ar]:not(meta)')];
       const htmlNodes=[...document.querySelectorAll('[data-fr-html][data-en-html][data-ar-html]')];
@@ -11,12 +11,12 @@
         if(!languages.includes(lang))return;
         document.documentElement.lang=lang;
         document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-        for(const element of textNodes)element.textContent=element.dataset[lang];
-        for(const element of htmlNodes)element.innerHTML=element.dataset[lang+'Html'];
-        for(const element of labelNodes)element.setAttribute('aria-label',element.dataset[lang+'Label']);
-        for(const element of phNodes)element.setAttribute('placeholder',element.dataset[lang+'Ph']);
-        for(const element of altNodes)element.setAttribute('alt',element.dataset[lang+'Alt']);
-        description.setAttribute('content',description.dataset[lang]);
+        for(const element of textNodes)element.textContent=element.dataset[lang]??element.dataset.en;
+        for(const element of htmlNodes)element.innerHTML=element.dataset[lang+'Html']??element.dataset.enHtml;
+        for(const element of labelNodes)element.setAttribute('aria-label',element.dataset[lang+'Label']??element.dataset.enLabel);
+        for(const element of phNodes)element.setAttribute('placeholder',element.dataset[lang+'Ph']??element.dataset.enPh);
+        for(const element of altNodes)element.setAttribute('alt',element.dataset[lang+'Alt']??element.dataset.enAlt);
+        description.setAttribute('content',description.dataset[lang]??description.dataset.en);
         for(const button of buttons){
           const active=button.dataset.setLang===lang;
           button.classList.toggle('active',active);

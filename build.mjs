@@ -8,7 +8,7 @@ const SRC = 'src', OUT = '_site', C = 'content';
 // Public address of the site (GitHub Pages). Override with the SITE_URL env variable, e.g. for a custom domain.
 const SITE_URL = (process.env.SITE_URL || 'https://bassemhachani.github.io/povtech').replace(/\/$/, '');
 const OLD_URL = 'https://povtech.netlify.app';
-const LANGS = ['fr', 'en', 'ar'];
+const LANGS = ['fr', 'en', 'ar', 'tr'];
 
 // ---------------------------------------------------------------- helpers
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -18,12 +18,16 @@ const listJSON = dir => fs.existsSync(dir)
   : [];
 const write = (rel, html) => { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, html); };
 
-/** Trilingual value: FR is the main field, EN/AR live in obj.en / obj.ar and fall back to FR. */
-const tri = (o, key) => { const fr = o?.[key] ?? ''; return { fr, en: o?.en?.[key] || fr, ar: o?.ar?.[key] || fr }; };
-const triLabel = it => ({ fr: it.label_fr || '', en: it.label_en || it.label_fr || '', ar: it.label_ar || it.label_fr || '' });
-const t3 = (fr, en, ar) => ({ fr, en, ar });
+/** Turkish UI dictionary, keyed by the (HTML-escaped) English string. */
+const TRD = fs.existsSync(`${C}/settings/i18n-tr.json`) ? readJSON(`${C}/settings/i18n-tr.json`) : {};
+const unesc = s => String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const trOf = en => (TRD[esc(en)] !== undefined ? unesc(TRD[esc(en)]) : en);
+/** Multilingual value: FR is the main field, EN/AR/TR live in obj.en / obj.ar / obj.tr. EN/AR fall back to FR, TR falls back to EN. */
+const tri = (o, key) => { const fr = o?.[key] ?? ''; const en = o?.en?.[key] || fr; return { fr, en, ar: o?.ar?.[key] || fr, tr: o?.tr?.[key] || en }; };
+const triLabel = it => { const en = it.label_en || it.label_fr || ''; return { fr: it.label_fr || '', en, ar: it.label_ar || it.label_fr || '', tr: it.label_tr || trOf(en) }; };
+const t3 = (fr, en, ar, tr) => ({ fr, en, ar, tr: tr ?? trOf(en) });
 /** Element whose text is switched by site.js */
-const T = (tag, t, attrs = '') => `<${tag}${attrs ? ' ' + attrs : ''} data-fr="${esc(t.fr)}" data-en="${esc(t.en)}" data-ar="${esc(t.ar)}">${esc(t.fr)}</${tag}>`;
+const T = (tag, t, attrs = '') => `<${tag}${attrs ? ' ' + attrs : ''} data-fr="${esc(t.fr)}" data-en="${esc(t.en)}" data-ar="${esc(t.ar)}" data-tr="${esc(t.tr ?? t.en)}">${esc(t.fr)}</${tag}>`;
 /** Long rich content: one block per language, shown by CSS from <html lang> */
 const blocks = (t, cls = '') => LANGS.map(l => `<div class="l10n ${cls}" data-l="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>${t[l]}</div>`).join('');
 const md = s => (s ? marked.parse(String(s)) : '');
@@ -32,7 +36,7 @@ const fmtDate = d => {
   const dt = new Date(String(d).slice(0, 10) + 'T12:00:00Z');
   if (isNaN(dt)) return t3('', '', '');
   const f = loc => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(dt);
-  return t3(f('fr-FR'), f('en-GB'), f('ar-TN'));
+  return t3(f('fr-FR'), f('en-GB'), f('ar-TN'), f('tr-TR'));
 };
 const isExternal = l => /^(https?:|mailto:|tel:|\/)/.test(l);
 const imgSrc = (p, base) => (!p ? '' : isExternal(p) && !p.startsWith('/') ? p : base + p.replace(/^\//, ''));
@@ -176,8 +180,8 @@ function layout({ file, base = '', title, desc, body, image, noindex = false, sc
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b132b">
-  <meta name="description" content="${esc(desc.fr)}" data-fr="${esc(desc.fr)}" data-en="${esc(desc.en)}" data-ar="${esc(desc.ar)}">
-  <title data-fr="${esc(title.fr)}" data-en="${esc(title.en)}" data-ar="${esc(title.ar)}">${esc(title.fr)}</title>
+  <meta name="description" content="${esc(desc.fr)}" data-fr="${esc(desc.fr)}" data-en="${esc(desc.en)}" data-ar="${esc(desc.ar)}" data-tr="${esc(desc.tr ?? desc.en)}">
+  <title data-fr="${esc(title.fr)}" data-en="${esc(title.en)}" data-ar="${esc(title.ar)}" data-tr="${esc(title.tr ?? title.en)}">${esc(title.fr)}</title>
   <link rel="stylesheet" href="${base}assets/site.css">
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
@@ -274,7 +278,7 @@ for (const a of published) {
   const base = '../';
   const v = VERTICALS[a.vertical] || VERTICALS.other;
   const title = tri(a, 'title');
-  const bodies = { fr: md(a.body), en: md(a.en?.body || a.body), ar: md(a.ar?.body || a.body) };
+  const bodies = { fr: md(a.body), en: md(a.en?.body || a.body), ar: md(a.ar?.body || a.body), tr: md(a.tr?.body || a.en?.body || a.body) };
   const url = `${SITE_URL}/articles/${a.slug}.html`;
   const enc = encodeURIComponent(url);
   const cover = a.image ? `<figure><img src="${esc(imgSrc(a.image, base))}" alt="${esc(a.image_alt || '')}">${a.image_alt ? `<figcaption>${esc(a.image_alt)}</figcaption>` : ''}</figure>` : '';
@@ -293,7 +297,7 @@ for (const a of published) {
         <p class="back">${T('a', t3('← Toutes les actualités', '← All news', 'كل الأخبار →'), `href="${base}actualites.html"`)}</p>
       </div>
     </article>`;
-  write(`articles/${a.slug}.html`, layout({ file: `articles/${a.slug}.html`, base, title: { fr: title.fr + ' | POV Tech', en: title.en + ' | POV Tech', ar: title.ar + ' | POV Tech' }, desc: tri(a, 'summary'), body, image: a.image }));
+  write(`articles/${a.slug}.html`, layout({ file: `articles/${a.slug}.html`, base, title: { fr: title.fr + ' | POV Tech', en: title.en + ' | POV Tech', ar: title.ar + ' | POV Tech', tr: title.tr + ' | POV Tech' }, desc: tri(a, 'summary'), body, image: a.image }));
 }
 
 const shownArticles = published.concat(upcoming);
@@ -366,12 +370,12 @@ write('episodes.html', layout({ file: 'episodes.html', title: t3('Vidéos & podc
 for (const p of pages) {
   const title = tri(p, 'title');
   const intro = tri(p, 'intro');
-  const bodies = { fr: md(p.body), en: md(p.en?.body || p.body), ar: md(p.ar?.body || p.body) };
+  const bodies = { fr: md(p.body), en: md(p.en?.body || p.body), ar: md(p.ar?.body || p.body), tr: md(p.tr?.body || p.en?.body || p.body) };
   const cover = p.image ? `<figure class="page-cover"><img src="${esc(imgSrc(p.image, ''))}" alt="${esc(p.image_alt || '')}"></figure>` : '';
   const vid = p.video ? `<div class="article-player">${player(p.video, p.video_format, '', 'Lire la vidéo', '')}</div>` : '';
   const body = pageHero(t3('POV Tech', 'POV Tech', 'POV Tech'), title, intro, null)
     + `\n    <section class="section"><div class="wrap article-wrap article-body page-body">${cover}${vid}${blocks(bodies, 'prose')}</div></section>`;
-  write(p.file, layout({ file: p.file, title: { fr: title.fr + ' | POV Tech', en: title.en + ' | POV Tech', ar: title.ar + ' | POV Tech' }, desc: intro.fr ? intro : title, body, image: p.image }));
+  write(p.file, layout({ file: p.file, title: { fr: title.fr + ' | POV Tech', en: title.en + ' | POV Tech', ar: title.ar + ' | POV Tech', tr: title.tr + ' | POV Tech' }, desc: intro.fr ? intro : title, body, image: p.image }));
 }
 
 // 5. sitemap
@@ -390,4 +394,24 @@ if (BASE_PATH) {
     const t = s.replace(/(\s(?:src|href|poster|action)=")\/(?!\/)/g, `$1${BASE_PATH}/`);
     if (t !== s) fs.writeFileSync(f, t);
   }
+}
+
+// ---------------------------------------------------------------- Turkish pass
+// Adds data-tr* next to every data-ar* that has none (static pages and hard-coded strings),
+// using the Turkish dictionary, and adds the TR button to the language switch.
+{
+  const TR_BTN = '<button type="button" data-set-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>';
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'admin' ? [] : walk(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+  let missing = new Set();
+  for (const f of walk(OUT)) {
+    let s = fs.readFileSync(f, 'utf8');
+    s = s.replace(/data-en(-html|-label|-ph|-alt)?="([^"]*)"(\s+data-ar\1="[^"]*")(?!\s+data-tr)/g, (m, suf = '', en, ar) => {
+      const tr = TRD[en];
+      if (tr === undefined && /[A-Za-z]/.test(en)) missing.add(en);
+      return `data-en${suf}="${en}"${ar} data-tr${suf}="${tr ?? en}"`;
+    });
+    if (!s.includes('data-set-lang="tr"')) s = s.replace(/(<button type="button" data-set-lang="ar"[^>]*>[^<]*<\/button>)/g, TR_BTN + '$1');
+    fs.writeFileSync(f, s);
+  }
+  if (missing.size) console.log(`Turkish: ${missing.size} strings fall back to English:`, [...missing].slice(0, 8).join(' | '));
 }

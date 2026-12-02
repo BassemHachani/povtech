@@ -166,7 +166,7 @@ html[dir="rtl"] .article-body blockquote{padding:6px 22px 6px 0}
 }
 
 .l10n{display:none}
-html[lang="fr"] .l10n[data-l="fr"],html[lang="en"] .l10n[data-l="en"],html[lang="ar"] .l10n[data-l="ar"]{display:block}
+html[lang="fr"] .l10n[data-l="fr"],html[lang="en"] .l10n[data-l="en"],html[lang="ar"] .l10n[data-l="ar"],html[lang="tr"] .l10n[data-l="tr"]{display:block}
 .prose>*:first-child{margin-top:0}
 .prose img{max-width:100%;height:auto;border-radius:14px}
 .prose a{color:#07899d}

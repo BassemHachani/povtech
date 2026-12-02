@@ -107,6 +107,17 @@ collections:
           - {label: "العنوان", name: title, widget: string, required: false}
           - {label: "الملخص", name: summary, widget: text, required: false}
           - {label: "النص", name: body, widget: markdown, required: false}
+      - label: "Türkçe"
+        name: tr
+        widget: object
+        collapsed: true
+        required: false
+        summary: "{{fields.title}}"
+        hint: "Boş bırakırsanız İngilizce metin gösterilir."
+        fields:
+          - {label: "Başlık", name: title, widget: string, required: false}
+          - {label: "Özet", name: summary, widget: text, required: false}
+          - {label: "Metin", name: body, widget: markdown, required: false}
 
   # ------------------------------------------------------------------ EPISODES
   - name: episodes
@@ -175,6 +186,15 @@ collections:
         fields:
           - {label: "العنوان", name: title, widget: string, required: false}
           - {label: "الوصف", name: description, widget: text, required: false}
+      - label: "Türkçe"
+        name: tr
+        widget: object
+        collapsed: true
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - {label: "Başlık", name: title, widget: string, required: false}
+          - {label: "Açıklama", name: description, widget: text, required: false}
 
   # ------------------------------------------------------------------ PAGES
   - name: pages
@@ -233,6 +253,16 @@ collections:
           - {label: "العنوان", name: title, widget: string, required: false}
           - {label: "المقدمة", name: intro, widget: text, required: false}
           - {label: "المحتوى", name: body, widget: markdown, required: false}
+      - label: "Türkçe"
+        name: tr
+        widget: object
+        collapsed: true
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - {label: "Başlık", name: title, widget: string, required: false}
+          - {label: "Giriş", name: intro, widget: text, required: false}
+          - {label: "İçerik", name: body, widget: markdown, required: false}
 
   # ------------------------------------------------------------------ SETTINGS
   - name: settings
@@ -254,6 +284,7 @@ collections:
               - {label: "Libellé (français)", name: label_fr, widget: string}
               - {label: "Libellé (anglais)", name: label_en, widget: string, required: false}
               - {label: "Libellé (arabe)", name: label_ar, widget: string, required: false}
+              - {label: "Libellé (turc)", name: label_tr, widget: string, required: false}
               - {label: "Page créée dans le panneau", name: page, widget: relation, collection: pages, search_fields: [title], value_field: "{{slug}}", display_fields: [title], required: false, hint: "Choisissez une page, OU remplissez le lien ci-dessous."}
               - {label: "Lien", name: link, widget: string, required: false, hint: "Pages du site : media.html, studio.html, actualites.html, episodes.html, gallery.html · Sections de l’accueil : #apropos, #contact, #sponsors · ou une adresse complète https://… Laissez vide pour un titre de sous-menu."}
               - label: "Sous-menu"
@@ -267,6 +298,7 @@ collections:
                   - {label: "Libellé (français)", name: label_fr, widget: string}
                   - {label: "Libellé (anglais)", name: label_en, widget: string, required: false}
                   - {label: "Libellé (arabe)", name: label_ar, widget: string, required: false}
+                  - {label: "Libellé (turc)", name: label_tr, widget: string, required: false}
                   - {label: "Page créée dans le panneau", name: page, widget: relation, collection: pages, search_fields: [title], value_field: "{{slug}}", display_fields: [title], required: false, hint: "Choisissez une page, OU remplissez le lien ci-dessous."}
                   - {label: "Lien", name: link, widget: string, required: false, hint: "Pages du site : media.html, studio.html, actualites.html, episodes.html, gallery.html · Sections de l’accueil : #apropos, #contact, #sponsors · ou une adresse complète https://… Laissez vide pour un titre de sous-menu."}
       - name: site

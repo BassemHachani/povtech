@@ -15,5 +15,9 @@
   "ar": {
     "title": "دقيقة Tech · هل كتب الذكاء الاصطناعي هذا الخبر؟",
     "description": "كيف تستخدم POV Tech الذكاء الاصطناعي، وما الذي لا يفعله أبدًا، وميثاق باريس لمراسلون بلا حدود، ومشروع الميثاق التونسي بثلاثة مستويات: مسموح، مقبول مع الشفافية، ممنوع."
+  },
+  "tr": {
+    "title": "دقيقة Tech · Bu haberi yapay zekâ mı yazdı?",
+    "description": "POV Tech yapay zekâyı nasıl kullanıyor, asla neyi yapmıyor, RSF’nin Paris Şartı ve Tunus’un üç seviyeli şart taslağı: serbest, şeffaflıkla kabul edilebilir, yasak."
   }
 }

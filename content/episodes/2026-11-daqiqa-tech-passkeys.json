@@ -15,5 +15,9 @@
   "ar": {
     "title": "دقيقة Tech · مفاتيح المرور: وداعًا لكلمات السر",
     "description": "نصيحة الأسبوع: استعملوا مفاتيح المرور (Passkeys) بدل كلمات السر. تعمل ببصمة الإصبع أو الوجه، وهي أسرع وأكثر أمانًا. المقدّمة والصوت مولَّدان بالذكاء الاصطناعي."
+  },
+  "tr": {
+    "title": "دقيقة Tech · Geçiş anahtarları: şifrelere veda edin",
+    "description": "Haftanın teknoloji ipucu: şifrelerinizi geçiş anahtarlarıyla (passkey) değiştirin. Parmak izi veya yüzünüzle çalışırlar; daha hızlı ve daha güvenlidirler. Yapay zekâyla üretilmiş sunucu ve ses."
   }
 }
