@@ -297,6 +297,16 @@ for (const a of published) {
 }
 
 const shownArticles = published.concat(upcoming);
+// home: latest articles
+{
+  const latest = published.slice(0, 3);
+  const latestHTML = latest.length ? `<section class="section news-section" id="derniers" style="padding-top:0"><div class="wrap"><div class="section-head"><div>${T('div', t3('À la une', 'Latest', 'الأحدث'), 'class="kicker"')}${T('h2', t3('Les dernières histoires.', 'The latest stories.', 'آخر القصص.'))}</div>${T('a', t3('Toutes les actualités →', 'All news →', 'كل الأخبار ←'), 'class="btn btn-primary" style="margin-top:14px" href="actualites.html"')}</div>
+      <div class="news-grid">
+        ${latest.map(articleCard).join('\n        ')}
+      </div></div></section>` : '';
+  const ip = path.join(OUT, 'index.html');
+  fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace('<!--LATEST-->', latestHTML));
+}
 const usedVerticals = Object.entries(VERTICALS).filter(([k]) => shownArticles.some(a => (a.vertical || 'other') === k));
 const newsBody = pageHero(t3('POV Tech / Actualités', 'POV Tech / News', 'POV Tech / الأخبار'),
   published.length ? t3('L’actualité tech, de Tunis vers l’Afrique.', 'Tech news, from Tunis to Africa.', 'أخبار التكنولوجيا، من تونس إلى أفريقيا.') : t3('Les premières histoires arrivent.', 'The first stories are on their way.', 'القصص الأولى في الطريق.'),
