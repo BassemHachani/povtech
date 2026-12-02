@@ -61,6 +61,7 @@ collections:
         options:
           - {label: "AI & DeepTech", value: ai}
           - {label: "Fintech", value: fintech}
+          - {label: "Türkiye ↔ Afrique", value: corridor}
           - {label: "GreenTech", value: green}
           - {label: "Mobilité intelligente", value: mobility}
           - {label: "Auto / New Tech", value: auto}
@@ -155,6 +156,7 @@ collections:
       - {label: "Miniature", name: thumbnail, widget: image, required: false, choose_url: true, hint: "Facultatif pour YouTube (miniature automatique). Conseillé pour Vimeo et MP4."}
       - {label: "Durée", name: duration, widget: string, required: false, hint: "Ex. 24 min ou 0:58"}
       - {label: "Description (français)", name: description, widget: text, required: false}
+      - {label: "Script (interne, non publié)", name: script, widget: text, required: false, hint: "Découpage de la vidéo. Jamais affiché sur le site."}
       - label: "English"
         name: en
         widget: object
