@@ -308,8 +308,32 @@ const shownArticles = published.concat(upcoming);
       <div class="news-grid">
         ${latest.map(articleCard).join('\n        ')}
       </div></div></section>` : '';
+  // top slider: the 5 latest published articles that have a cover image
+  const slides = published.filter(a => a.image).slice(0, 5);
+  const ARROW = d => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const sliderHTML = slides.length ? `<section class="top-slider" aria-roledescription="carrousel" aria-label="À la une" data-fr-label="À la une" data-en-label="Top stories" data-ar-label="أبرز المقالات">
+      <div class="wrap"><div class="ts-viewport">
+        ${slides.map((a, i) => {
+          const v = VERTICALS[a.vertical] || VERTICALS.other;
+          return `<article class="ts-slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="diapositive" aria-label="${i + 1} / ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
+          <a class="ts-link" href="articles/${a.slug}.html"${i ? ' tabindex="-1"' : ''}>
+            <img src="${esc(imgSrc(a.image, ''))}" alt="${esc(a.image_alt || '')}" width="1280" height="720" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+            <span class="ts-copy">
+              <span class="news-meta">${T('span', v, 'class="pill"')}${T('span', kindT(a.kind))}${T('span', fmtDate(a.date))}</span>
+              ${T('span', tri(a, 'title'), 'class="ts-title"')}
+              ${T('span', tri(a, 'summary'), 'class="ts-summary"')}
+              <span class="ts-cta">${T('span', t3('Lire l’article', 'Read the story', 'اقرأ المقال'))}<span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </article>`;
+        }).join('\n        ')}
+        ${slides.length > 1 ? `<button type="button" class="ts-arrow ts-prev" aria-label="Article précédent" data-fr-label="Article précédent" data-en-label="Previous story" data-ar-label="المقال السابق">${ARROW('m15 18-6-6 6-6')}</button>
+        <button type="button" class="ts-arrow ts-next" aria-label="Article suivant" data-fr-label="Article suivant" data-en-label="Next story" data-ar-label="المقال التالي">${ARROW('m9 18 6-6-6-6')}</button>` : ''}
+      </div>
+      ${slides.length > 1 ? `<div class="ts-dots">${slides.map((a, i) => `<button type="button" class="ts-dot${i === 0 ? ' is-active' : ''}" aria-label="${i + 1} / ${slides.length}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : ''}
+    </div></section>` : '';
   const ip = path.join(OUT, 'index.html');
-  fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace('<!--LATEST-->', latestHTML));
+  fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace('<!--LATEST-->', latestHTML).replace('<!--SLIDER-->', sliderHTML));
 }
 const usedVerticals = Object.entries(VERTICALS).filter(([k]) => shownArticles.some(a => (a.vertical || 'other') === k));
 const newsBody = pageHero(t3('POV Tech / Actualités', 'POV Tech / News', 'POV Tech / الأخبار'),

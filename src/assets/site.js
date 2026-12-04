@@ -59,3 +59,24 @@
         setTimeout(()=>{location.href='merci.html'},400);
       }));
     })();
+
+// Top slider (home page): autoplay every 6 s, arrows, dots, swipe, keyboard; pauses on hover/focus and in background tabs
+(()=>{
+  const root=document.querySelector('.top-slider');if(!root)return;
+  const slides=[...root.querySelectorAll('.ts-slide')],dots=[...root.querySelectorAll('.ts-dot')];if(slides.length<2)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,timer=null,paused=false;
+  const show=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{const on=k===i;s.classList.toggle('is-active',on);s.setAttribute('aria-hidden',String(!on));const a=s.querySelector('a');if(on)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')});dots.forEach((d,k)=>{d.classList.toggle('is-active',k===i);if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')})};
+  const rtl=()=>document.documentElement.dir==='rtl';
+  const start=()=>{clearInterval(timer);if(!reduce&&!paused)timer=setInterval(()=>show(i+1),6000)};
+  root.querySelector('.ts-prev').addEventListener('click',()=>{show(i-1);start()});
+  root.querySelector('.ts-next').addEventListener('click',()=>{show(i+1);start()});
+  dots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);start()}));
+  root.addEventListener('mouseenter',()=>{paused=true;clearInterval(timer)});root.addEventListener('mouseleave',()=>{paused=false;start()});
+  root.addEventListener('focusin',()=>{paused=true;clearInterval(timer)});root.addEventListener('focusout',()=>{paused=false;start()});
+  root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show(rtl()?i-1:i+1);start()}else if(e.key==='ArrowLeft'){show(rtl()?i+1:i-1);start()}});
+  let x0=null;const vp=root.querySelector('.ts-viewport');
+  vp.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  vp.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45){const fwd=(dx<0)!==rtl();show(fwd?i+1:i-1);start()}},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else start()});
+  start();
+})();
