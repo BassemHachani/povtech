@@ -30,7 +30,8 @@ const t3 = (fr, en, ar, tr) => ({ fr, en, ar, tr: tr ?? trOf(en) });
 const T = (tag, t, attrs = '') => `<${tag}${attrs ? ' ' + attrs : ''} data-fr="${esc(t.fr)}" data-en="${esc(t.en)}" data-ar="${esc(t.ar)}" data-tr="${esc(t.tr ?? t.en)}">${esc(t.fr)}</${tag}>`;
 /** Long rich content: one block per language, shown by CSS from <html lang> */
 const blocks = (t, cls = '') => LANGS.map(l => `<div class="l10n ${cls}" data-l="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>${t[l]}</div>`).join('');
-const md = s => (s ? marked.parse(String(s)) : '');
+// Markdown -> HTML; images inside the text load only when the reader scrolls to them
+const md = s => (s ? marked.parse(String(s)).replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ') : '');
 const fmtDate = d => {
   if (!d) return t3('', '', '');
   const dt = new Date(String(d).slice(0, 10) + 'T12:00:00Z');
@@ -60,7 +61,7 @@ const VERTICALS = {
 };
 const VERTICAL_ART = { ai: 'articles', fintech: 'shorts', green: 'reportages', mobility: 'shorts', auto: 'articles', corridor: 'reportages', other: 'articles' };
 const KINDS = {
-  'Article': t3('Article', 'Article', 'مقال'), 'Portrait': t3('Portrait', 'Profile', 'بورتريه'),
+  'Article': t3('Article', 'Article', 'مقال'), 'Analyse': t3('Analyse', 'Analysis', 'تحليل', 'Analiz'), 'Guide': t3('Guide', 'Guide', 'دليل', 'Rehber'), 'Portrait': t3('Portrait', 'Profile', 'بورتريه'),
   'Enquête': t3('Enquête', 'Feature', 'تحقيق'), 'Décryptage': t3('Décryptage', 'Explainer', 'شرح'),
   'Reportage': t3('Reportage', 'Field report', 'ريبورتاج'), 'Vidéo courte': t3('Vidéo courte', 'Short video', 'فيديو قصير'),
   'Interview': t3('Interview', 'Interview', 'مقابلة'), 'Podcast': t3('Podcast', 'Podcast', 'بودكاست'),
@@ -144,7 +145,7 @@ function footerHTML(base, onIndex) {
     flat.filter(it => (it.page || (it.link && it.link !== 'index.html' && !it.link.startsWith('#') && !/^https?:/.test(it.link))))
       .map(it => T('a', triLabel(it), `href="${esc(resolveLink(it, base, onIndex))}"`))).join('');
   const socials = (site.socials || []).filter(s => s.url && s.name);
-  const social = socials.length ? `<div class="footer-social">${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`).join('')}</div>` : '';
+  const social = socials.length ? `<div class="footer-social">${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}">${socialIcon(s.name)}<span>${esc(s.name)}</span></a>`).join('')}</div>` : '';
   const line = t3(site.footer_line_fr || '', site.footer_line_en || site.footer_line_fr || '', site.footer_line_ar || site.footer_line_fr || '');
   return `<footer><div class="wrap">
     <div class="footer-inner">
@@ -165,13 +166,24 @@ function footerHTML(base, onIndex) {
   </div></footer>`;
 }
 
+const SOCIAL_ICONS = {
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',
+  linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10v6.5M7.5 7.3v.2M11 16.5V10m0 3c0-2 1.2-3 2.6-3S16.5 11 16.5 13v3.5"/>',
+  youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>',
+  facebook: '<path d="M14 21v-8h3l.5-3.5H14V7.8c0-1 .3-1.7 1.8-1.7h1.8V3.1A24 24 0 0 0 15 3c-2.6 0-4.4 1.6-4.4 4.5v2H7.7V13h2.9v8"/>',
+  tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.2 4.5 4.5"/>',
+  x: '<path d="m4 4 16 16M20 4 4 20"/>',
+  spotify: '<circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.5-.7 5.2-.4 7.3.8M8.6 15.4c2-.5 3.9-.3 5.5.6"/>',
+};
+const socialIcon = name => { const k = String(name).toLowerCase().replace(/[^a-z]/g, '').replace('twitter', 'x'); const d = SOCIAL_ICONS[k]; return d ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>` : ''; };
+
 const whatsappHTML = () => `<a class="whatsapp" href="https://wa.me/${esc(site.whatsapp)}" target="_blank" rel="noopener noreferrer" aria-label="Contacter POV Tech sur WhatsApp (nouvel onglet)" data-fr-label="Contacter POV Tech sur WhatsApp (nouvel onglet)" data-en-label="Contact POV Tech on WhatsApp (new tab)" data-ar-label="تواصل مع POV Tech عبر واتساب (علامة تبويب جديدة)"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><path d="M27 15.5a11 11 0 0 1-16.5 9.6L5 27l1.8-5.4A11 11 0 1 1 27 15.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10.5c.4-.5 1.2-.4 1.4.2l.8 2c.1.4 0 .8-.3 1.1l-.7.7c.9 1.8 2.3 3.2 4.1 4.1l.7-.7c.3-.3.7-.4 1.1-.3l2 .8c.6.2.7 1 .2 1.4l-1.1 1c-.7.6-1.7.8-2.6.4-3.3-1.3-5.9-3.9-7.2-7.2-.4-.9-.2-1.9.4-2.6Z" fill="currentColor"/></svg><span>WhatsApp</span></a>`;
 
 const IDENTITY = '';
 
 const LANG_SWITCH = `<div class="lang" role="group" aria-label="Choisir la langue" data-fr-label="Choisir la langue" data-en-label="Choose language" data-ar-label="اختر اللغة" dir="ltr"><button type="button" class="active" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button><button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-set-lang="ar" lang="ar" aria-label="العربية" aria-pressed="false">العربية</button></div>`;
 
-function layout({ file, base = '', title, desc, body, image, noindex = false, script = '' }) {
+function layout({ file, base = '', title, desc, body, image, noindex = false, script = '', head = '' }) {
   const url = `${SITE_URL}/${file === 'index.html' ? '' : file}`;
   const og = image ? (isExternal(image) && !image.startsWith('/') ? image : SITE_URL + (image.startsWith('/') ? image : '/' + image)) : `${SITE_URL}/assets/og-image.jpg`;
   return `<!doctype html>
@@ -193,7 +205,7 @@ function layout({ file, base = '', title, desc, body, image, noindex = false, sc
   <meta property="og:description" content="${esc(desc.fr)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${esc(og)}">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary_large_image">${head}
 </head>
 <body>
   <header class="topbar"><div class="wrap nav">
@@ -225,7 +237,9 @@ const FILTER_JS = `
   {const chips=[...document.querySelectorAll('.chip')];const cards=[...document.querySelectorAll('[data-filter-key]')];
    chips.forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.filter;
      chips.forEach(x=>{const on=x===c;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});
-     cards.forEach(k=>{k.hidden=!(f==='all'||k.dataset.filterKey===f)})}))}
+     cards.forEach(k=>{k.hidden=!(f==='all'||k.dataset.filterKey===f)});
+     try{const u=new URL(location.href);if(f==='all')u.searchParams.delete('v');else u.searchParams.set('v',f);history.replaceState(null,'',u)}catch{}}));
+   const want=new URLSearchParams(location.search).get('v');const pre=want&&chips.find(c=>c.dataset.filter===want);if(pre)pre.click()}
   </script>`;
 const chipsHTML = (entries, label) => `<div class="chips" role="group" aria-label="${esc(label.fr)}" data-fr-label="${esc(label.fr)}" data-en-label="${esc(label.en)}" data-ar-label="${esc(label.ar)}">`
   + T('button', t3('Tout', 'All', 'الكل'), 'type="button" class="chip active" data-filter="all" aria-pressed="true"')
@@ -251,39 +265,117 @@ for (const f of fs.readdirSync(OUT).filter(f => f.endsWith('.html'))) {
 fs.writeFileSync(path.join(OUT, 'robots.txt'), fs.readFileSync(path.join(OUT, 'robots.txt'), 'utf8').split(OLD_URL).join(SITE_URL));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
+// 1b. remote media: copy pictures (and temporary AI-video links) hosted elsewhere into the site,
+// so a deleted or expired link on another server never leaves a hole on POV Tech.
+// If a download fails, pictures keep their original link (with a fallback image), and an episode whose
+// temporary video can no longer be fetched is left out of the site, with a warning in the build log.
+const TEMP_VIDEO_HOSTS = /(^|\.)klingai\.com$/i;
+const REMOTE_DIR = 'assets/uploads/remote';
+const remoteCache = new Map();
+async function localize(url, kind = 'image') {
+  if (!url || !/^https?:\/\//i.test(url)) return url;
+  if (remoteCache.has(url)) return remoteCache.get(url);
+  let out = url;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'Mozilla/5.0 (POV Tech site build)' } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const type = res.headers.get('content-type') || '';
+    if (kind === 'image' && !type.startsWith('image/')) throw new Error('not an image: ' + type);
+    const ext = kind === 'video' ? 'mp4' : (type.match(/image\/(jpeg|png|webp|gif|avif)/)?.[1] || 'jpg').replace('jpeg', 'jpg');
+    const name = (await import('node:crypto')).createHash('sha1').update(url).digest('hex').slice(0, 16) + '.' + ext;
+    fs.mkdirSync(path.join(OUT, REMOTE_DIR), { recursive: true });
+    fs.writeFileSync(path.join(OUT, REMOTE_DIR, name), Buffer.from(await res.arrayBuffer()));
+    out = '/' + REMOTE_DIR + '/' + name;
+  } catch (err) {
+    console.warn(`Remote ${kind} not copied (${err.message}): ${url.slice(0, 90)}`);
+  }
+  remoteCache.set(url, out);
+  return out;
+}
+const isTempVideo = u => { try { return TEMP_VIDEO_HOSTS.test(new URL(u).hostname); } catch { return false; } };
+for (const a of articles) {
+  a.image = await localize(a.image);
+  for (const l of ['', 'en', 'ar', 'tr']) {
+    const o = l ? a[l] : a;
+    if (o?.body) for (const m of [...String(o.body).matchAll(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)/g)]) o.body = o.body.split(m[1]).join(await localize(m[1]));
+  }
+}
+for (const e of [...episodes]) {
+  e.thumbnail = await localize(e.thumbnail);
+  if (e.video && isTempVideo(e.video)) {
+    e.video = await localize(e.video, 'video');
+    if (isTempVideo(e.video)) { console.warn(`Episode hidden (temporary video link expired, upload the MP4 in the panel): ${e.slug}`); episodes.splice(episodes.indexOf(e), 1); }
+  }
+}
+/** Pictures still hosted elsewhere: show the vertical's illustration if the link breaks. */
+const fallback = (src, vertical, base = '') => /^https?:/i.test(src) ? ` onerror="this.onerror=null;this.src='${base}assets/media-${VERTICAL_ART[vertical] || 'articles'}.svg'"` : '';
+
 // 2. articles
 const published = articles.filter(a => a.status === 'published');
 const upcoming = articles.filter(a => a.status === 'upcoming').reverse();
 const readMin = a => Math.max(1, Math.round(String(a.body || '').split(/\s+/).filter(Boolean).length / 200));
 
-function articleCard(a) {
+function articleCard(a, base = '') {
   const v = VERTICALS[a.vertical] || VERTICALS.other;
   const live = a.status === 'published';
-  const href = `articles/${a.slug}.html`;
-  const img = a.image ? `<img src="${esc(imgSrc(a.image, ''))}" width="800" height="500" alt="${esc(a.image_alt || '')}" loading="lazy" decoding="async">`
-    : `<img src="assets/media-${VERTICAL_ART[a.vertical] || 'articles'}.svg" width="800" height="500" alt="" loading="lazy" decoding="async">`;
+  const href = `${base}articles/${a.slug}.html`;
+  const img = a.image ? `<img src="${esc(imgSrc(a.image, base))}" width="800" height="500" alt="${esc(a.image_alt || '')}" loading="lazy" decoding="async"${fallback(a.image, a.vertical, base)}>`
+    : `<img src="${base}assets/media-${VERTICAL_ART[a.vertical] || 'articles'}.svg" width="800" height="500" alt="" loading="lazy" decoding="async">`;
   const badge = live ? '' : T('span', t3('Bientôt', 'Coming soon', 'قريبًا'), 'class="soon"');
   const title = tri(a, 'title');
   return `<article class="news-card${live ? ' is-live' : ''}" data-filter-key="${esc(a.vertical || 'other')}">
           <div class="news-media">${img}${badge}</div>
           <div class="news-copy">
-            <div class="news-meta">${T('span', v, 'class="pill"')}${T('span', kindT(a.kind))}${live ? T('span', fmtDate(a.date)) : ''}</div>
+            <div class="news-meta">${T('span', v, 'class="pill"')}${T('span', kindT(a.kind))}${live ? T('span', fmtDate(a.date)) : ''}${live ? `<span class="read-time" dir="ltr">${readMin(a)} min</span>` : ''}</div>
             ${live ? `<h2><a href="${href}">${T('span', title)}</a></h2>` : T('h2', title)}
             ${T('p', tri(a, 'summary'))}
           </div>
         </article>`;
 }
 
-for (const a of published) {
+/** Newsletter sign-up. With a sign-up link in Réglages (newsletter_url), the button opens it;
+ *  otherwise the form opens a ready-to-send e-mail to POV Tech. */
+const newsletterHTML = (base = '') => `<section class="section newsletter" id="newsletter"><div class="wrap"><div class="nl-box">
+      <div>${T('div', t3('Newsletter', 'Newsletter', 'النشرة البريدية', 'Bülten'), 'class="kicker"')}
+        ${T('h2', t3('La semaine tech en Afrique, dans votre boîte mail.', 'This week in African tech, in your inbox.', 'أسبوع التكنولوجيا في إفريقيا، في بريدك الإلكتروني.', 'Afrika’da teknoloji haftası, e-posta kutunuzda.'))}
+        ${T('p', t3('Chaque semaine : les levées de fonds, les lancements et les idées qui comptent, de Tunis au reste du continent. Gratuit, sans spam.', 'Every week: the funding rounds, launches and ideas that matter, from Tunis to the rest of the continent. Free, no spam.', 'كل أسبوع: جولات التمويل والإطلاقات والأفكار المهمة، من تونس إلى بقية القارة. مجانًا ودون رسائل مزعجة.', 'Her hafta: Tunus’tan kıtanın geri kalanına önemli yatırım turları, lansmanlar ve fikirler. Ücretsiz, spam yok.'))}</div>
+      ${site.newsletter_url
+        ? `<div class="nl-form"><a class="btn btn-primary" href="${esc(site.newsletter_url)}" target="_blank" rel="noopener noreferrer">${T('span', t3('Je m’abonne', 'Subscribe', 'اشترك', 'Abone ol'))}<span aria-hidden="true">↗</span></a></div>`
+        : `<form class="nl-form" data-newsletter="${esc(site.email)}">
+        <label class="nl-label" for="nl-email-${base ? 'a' : 'h'}">${T('span', t3('Votre e-mail', 'Your email', 'بريدك الإلكتروني', 'E-posta adresiniz'))}</label>
+        <div class="nl-row"><input id="nl-email-${base ? 'a' : 'h'}" name="email" type="email" autocomplete="email" required placeholder="nom@exemple.com" dir="ltr"><button class="btn btn-primary" type="submit">${T('span', t3('Je m’abonne', 'Subscribe', 'اشترك', 'Abone ol'))}</button></div>
+        ${T('p', t3('Votre demande s’ouvre dans votre messagerie, prête à envoyer.', 'Your request opens in your email app, ready to send.', 'يُفتح طلبك في تطبيق البريد، جاهزًا للإرسال.', 'Talebiniz e-posta uygulamanızda gönderilmeye hazır açılır.'), 'class="form-note"')}
+      </form>`}
+    </div></div></section>`;
+const ld = obj => `\n  <script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+const absUrl = p => (!p ? '' : /^https?:/i.test(p) ? p : SITE_URL + '/' + String(p).replace(/^\//, ''));
+
+for (const [idx, a] of published.entries()) {
   const base = '../';
   const v = VERTICALS[a.vertical] || VERTICALS.other;
   const title = tri(a, 'title');
   const bodies = { fr: md(a.body), en: md(a.en?.body || a.body), ar: md(a.ar?.body || a.body), tr: md(a.tr?.body || a.en?.body || a.body) };
   const url = `${SITE_URL}/articles/${a.slug}.html`;
   const enc = encodeURIComponent(url);
-  const cover = a.image ? `<figure><img src="${esc(imgSrc(a.image, base))}" alt="${esc(a.image_alt || '')}">${a.image_alt ? `<figcaption>${esc(a.image_alt)}</figcaption>` : ''}</figure>` : '';
+  const cover = a.image ? `<figure><img src="${esc(imgSrc(a.image, base))}" alt="${esc(a.image_alt || '')}" fetchpriority="high"${fallback(a.image, a.vertical, base)}>${a.image_alt ? `<figcaption>${esc(a.image_alt)}</figcaption>` : ''}</figure>` : '';
   const vid = a.video ? `<div class="article-player">${player(a.video, a.video_format, '', 'Lire la vidéo', base)}</div>` : '';
-  const body = `    <article class="article">
+  // what to read next: the next older story (or the newest one), then up to 3 more, same vertical first
+  const next = published[idx + 1] || (published[0] !== a ? published[0] : null);
+  const others = published.filter(o => o !== a && o !== next);
+  const related = others.filter(o => o.vertical === a.vertical).concat(others.filter(o => o.vertical !== a.vertical)).slice(0, 3);
+  const nextHTML = next ? `<a class="next-card" href="${next.slug}.html">
+          ${next.image ? `<img src="${esc(imgSrc(next.image, base))}" alt="" loading="lazy" decoding="async"${fallback(next.image, next.vertical, base)}>` : `<img src="${base}assets/media-${VERTICAL_ART[next.vertical] || 'articles'}.svg" alt="" loading="lazy">`}
+          <span class="nc-copy">${T('span', t3('À lire ensuite', 'Read next', 'اقرأ أيضًا', 'Sıradaki yazı'), 'class="nc-kicker"')}${T('b', tri(next, 'title'))}<span class="nc-meta">${T('span', VERTICALS[next.vertical] || VERTICALS.other)} · <span dir="ltr">${readMin(next)} min</span></span></span>
+        </a>` : '';
+  const relatedHTML = related.length ? `${T('h2', t3('À lire aussi', 'You may also like', 'قد يهمّك أيضًا', 'Bunlar da ilginizi çekebilir'), 'class="section-title"')}
+        <div class="news-grid">${related.map(o => articleCard(o, base)).join('')}</div>` : '';
+  const head = ld({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title.fr, description: tri(a, 'summary').fr,
+    image: a.image ? [absUrl(a.image)] : undefined, datePublished: String(a.date).slice(0, 10), dateModified: String(a.updated || a.date).slice(0, 10),
+    inLanguage: ['fr', 'en', 'ar', 'tr'], author: { '@type': 'Person', name: a.author || 'Bassem Hachani' },
+    publisher: { '@type': 'Organization', name: 'POV Tech', logo: { '@type': 'ImageObject', url: SITE_URL + '/assets/apple-touch-icon.png' } },
+    mainEntityOfPage: url, articleSection: (VERTICALS[a.vertical] || VERTICALS.other).fr });
+  const body = `    <div class="read-progress" aria-hidden="true"><span></span></div>
+    <article class="article">
       <header class="article-hero"><div class="wrap article-wrap">
         <div class="news-meta">${T('span', v, 'class="pill"')}${T('span', kindT(a.kind))}<span dir="ltr">${readMin(a)} min</span></div>
         ${T('h1', title)}
@@ -296,8 +388,13 @@ for (const a of published) {
         <div class="share">${T('span', t3('Partager', 'Share', 'شارك'))}<a href="https://wa.me/?text=${enc}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${enc}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener noreferrer">Facebook</a></div>
         <p class="back">${T('a', t3('← Toutes les actualités', '← All news', 'كل الأخبار →'), `href="${base}actualites.html"`)}</p>
       </div>
-    </article>`;
-  write(`articles/${a.slug}.html`, layout({ file: `articles/${a.slug}.html`, base, title: { fr: title.fr + ' | POV Tech', en: title.en + ' | POV Tech', ar: title.ar + ' | POV Tech', tr: title.tr + ' | POV Tech' }, desc: tri(a, 'summary'), body, image: a.image }));
+    </article>
+    <section class="read-next"><div class="wrap">
+        ${nextHTML}
+        ${relatedHTML}
+    </div></section>
+${newsletterHTML(base)}`;
+  write(`articles/${a.slug}.html`, layout({ file: `articles/${a.slug}.html`, base, title: { fr: title.fr + ' | POV Tech', en: title.en + ' | POV Tech', ar: title.ar + ' | POV Tech', tr: title.tr + ' | POV Tech' }, desc: tri(a, 'summary'), body, image: a.image, head }));
 }
 
 const shownArticles = published.concat(upcoming);
@@ -306,7 +403,7 @@ const shownArticles = published.concat(upcoming);
   const latest = published.slice(0, 3);
   const latestHTML = latest.length ? `<section class="section news-section" id="derniers" style="padding-top:0"><div class="wrap"><div class="section-head"><div>${T('div', t3('À la une', 'Latest', 'الأحدث'), 'class="kicker"')}${T('h2', t3('Les dernières histoires.', 'The latest stories.', 'آخر القصص.'))}</div>${T('a', t3('Toutes les actualités →', 'All news →', 'كل الأخبار ←'), 'class="btn btn-primary" style="margin-top:14px" href="actualites.html"')}</div>
       <div class="news-grid">
-        ${latest.map(articleCard).join('\n        ')}
+        ${latest.map(a => articleCard(a)).join('\n        ')}
       </div></div></section>` : '';
   // top slider: the 5 latest published articles that have a cover image
   const slides = published.filter(a => a.image).slice(0, 5);
@@ -317,12 +414,12 @@ const shownArticles = published.concat(upcoming);
           const v = VERTICALS[a.vertical] || VERTICALS.other;
           return `<article class="ts-slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="diapositive" aria-label="${i + 1} / ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
           <a class="ts-link" href="articles/${a.slug}.html"${i ? ' tabindex="-1"' : ''}>
-            <img src="${esc(imgSrc(a.image, ''))}" alt="${esc(a.image_alt || '')}" width="1280" height="720" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+            <img src="${esc(imgSrc(a.image, ''))}" alt="${esc(a.image_alt || '')}" width="1280" height="720"${i === 0 ? '' : ' loading="lazy"'} decoding="async"${fallback(a.image, a.vertical)}>
             <span class="ts-copy">
               <span class="news-meta">${T('span', v, 'class="pill"')}${T('span', kindT(a.kind))}${T('span', fmtDate(a.date))}</span>
               ${T('span', tri(a, 'title'), 'class="ts-title"')}
               ${T('span', tri(a, 'summary'), 'class="ts-summary"')}
-              <span class="ts-cta">${T('span', t3('Lire l’article', 'Read the story', 'اقرأ المقال'))}<span aria-hidden="true">→</span></span>
+              <span class="ts-cta">${T('span', t3('Lire l’article', 'Read the story', 'اقرأ المقال', 'Haberi oku'))}<span aria-hidden="true">→</span></span>
             </span>
           </a>
         </article>`;
@@ -332,19 +429,50 @@ const shownArticles = published.concat(upcoming);
       </div>
       ${slides.length > 1 ? `<div class="ts-dots">${slides.map((a, i) => `<button type="button" class="ts-dot${i === 0 ? ' is-active' : ''}" aria-label="${i + 1} / ${slides.length}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : ''}
     </div></section>` : '';
+  // headline ticker: the latest titles, scrolling (the list is doubled for a seamless loop)
+  const tick = published.slice(0, 8);
+  const tickItems = hidden => tick.map(a => `<a href="articles/${a.slug}.html"${hidden ? ' tabindex="-1"' : ''}>${T('span', tri(a, 'title'))}</a>`).join('');
+  const tickerHTML = tick.length ? `<section class="ticker" aria-label="Dernières infos" data-fr-label="Dernières infos" data-en-label="Latest headlines" data-ar-label="آخر الأخبار" data-tr-label="Son haberler"><div class="wrap">
+      ${T('span', t3('Dernières infos', 'Latest', 'آخر الأخبار', 'Son haberler'), 'class="ticker-label"')}
+      <div class="ticker-track"><div class="ticker-run"><div class="ticker-set">${tickItems(false)}</div><div class="ticker-set" aria-hidden="true">${tickItems(true)}</div></div></div>
+    </div></section>` : '';
+  // دقيقة Tech: vertical videos, silent preview on hover / when on screen
+  const reels = episodes.filter(e => e.video).slice(0, 8);
+  const reelsHTML = reels.length ? `<section class="section reels-section" id="videos"><div class="wrap">
+      <div class="section-head"><div>${T('div', t3('دقيقة Tech · Vidéos', 'دقيقة Tech · Videos', 'دقيقة Tech · فيديو', 'دقيقة Tech · Videolar'), 'class="kicker"')}${T('h2', t3('Une minute pour comprendre.', 'One minute to get it.', 'دقيقة واحدة لتفهم.', 'Anlamak için bir dakika.'))}</div>
+      ${T('a', t3('Toutes les vidéos →', 'All videos →', 'كل الفيديوهات ←', 'Tüm videolar →'), 'class="btn btn-primary" href="episodes.html"')}</div>
+      <div class="reels">${reels.map(e => {
+        const v = parseVideo(e.video);
+        const poster = e.thumbnail ? imgSrc(e.thumbnail, '') : (v?.thumb || '');
+        const media = v?.kind === 'file'
+          ? `<video muted loop playsinline preload="none"${poster ? ` poster="${esc(poster)}"` : ''} data-src="${esc(imgSrc(v.src, ''))}"></video>`
+          : (poster ? `<img src="${esc(poster)}" alt="" loading="lazy" decoding="async">` : '');
+        return `<a class="reel" href="episodes.html#ep-${esc(e.slug)}">${media}${PLAY}<span class="reel-copy">${e.duration ? `<span class="reel-dur" dir="ltr">${esc(e.duration)}</span>` : ''}${T('b', tri(e, 'title'))}</span></a>`;
+      }).join('')}</div>
+    </div></section>` : '';
+  // article count on each vertical card
+  const countFor = k => { const n = published.filter(a => (a.vertical || 'other') === k).length;
+    return n ? T('span', t3(`${n} article${n > 1 ? 's' : ''} →`, `${n} article${n > 1 ? 's' : ''} →`, `${n} ${n > 2 && n < 11 ? 'مقالات' : 'مقال'} ←`, `${n} makale →`), 'class="pillar-count"')
+      : T('span', t3('Bientôt', 'Coming soon', 'قريبًا', 'Yakında'), 'class="pillar-count is-soon"'); };
+  const homeLD = ld({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Organization', '@id': SITE_URL + '/#org', name: 'POV Tech', url: SITE_URL + '/', logo: SITE_URL + '/assets/apple-touch-icon.png', email: site.email,
+      sameAs: (site.socials || []).map(x => x.url).filter(Boolean), parentOrganization: { '@type': 'Organization', name: 'Chillout Prod' } },
+    { '@type': 'WebSite', name: 'POV Tech', url: SITE_URL + '/', inLanguage: ['fr', 'en', 'ar', 'tr'], publisher: { '@id': SITE_URL + '/#org' } }] });
   const ip = path.join(OUT, 'index.html');
-  fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace('<!--LATEST-->', latestHTML).replace('<!--SLIDER-->', sliderHTML));
+  fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace('<!--LATEST-->', latestHTML).replace('<!--SLIDER-->', sliderHTML)
+    .replace('<!--TICKER-->', tickerHTML).replace('<!--REELS-->', reelsHTML).replace('<!--NEWSLETTER-->', newsletterHTML(''))
+    .replace(/<!--COUNT:(\w+)-->/g, (m, k) => countFor(k)).replace('</head>', homeLD + '\n</head>'));
 }
 const usedVerticals = Object.entries(VERTICALS).filter(([k]) => shownArticles.some(a => (a.vertical || 'other') === k));
 const newsBody = pageHero(t3('POV Tech / Actualités', 'POV Tech / News', 'POV Tech / الأخبار'),
   published.length ? t3('L’actualité tech, de Tunis vers l’Afrique.', 'Tech news, from Tunis to Africa.', 'أخبار التكنولوجيا، من تونس إلى أفريقيا.') : t3('Les premières histoires arrivent.', 'The first stories are on their way.', 'القصص الأولى في الطريق.'),
   t3('Articles, reportages et vidéos sur la tech en Tunisie et en Afrique.', 'Articles, field reports and videos on tech in Tunisia and Africa.', 'مقالات وريبورتاجات وفيديوهات عن التكنولوجيا في تونس وأفريقيا.'),
-  published.length ? t3(`${published.length} article${published.length > 1 ? 's' : ''}`, `${published.length} article${published.length > 1 ? 's' : ''}`, `${published.length} مقال`) : t3('Lancement · Décembre 2026', 'Launch · December 2026', 'الانطلاقة · ديسمبر 2026'))
+  published.length ? t3(`${published.length} article${published.length > 1 ? 's' : ''}`, `${published.length} article${published.length > 1 ? 's' : ''}`, `${published.length} مقال`, `${published.length} makale`) : t3('Lancement · Décembre 2026', 'Launch · December 2026', 'الانطلاقة · ديسمبر 2026'))
   + `
     <section class="section news-section"><div class="wrap">
       ${usedVerticals.length > 1 ? chipsHTML(usedVerticals, t3('Filtrer par verticale', 'Filter by vertical', 'تصفية حسب المجال')) : ''}
       <div class="news-grid">
-        ${shownArticles.map(articleCard).join('\n        ') || T('p', t3('Aucun article pour le moment.', 'No articles yet.', 'لا توجد مقالات حاليًا.'), 'class="empty"')}
+        ${shownArticles.map(a => articleCard(a)).join('\n        ') || T('p', t3('Aucun article pour le moment.', 'No articles yet.', 'لا توجد مقالات حاليًا.'), 'class="empty"')}
       </div>
       ${ctaHTML(t3('Vous avez une histoire tech à raconter ?', 'Got a tech story to tell?', 'لديك قصة تقنية ترويها؟'), t3('Startup, chercheur, initiative locale : proposez votre sujet à la rédaction.', 'Startup, researcher or local initiative: suggest your story to the newsroom.', 'شركة ناشئة أو باحث أو مبادرة محلية: اقترح موضوعك على فريق التحرير.'), t3('Proposer un sujet', 'Suggest a story', 'اقترح موضوعًا'), 'index.html#contact')}
     </div></section>`;
@@ -355,7 +483,7 @@ function episodeCard(e) {
   const show = SHOWS[e.show] || SHOWS.autre;
   const title = tri(e, 'title');
   const fmt = e.format === '9:16' ? '9:16' : '16:9';
-  return `<article class="episode ${fmt === '9:16' ? 'is-vertical' : 'is-wide'}" data-filter-key="${esc(e.show || 'autre')}">
+  return `<article class="episode ${fmt === '9:16' ? 'is-vertical' : 'is-wide'}" id="ep-${esc(e.slug)}" data-filter-key="${esc(e.show || 'autre')}">
           ${player(e.video, fmt, e.thumbnail, 'Lire : ' + title.fr, '')}
           <div class="episode-copy">
             <div class="news-meta">${T('span', show.name, 'class="pill"')}<span class="fmt" dir="ltr">${fmt}</span>${e.duration ? `<span dir="ltr">${esc(e.duration)}</span>` : ''}${e.date ? T('span', fmtDate(e.date)) : ''}</div>
@@ -376,7 +504,7 @@ const showCards = ['pov-talks', '60-secondes', 'terrain'].map(k => {
 const usedShows = Object.entries(SHOWS).filter(([k]) => episodes.some(e => (e.show || 'autre') === k)).map(([k, s]) => [k, s.name]);
 const epBody = pageHero(t3('POV Tech / Vidéos & podcasts', 'POV Tech / Videos & podcasts', 'POV Tech / فيديو وبودكاست'), t3('À écouter. À regarder.', 'Listen. Watch.', 'استمع. شاهد.'),
   t3('Podcasts vidéo, formats courts et reportages : nos programmes, en arabe, en français et en anglais.', 'Video podcasts, short formats and field reports: our shows, in Arabic, French and English.', 'بودكاست فيديو وصيغ قصيرة وريبورتاجات: برامجنا بالعربية والفرنسية والإنجليزية.'),
-  episodes.length ? t3(`${episodes.length} épisode${episodes.length > 1 ? 's' : ''}`, `${episodes.length} episode${episodes.length > 1 ? 's' : ''}`, `${episodes.length} حلقة`) : t3('03 programmes', '03 shows', '03 برامج'))
+  episodes.length ? t3(`${episodes.length} épisode${episodes.length > 1 ? 's' : ''}`, `${episodes.length} episode${episodes.length > 1 ? 's' : ''}`, `${episodes.length} حلقة`, `${episodes.length} bölüm`) : t3('03 programmes', '03 shows', '03 برامج'))
   + `
     <section class="section"><div class="wrap">
       ${episodes.length ? `${T('h2', t3('Derniers épisodes', 'Latest episodes', 'أحدث الحلقات'), 'class="section-title"')}
@@ -417,6 +545,20 @@ if (BASE_PATH) {
     const s = fs.readFileSync(f, 'utf8');
     const t = s.replace(/(\s(?:src|href|poster|action)=")\/(?!\/)/g, `$1${BASE_PATH}/`);
     if (t !== s) fs.writeFileSync(f, t);
+  }
+}
+
+// ---------------------------------------------------------------- hreflang
+// One address per page, four languages: ?lang=en|ar|tr opens the page in that language (site.js).
+{
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'admin' ? [] : walk(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+  for (const f of walk(OUT)) {
+    let s = fs.readFileSync(f, 'utf8');
+    const m = s.match(/<link rel="canonical" href="([^"]+)">/);
+    if (!m || s.includes('hreflang=')) continue;
+    const u = m[1];
+    const alt = [`<link rel="alternate" hreflang="fr" href="${u}">`, ...['en', 'ar', 'tr'].map(l => `<link rel="alternate" hreflang="${l}" href="${u}?lang=${l}">`), `<link rel="alternate" hreflang="x-default" href="${u}">`].join('\n  ');
+    fs.writeFileSync(f, s.replace(m[0], m[0] + '\n  ' + alt));
   }
 }
 

@@ -70,7 +70,7 @@ collections:
         name: kind
         widget: select
         default: Article
-        options: [Article, Portrait, Enquête, Décryptage, Reportage, Interview, Vidéo courte, Podcast]
+        options: [Article, Analyse, Guide, Portrait, Enquête, Décryptage, Reportage, Interview, Vidéo courte, Podcast]
       - {label: Auteur, name: author, widget: string, default: "Bassem Hachani"}
       - {label: "Image principale", name: image, widget: image, required: false, choose_url: true}
       - {label: "Description de l’image", name: image_alt, widget: string, required: false, hint: "Ce que montre l’image (lu par Google et les lecteurs d’écran)."}
@@ -312,6 +312,7 @@ collections:
           - {label: "Ligne du pied de page (français)", name: footer_line_fr, widget: string, required: false}
           - {label: "Ligne du pied de page (anglais)", name: footer_line_en, widget: string, required: false}
           - {label: "Ligne du pied de page (arabe)", name: footer_line_ar, widget: string, required: false}
+          - {label: "Lien d’inscription à la newsletter", name: newsletter_url, widget: string, required: false, hint: "Facultatif. Lien de votre formulaire Brevo, Substack, Mailchimp… Vide : le bouton ouvre un e-mail prêt à envoyer."}
           - label: "Réseaux sociaux"
             name: socials
             widget: list

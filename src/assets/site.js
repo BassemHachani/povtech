@@ -27,6 +27,8 @@
       buttons.forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.setLang)));
       let initial='fr';
       try{const saved=localStorage.getItem('povtech-language');if(languages.includes(saved))initial=saved}catch{}
+      // ?lang=en|ar|tr in the address (used by search engines and shared links) wins over the saved choice
+      const asked=new URLSearchParams(location.search).get('lang');if(languages.includes(asked))initial=asked;
       setLanguage(initial);
     })();
 
@@ -79,4 +81,56 @@
   vp.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45){const fwd=(dx<0)!==rtl();show(fwd?i+1:i-1);start()}},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else start()});
   start();
+})();
+
+// v4: motion and engagement. Everything here is optional: without JavaScript the page shows in full.
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData=navigator.connection&&navigator.connection.saveData;
+
+  // reveal blocks as they scroll into view
+  if(!reduce&&'IntersectionObserver' in window){
+    const sel='.section-head,.project-card,.pillar,.news-card,.journey,.about-grid>*,.format,.reel,.show,.episode,.service,.nl-box,.contact-grid>*,.next-card,.gallery-item,.content-card';
+    const els=[...document.querySelectorAll(sel)].filter(el=>el.getBoundingClientRect().top>innerHeight*.9);
+    const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('is-in');io.unobserve(t);setTimeout(()=>{t.classList.remove('reveal','is-in');t.style.transitionDelay=''},1300)}}),{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=Math.min(sib,5)*70+'ms';el.classList.add('reveal');io.observe(el)});
+  }
+
+  // count up the key figures (04, 06, 15+)
+  const nums=[...document.querySelectorAll('.proof-num')];
+  if(nums.length&&!reduce&&'IntersectionObserver' in window){
+    const run=el=>{const m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;const end=+m[1],pad=m[1].length,suf=m[2],t0=performance.now(),d=1200;
+      const step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=String(v).padStart(pad,'0')+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.6});
+    nums.forEach(n=>io.observe(n));
+  }
+
+  // دقيقة Tech reels: silent preview on hover (mouse) or while on screen (touch); never with data saver or reduced motion
+  const reels=[...document.querySelectorAll('.reel video[data-src]')];
+  if(reels.length&&!reduce&&!saveData){
+    const play=v=>{if(!v.src)v.src=v.dataset.src;const p=v.play();if(p)p.then(()=>v.closest('.reel').classList.add('is-playing')).catch(()=>{})};
+    const stop=v=>{v.pause();v.closest('.reel').classList.remove('is-playing')};
+    if(matchMedia('(hover: hover)').matches){
+      reels.forEach(v=>{const r=v.closest('.reel');r.addEventListener('mouseenter',()=>play(v));r.addEventListener('mouseleave',()=>stop(v));r.addEventListener('focus',()=>play(v));r.addEventListener('blur',()=>stop(v))});
+    }else if('IntersectionObserver' in window){
+      const io=new IntersectionObserver(es=>es.forEach(e=>{e.intersectionRatio>.75?play(e.target):stop(e.target)}),{threshold:[0,.75]});
+      reels.forEach(v=>io.observe(v));
+    }
+  }
+
+  // article reading progress
+  const bar=document.querySelector('.read-progress span'),art=document.querySelector('.article');
+  if(bar&&art){let raf=0;const upd=()=>{raf=0;const r=art.getBoundingClientRect(),total=r.height-innerHeight;bar.style.transform='scaleX('+Math.max(0,Math.min(1,total>0?-r.top/total:1))+')'};
+    addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd()}
+
+  // WhatsApp button on phones: shows after the first screen
+  const wa=document.querySelector('.whatsapp');
+  if(wa){let raf=0;const upd=()=>{raf=0;wa.classList.toggle('is-visible',scrollY>innerHeight*.6)};addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd()}
+
+  // newsletter without a sign-up service: opens a ready-to-send e-mail
+  document.querySelectorAll('form[data-newsletter]').forEach(f=>f.addEventListener('submit',e=>{
+    e.preventDefault();const em=(f.elements.email.value||'').trim();if(!em)return;
+    const lang=document.documentElement.lang||'fr';
+    location.href='mailto:'+f.dataset.newsletter+'?subject='+encodeURIComponent('Newsletter POV Tech')+'&body='+encodeURIComponent('Inscription à la newsletter POV Tech / Newsletter sign-up\n\nE-mail : '+em+'\nLangue / Language : '+lang);
+  }));
 })();
