@@ -209,7 +209,7 @@ function layout({ file, base = '', title, desc, body, image, noindex = false, sc
 </head>
 <body>
   <header class="topbar"><div class="wrap nav">
-    <a class="brand" href="${base}index.html" aria-label="POV Tech, accueil" data-fr-label="POV Tech, accueil" data-en-label="POV Tech, home" data-ar-label="POV Tech، الصفحة الرئيسية"><span class="brand-mark">POV</span><span>POV Tech<small data-fr="Média / studio" data-en="Media / studio" data-ar="إعلام / استوديو">Média / studio</small></span></a>
+    <a class="brand" href="${base}index.html" aria-label="POV Tech, accueil" data-fr-label="POV Tech, accueil" data-en-label="POV Tech, home" data-ar-label="POV Tech، الصفحة الرئيسية"><img class="brand-logo" src="${base}assets/logo/pov-tech-logo-on-dark.svg" alt="" width="498" height="132"></a>
     <div class="nav-right">${navHTML(file, base, false)}${LANG_SWITCH}</div>
   </div></header>
   <main id="home">
@@ -372,7 +372,7 @@ for (const [idx, a] of published.entries()) {
   const head = ld({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title.fr, description: tri(a, 'summary').fr,
     image: a.image ? [absUrl(a.image)] : undefined, datePublished: String(a.date).slice(0, 10), dateModified: String(a.updated || a.date).slice(0, 10),
     inLanguage: ['fr', 'en', 'ar', 'tr'], author: { '@type': 'Person', name: a.author || 'Bassem Hachani' },
-    publisher: { '@type': 'Organization', name: 'POV Tech', logo: { '@type': 'ImageObject', url: SITE_URL + '/assets/apple-touch-icon.png' } },
+    publisher: { '@type': 'Organization', name: 'POV Tech', logo: { '@type': 'ImageObject', url: SITE_URL + '/assets/logo/pov-icon-512.png' } },
     mainEntityOfPage: url, articleSection: (VERTICALS[a.vertical] || VERTICALS.other).fr });
   const body = `    <div class="read-progress" aria-hidden="true"><span></span></div>
     <article class="article">
@@ -455,7 +455,7 @@ const shownArticles = published.concat(upcoming);
     return n ? T('span', t3(`${n} article${n > 1 ? 's' : ''} →`, `${n} article${n > 1 ? 's' : ''} →`, `${n} ${n > 2 && n < 11 ? 'مقالات' : 'مقال'} ←`, `${n} makale →`), 'class="pillar-count"')
       : T('span', t3('Bientôt', 'Coming soon', 'قريبًا', 'Yakında'), 'class="pillar-count is-soon"'); };
   const homeLD = ld({ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Organization', '@id': SITE_URL + '/#org', name: 'POV Tech', url: SITE_URL + '/', logo: SITE_URL + '/assets/apple-touch-icon.png', email: site.email,
+    { '@type': 'Organization', '@id': SITE_URL + '/#org', name: 'POV Tech', url: SITE_URL + '/', logo: SITE_URL + '/assets/logo/pov-icon-512.png', email: site.email,
       sameAs: (site.socials || []).map(x => x.url).filter(Boolean), parentOrganization: { '@type': 'Organization', name: 'Chillout Prod' } },
     { '@type': 'WebSite', name: 'POV Tech', url: SITE_URL + '/', inLanguage: ['fr', 'en', 'ar', 'tr'], publisher: { '@id': SITE_URL + '/#org' } }] });
   const ip = path.join(OUT, 'index.html');

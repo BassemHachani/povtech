@@ -401,3 +401,8 @@ a.pillar{border-top:3px solid var(--acc,var(--line))}
 /* IBM Plex Arabic stops at 700: use it rather than a faked heavier weight */
 html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] .next-card b{font-weight:700}
 .chip[data-v="other"]:before{display:none}
+
+/* v6: POV tech logo */
+.brand-logo{display:block;height:44px;width:auto}
+@media(max-width:680px){.brand-logo{height:36px}}
+.brand-logo{direction:ltr}
