@@ -243,7 +243,7 @@ const FILTER_JS = `
   </script>`;
 const chipsHTML = (entries, label) => `<div class="chips" role="group" aria-label="${esc(label.fr)}" data-fr-label="${esc(label.fr)}" data-en-label="${esc(label.en)}" data-ar-label="${esc(label.ar)}">`
   + T('button', t3('Tout', 'All', 'الكل'), 'type="button" class="chip active" data-filter="all" aria-pressed="true"')
-  + entries.map(([k, t]) => T('button', t, `type="button" class="chip" data-filter="${esc(k)}" aria-pressed="false"`)).join('') + '</div>';
+  + entries.map(([k, t]) => T('button', t, `type="button" class="chip" data-filter="${esc(k)}" data-v="${esc(k)}" aria-pressed="false"`)).join('') + '</div>';
 const ctaHTML = (h, p, btn, href) => `<div class="page-cta"><div>${T('h2', h)}${T('p', p)}</div><a class="btn btn-primary" href="${href}">${T('span', btn)}<span aria-hidden="true">↗</span></a></div>`;
 
 // ================================================================ build
@@ -326,7 +326,7 @@ function articleCard(a, base = '') {
   return `<article class="news-card${live ? ' is-live' : ''}" data-filter-key="${esc(a.vertical || 'other')}">
           <div class="news-media">${img}${badge}</div>
           <div class="news-copy">
-            <div class="news-meta">${T('span', v, 'class="pill"')}${T('span', kindT(a.kind))}${live ? T('span', fmtDate(a.date)) : ''}${live ? `<span class="read-time" dir="ltr">${readMin(a)} min</span>` : ''}</div>
+            <div class="news-meta">${T('span', v, `class="pill" data-v="${esc(a.vertical || 'other')}"`)}${T('span', kindT(a.kind))}${live ? T('span', fmtDate(a.date)) : ''}${live ? `<span class="read-time" dir="ltr">${readMin(a)} min</span>` : ''}</div>
             ${live ? `<h2><a href="${href}">${T('span', title)}</a></h2>` : T('h2', title)}
             ${T('p', tri(a, 'summary'))}
           </div>
@@ -377,7 +377,7 @@ for (const [idx, a] of published.entries()) {
   const body = `    <div class="read-progress" aria-hidden="true"><span></span></div>
     <article class="article">
       <header class="article-hero"><div class="wrap article-wrap">
-        <div class="news-meta">${T('span', v, 'class="pill"')}${T('span', kindT(a.kind))}<span dir="ltr">${readMin(a)} min</span></div>
+        <div class="news-meta">${T('span', v, `class="pill" data-v="${esc(a.vertical || 'other')}"`)}${T('span', kindT(a.kind))}<span dir="ltr">${readMin(a)} min</span></div>
         ${T('h1', title)}
         ${T('p', tri(a, 'summary'), 'class="article-standfirst"')}
         <div class="byline"><span class="about-avatar small" aria-hidden="true">${esc((a.author || 'POV').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span><span>${esc(a.author || 'POV Tech')} · ${T('time', fmtDate(a.date), `datetime="${esc(String(a.date).slice(0, 10))}"`)}</span></div>
@@ -416,7 +416,7 @@ const shownArticles = published.concat(upcoming);
           <a class="ts-link" href="articles/${a.slug}.html"${i ? ' tabindex="-1"' : ''}>
             <img src="${esc(imgSrc(a.image, ''))}" alt="${esc(a.image_alt || '')}" width="1280" height="720"${i === 0 ? '' : ' loading="lazy"'} decoding="async"${fallback(a.image, a.vertical)}>
             <span class="ts-copy">
-              <span class="news-meta">${T('span', v, 'class="pill"')}${T('span', kindT(a.kind))}${T('span', fmtDate(a.date))}</span>
+              <span class="news-meta">${T('span', v, `class="pill" data-v="${esc(a.vertical || 'other')}"`)}${T('span', kindT(a.kind))}${T('span', fmtDate(a.date))}</span>
               ${T('span', tri(a, 'title'), 'class="ts-title"')}
               ${T('span', tri(a, 'summary'), 'class="ts-summary"')}
               <span class="ts-cta">${T('span', t3('Lire l’article', 'Read the story', 'اقرأ المقال', 'Haberi oku'))}<span aria-hidden="true">→</span></span>
