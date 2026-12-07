@@ -406,3 +406,6 @@ html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] .next-c
 .brand-logo{display:block;height:44px;width:auto}
 @media(max-width:680px){.brand-logo{height:36px}}
 .brand-logo{direction:ltr}
+
+    /* home: the ticker and the top stories come first, under a solid header */
+    .topbar:has(+ main > .ticker:first-child){position:relative;background:var(--night)}main>.ticker:first-child{border-top:0}
