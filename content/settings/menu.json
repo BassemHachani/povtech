@@ -13,6 +13,12 @@
       "link": "actualites.html"
     },
     {
+      "label_fr": "GreenTech",
+      "label_en": "GreenTech",
+      "label_ar": "التكنولوجيا الخضراء",
+      "link": "greentech.html"
+    },
+    {
       "label_fr": "Vidéos",
       "label_en": "Videos",
       "label_ar": "فيديو",

@@ -426,3 +426,46 @@ html[dir="rtl"] .listen{padding:12px 12px 12px 16px}
 html[dir="rtl"] .listen-bar span{margin-left:auto}
 .listen-time{white-space:nowrap}
 .listen-meta span:last-child{text-align:end}
+
+/* v8 — GreenTech hub (forest mood on the POV charter) */
+.gt-hero{position:relative;overflow:hidden;color:#fff;padding:170px 0 90px;background:#0B132B}
+.gt-hero:before{content:"";position:absolute;inset:0;background:var(--gt-photo) center/cover no-repeat;opacity:.55;filter:saturate(1.1)}
+.gt-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,19,43,.55) 0%,rgba(7,40,32,.78) 55%,#0B132B 100%),radial-gradient(circle at 85% 20%,rgba(61,220,151,.25),transparent 45%)}
+.gt-hero .wrap{position:relative;z-index:1}
+.gt-hero .eyebrow{border-color:rgba(61,220,151,.45);color:#3DDC97}
+.gt-hero h1{max-width:860px;font-size:clamp(44px,6.5vw,80px);line-height:1.04;margin:24px 0}
+.gt-hero .hero-copy{max-width:660px;color:#d7e9df}
+.gt-stats{display:flex;gap:40px;margin-top:38px;flex-wrap:wrap}
+.gt-stats>span{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#bfd8cb;letter-spacing:.04em}
+.gt-stats b{font-size:40px;line-height:1;color:#3DDC97;font-weight:800}
+.gt-grid-wrap{background:linear-gradient(180deg,#0B132B 0,#0B132B 120px,#eef6f1 120px);padding-bottom:70px}
+.gt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.gt-card{display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;color:#0B132B;text-decoration:none;box-shadow:0 18px 40px -22px rgba(7,40,32,.45);border:1px solid rgba(14,122,78,.12);transition:transform .25s,box-shadow .25s}
+.gt-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -24px rgba(14,122,78,.55)}
+.gt-photo{display:block;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(circle at 30% 30%,rgba(61,220,151,.45),transparent 55%),linear-gradient(135deg,#0d3a2c,#0B132B)}
+.gt-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gt-card:hover .gt-photo img{transform:scale(1.06)}
+.gt-card-body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1}
+.gt-card h2{font-size:21px;line-height:1.2;margin:0}
+.gt-card p{margin:0;font-size:15px;line-height:1.55;color:#3c4a5c;flex:1}
+.gt-icon{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(61,220,151,.16);color:#0E7A4E;margin-top:-44px;border:3px solid #fff;background-clip:padding-box;box-shadow:0 0 0 1px rgba(14,122,78,.1);position:relative;background-color:#e3f7ec}
+.gt-icon.small{margin:0 0 10px;border:0;box-shadow:none}
+.gt-count{font-size:13px;font-weight:700;color:#0E7A4E;letter-spacing:.02em}
+.gt-section{background:#eef6f1;padding:56px 0;border-top:1px solid rgba(14,122,78,.12);scroll-margin-top:90px}
+.gt-section:nth-of-type(even){background:#f6faf7}
+.gt-section .section-head h2{font-size:clamp(26px,3.2vw,36px);margin:0}
+.gt-section .news-card{--acc:#3DDC97;--acc-ink:#0E7A4E}
+.gt-empty{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 28px;border-radius:16px;background:#fff;border:1px dashed rgba(14,122,78,.35)}
+.gt-empty p{margin:0;color:#3c4a5c}
+.gt-partner-wrap{background:#eef6f1}
+.gt-partner{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:44px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#0B132B 0%,#0d3a2c 100%);position:relative;overflow:hidden}
+.gt-partner:after{content:"";position:absolute;inset-inline-end:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(61,220,151,.35),transparent 70%)}
+.gt-partner>*{position:relative;z-index:1}
+.gt-partner .kicker{color:#3DDC97}
+.gt-partner h2{font-size:clamp(24px,3vw,34px);max-width:720px;margin:8px 0 12px}
+.gt-partner p{color:#cfe3d8;max-width:620px;margin:0}
+.gt-partner .btn-primary{background:#3DDC97;color:#0B132B;flex:none}
+.gt-credit{font-size:12px;color:#6b7a8c;margin:14px 0 0}
+@media(max-width:1000px){.gt-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.gt-grid{grid-template-columns:1fr}.gt-hero{padding:165px 0 70px}.gt-stats{gap:24px}.gt-empty,.gt-partner{flex-direction:column;align-items:flex-start;padding:28px}}
+[dir=rtl] .gt-stats b{font-family:Inter,sans-serif}

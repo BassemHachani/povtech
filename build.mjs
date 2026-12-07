@@ -559,6 +559,69 @@ if (BASE_PATH) {
   }
 }
 
+// ---------------------------------------------------------------- GreenTech hub
+// greentech.html: the four green sub-sections (article field green_topic), forest look, partner call.
+{
+  const FP = s => `https://img.magnific.com/free-photo/${s}.jpg`;
+  const TOPICS = [
+    { key: 'energy', icon: '<path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="4"/>',
+      photo: 'solar-panels-field-wind-turbines-horizon-renewable-green-energy_169016-67978',
+      alt: 'Panneaux solaires et éoliennes dans un champ',
+      title: t3('Énergies nouvelles', 'New energy', 'الطاقات الجديدة', 'Yeni enerjiler'),
+      desc: t3('Solaire, éolien, hydrogène vert, efficacité énergétique : ceux qui produisent et économisent l’énergie de demain en Tunisie et en Afrique.', 'Solar, wind, green hydrogen and energy efficiency: the people producing and saving tomorrow’s energy in Tunisia and across Africa.', 'الطاقة الشمسية والرياح والهيدروجين الأخضر والنجاعة الطاقية: من ينتجون طاقة الغد ويقتصدونها في تونس وإفريقيا.', 'Güneş, rüzgâr, yeşil hidrojen ve enerji verimliliği: Tunus’ta ve Afrika’da yarının enerjisini üretenler ve tasarruf edenler.') },
+    { key: 'agri', icon: '<path d="M12 21V10"/><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 14c0-3-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5z"/><path d="M7 21h10"/>',
+      photo: 'drone-spraying-fertilizer-vegetable-green-plants-agriculture-technology-farm-automation_35913-2569',
+      alt: 'Drone agricole au-dessus de cultures',
+      title: t3('AgriTech & eau', 'AgriTech & water', 'التكنولوجيا الزراعية والمياه', 'Tarım teknolojisi ve su'),
+      desc: t3('Irrigation intelligente, capteurs, drones et données au service des agriculteurs face à la sécheresse.', 'Smart irrigation, sensors, drones and data helping farmers cope with drought.', 'الري الذكي وأجهزة الاستشعار والطائرات المسيّرة والبيانات في خدمة الفلاحين في مواجهة الجفاف.', 'Akıllı sulama, sensörler, dronlar ve veriler, kuraklıkla mücadele eden çiftçilerin hizmetinde.') },
+    { key: 'climate', icon: '<path d="M12 3l6 9h-3l4 6H5l4-6H6z"/><path d="M12 18v3"/>',
+      photo: 'aerial-view-green-forest-with-dense-trees-small-river-foggy-day_181624-57035',
+      alt: 'Forêt dense traversée par une rivière, vue du ciel',
+      title: t3('Climat & environnement', 'Climate & environment', 'المناخ والبيئة', 'İklim ve çevre'),
+      desc: t3('Politiques climatiques, carbone, biodiversité et financements verts : ce qui se décide, et ce qui change sur le terrain.', 'Climate policy, carbon, biodiversity and green finance: what is being decided, and what changes on the ground.', 'السياسات المناخية والكربون والتنوع البيولوجي والتمويل الأخضر: ما يُقرَّر وما يتغيّر على أرض الواقع.', 'İklim politikaları, karbon, biyoçeşitlilik ve yeşil finansman: neyin karar altına alındığı ve sahada neyin değiştiği.') },
+    { key: 'circular', icon: '<path d="M7 7h8l-2-2M17 17H9l2 2"/><path d="M17 7a6 6 0 0 1 1.5 7M7 17a6 6 0 0 1-1.5-7"/>',
+      photo: 'person-doing-selective-recycle-garbage_23-2149121354',
+      alt: 'Tri sélectif des déchets',
+      title: t3('Économie circulaire & mobilité verte', 'Circular economy & green mobility', 'الاقتصاد الدائري والتنقّل الأخضر', 'Döngüsel ekonomi ve yeşil ulaşım'),
+      desc: t3('Recyclage, éco-construction, véhicules électriques : les entreprises qui transforment les déchets et nos trajets.', 'Recycling, eco-construction and electric vehicles: the companies transforming waste and the way we travel.', 'إعادة التدوير والبناء البيئي والسيارات الكهربائية: الشركات التي تحوّل النفايات وطرق تنقّلنا.', 'Geri dönüşüm, ekolojik yapı ve elektrikli araçlar: atıkları ve ulaşımımızı dönüştüren şirketler.') },
+  ];
+  const hero = await localize(FP('aerial-shot-forest-with-lot-tall-green-trees_181624-13389'));
+  for (const tp of TOPICS) tp.src = await localize(FP(tp.photo));
+  const leaf = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  const listFor = k => published.filter(a => a.green_topic === k);
+  const greenCount = published.filter(a => a.green_topic || a.vertical === 'green').length;
+  const cards = TOPICS.map(tp => { const n = listFor(tp.key).length; return `<a class="gt-card" href="#gt-${tp.key}">
+          <span class="gt-photo"><img src="${esc(imgSrc(tp.src, ''))}" alt="${esc(tp.alt)}" width="800" height="500" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.visibility='hidden'"></span>
+          <span class="gt-card-body"><span class="gt-icon">${leaf}${tp.icon}</svg></span>${T('h2', tp.title)}${T('p', tp.desc)}
+          ${T('span', n ? t3(`${n} article${n > 1 ? 's' : ''} →`, `${n} article${n > 1 ? 's' : ''} →`, `${n} ${n > 2 && n < 11 ? 'مقالات' : 'مقال'} ←`, `${n} makale →`) : t3('Premiers sujets en préparation', 'First stories in preparation', 'المواضيع الأولى قيد الإعداد', 'İlk haberler hazırlanıyor'), 'class="gt-count"')}</span>
+        </a>`; }).join('');
+  const sections = TOPICS.map(tp => { const list = listFor(tp.key); return `<section class="gt-section" id="gt-${tp.key}"><div class="wrap">
+        <div class="section-head"><div><span class="gt-icon small">${leaf}${tp.icon}</svg></span>${T('h2', tp.title)}</div></div>
+        ${list.length ? `<div class="news-grid">${list.map(a => articleCard(a)).join('')}</div>`
+          : `<div class="gt-empty">${T('p', t3('Premiers sujets en préparation. Vous portez un projet dans ce domaine ? Écrivez-nous.', 'First stories in preparation. Working on a project in this field? Write to us.', 'المواضيع الأولى قيد الإعداد. هل لديك مشروع في هذا المجال؟ راسلنا.', 'İlk haberler hazırlanıyor. Bu alanda bir projeniz mi var? Bize yazın.'))}${T('a', t3('Proposer un sujet →', 'Suggest a story →', 'اقترح موضوعًا ←', 'Konu önerin →'), 'class="btn btn-ghost" href="index.html#contact"')}</div>`}
+      </div></section>`; }).join('');
+  const body = `    <section class="gt-hero" style="--gt-photo:url('${esc(imgSrc(hero, ''))}')"><div class="wrap">
+      ${T('div', t3('GreenTech · Tunisie → Afrique', 'GreenTech · Tunisia → Africa', 'التكنولوجيا الخضراء · من تونس إلى إفريقيا', 'GreenTech · Tunus → Afrika'), 'class="eyebrow"')}
+      ${T('h1', t3('La tech qui fait pousser demain.', 'Tech that grows tomorrow.', 'تكنولوجيا تزرع الغد.', 'Yarını yeşerten teknoloji.'))}
+      ${T('p', t3('Énergie, agriculture, climat, recyclage : POV tech suit les innovations vertes de la Tunisie et de l’Afrique, et les personnes qui les portent.', 'Energy, farming, climate, recycling: POV tech follows the green innovations of Tunisia and Africa, and the people behind them.', 'الطاقة والفلاحة والمناخ وإعادة التدوير: تتابع POV tech الابتكارات الخضراء في تونس وإفريقيا والأشخاص الذين يقفون وراءها.', 'Enerji, tarım, iklim, geri dönüşüm: POV tech, Tunus’un ve Afrika’nın yeşil yeniliklerini ve onları hayata geçiren insanları takip ediyor.'), 'class="hero-copy"')}
+      <div class="gt-stats"><span><b dir="ltr">4</b>${T('span', t3('rubriques', 'sections', 'أقسام', 'bölüm'))}</span><span><b dir="ltr">${greenCount}</b>${T('span', t3('articles verts', 'green stories', 'مقالات خضراء', 'yeşil haber'))}</span><span><b dir="ltr">4</b>${T('span', t3('langues', 'languages', 'لغات', 'dil'))}</span></div>
+    </div></section>
+    <section class="gt-grid-wrap"><div class="wrap"><div class="gt-grid">${cards}</div></div></section>
+${sections}
+    <section class="section gt-partner-wrap"><div class="wrap"><div class="gt-partner">
+      <div>${T('div', t3('Partenaires', 'Partners', 'الشركاء', 'Ortaklar'), 'class="kicker"')}
+        ${T('h2', t3('ONG, bailleurs, entreprises engagées : racontons ensemble la transition verte.', 'NGOs, funders, committed companies: let’s tell the green transition together.', 'منظمات غير حكومية وجهات مانحة وشركات ملتزمة: لنروِ معًا قصة التحوّل الأخضر.', 'STK’lar, fon sağlayıcılar, sorumlu şirketler: yeşil dönüşümü birlikte anlatalım.'))}
+        ${T('p', t3('Séries vidéo, reportages et articles en quatre langues pour faire connaître vos programmes et leurs résultats.', 'Video series, field reports and articles in four languages to make your programmes and their results known.', 'سلاسل فيديو وريبورتاجات ومقالات بأربع لغات للتعريف ببرامجكم ونتائجها.', 'Programlarınızı ve sonuçlarını tanıtmak için dört dilde video serileri, röportajlar ve makaleler.'))}</div>
+      ${T('a', t3('Devenir partenaire →', 'Become a partner →', 'كن شريكًا ←', 'Ortak olun →'), 'class="btn btn-primary" href="index.html#contact"')}
+    </div>
+    ${T('p', t3('Photos : Freepik', 'Photos: Freepik', 'الصور: Freepik', 'Fotoğraflar: Freepik'), 'class="gt-credit"')}
+    </div></section>
+${newsletterHTML('')}`;
+  write('greentech.html', layout({ file: 'greentech.html', title: t3('GreenTech — POV Tech', 'GreenTech — POV Tech', 'التكنولوجيا الخضراء — POV Tech', 'GreenTech — POV Tech'),
+    desc: t3('Énergies nouvelles, agritech, climat et économie circulaire : la tech verte en Tunisie et en Afrique.', 'New energy, agritech, climate and the circular economy: green tech in Tunisia and Africa.', 'الطاقات الجديدة والتكنولوجيا الزراعية والمناخ والاقتصاد الدائري: التكنولوجيا الخضراء في تونس وإفريقيا.', 'Yeni enerjiler, tarım teknolojisi, iklim ve döngüsel ekonomi: Tunus’ta ve Afrika’da yeşil teknoloji.'),
+    body, image: hero }));
+}
+
 // ---------------------------------------------------------------- hreflang
 // One address per page, four languages: ?lang=en|ar|tr opens the page in that language (site.js).
 {
