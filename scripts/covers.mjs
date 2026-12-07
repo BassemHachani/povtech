@@ -73,7 +73,7 @@ const COVERS = {
     badge: ['−35 %', 'd’eau'], sub: 'Tunisie · oliviers, céréales, tomates' },
   '5g-en-tunisie-la-box-avant-le-smartphone': { t: 'diag',
     photo: 'f:red-white-tower-communications-with-lot-different-antennas-blue-sky-clouds_1127-3496',
-    stats: [['370 000', 'box 5G'], ['84 % / 28 %', 'Tunis / Sud-Ouest']], source: 'Tunisie : la 5G, vingt mois après' },
+    stats: [['×39', 'box 5G en 17 mois'], ['−178 000', 'abonnés ADSL']], source: 'Enquête data : la 5G en Tunisie' },
   'le-solaire-du-toit-a-l-usine': { t: 'diag',
     photo: 'l:solaire.jpg',
     stats: [['9,2 %', 'de renouvelables'], ['35 %', 'objectif 2030']], source: 'Tunisie : les ménages en tête de la production solaire' },

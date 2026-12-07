@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
+import { renderDataBlocks } from './scripts/charts.mjs';
 
 const SRC = 'src', OUT = '_site', C = 'content';
 // Public address of the site (GitHub Pages). Override with the SITE_URL env variable, e.g. for a custom domain.
@@ -31,7 +32,7 @@ const T = (tag, t, attrs = '') => `<${tag}${attrs ? ' ' + attrs : ''} data-fr="$
 /** Long rich content: one block per language, shown by CSS from <html lang> */
 const blocks = (t, cls = '') => LANGS.map(l => `<div class="l10n ${cls}" data-l="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>${t[l]}</div>`).join('');
 // Markdown -> HTML; images inside the text load only when the reader scrolls to them
-const md = s => (s ? marked.parse(String(s)).replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ') : '');
+const md = (s, lang = 'fr') => (s ? marked.parse(renderDataBlocks(String(s), lang)).replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ') : '');
 const fmtDate = d => {
   if (!d) return t3('', '', '');
   const dt = new Date(String(d).slice(0, 10) + 'T12:00:00Z');
@@ -314,7 +315,7 @@ const fallback = (src, vertical, base = '') => /^https?:/i.test(src) ? ` onerror
 // 2. articles
 const published = articles.filter(a => a.status === 'published');
 const upcoming = articles.filter(a => a.status === 'upcoming').reverse();
-const readMin = a => Math.max(1, Math.round(String(a.body || '').split(/\s+/).filter(Boolean).length / 200));
+const readMin = a => Math.max(1, Math.round(String(a.body || '').replace(/```(chart|stats)[\s\S]*?```/g, '').split(/\s+/).filter(Boolean).length / 200));
 
 function articleCard(a, base = '') {
   const v = VERTICALS[a.vertical] || VERTICALS.other;
@@ -355,7 +356,7 @@ for (const [idx, a] of published.entries()) {
   const base = '../';
   const v = VERTICALS[a.vertical] || VERTICALS.other;
   const title = tri(a, 'title');
-  const bodies = { fr: md(a.body), en: md(a.en?.body || a.body), ar: md(a.ar?.body || a.body), tr: md(a.tr?.body || a.en?.body || a.body) };
+  const bodies = { fr: md(a.body, 'fr'), en: md(a.en?.body || a.body, 'en'), ar: md(a.ar?.body || a.body, 'ar'), tr: md(a.tr?.body || a.en?.body || a.body, 'tr') };
   const url = `${SITE_URL}/articles/${a.slug}.html`;
   const enc = encodeURIComponent(url);
   const cover = a.image ? `<figure><img src="${esc(imgSrc(a.image, base))}" alt="${esc(a.image_alt || '')}" fetchpriority="high"${fallback(a.image, a.vertical, base)}>${a.image_alt ? `<figcaption>${esc(a.image_alt)}</figcaption>` : ''}</figure>` : '';
