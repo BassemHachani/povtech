@@ -13,8 +13,8 @@ const OUT = process.argv[2] || '_site';
 const W = 1600, H = 1000;
 const C = { night: '#0b132b', night2: '#111e3c', mist: '#bfc9dc', white: '#ffffff' };
 // same colours as the pillar tags of the site (src/assets/site.css)
-const ACCENT = { ai: '#55e3eb', fintech: '#d8ff48', green: '#3ddc97', mobility: '#ffb547', auto: '#a78bfa', corridor: '#ff5a5f', other: '#55e3eb' };
-const PILLAR = { ai: 'IA & DeepTech', fintech: 'Fintech', green: 'GreenTech', mobility: 'Smart Mobility', auto: 'Auto / New Tech', corridor: 'Türkiye ↔ Afrique', other: 'Tech' };
+const ACCENT = { ai: '#55e3eb', fintech: '#d8ff48', green: '#3ddc97', mobility: '#ffb547', auto: '#a78bfa', telecom: '#4c8dff', corridor: '#ff5a5f', other: '#55e3eb' };
+const PILLAR = { ai: 'IA & DeepTech', fintech: 'Fintech', green: 'GreenTech', mobility: 'Smart Mobility', auto: 'Auto / New Tech', telecom: 'Télécoms', corridor: 'Türkiye ↔ Afrique', other: 'Tech' };
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const font = f => opentype.loadSync(path.join(here, 'fonts', f));

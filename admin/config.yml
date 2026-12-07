@@ -61,6 +61,7 @@ collections:
         options:
           - {label: "AI & DeepTech", value: ai}
           - {label: "Fintech", value: fintech}
+          - {label: "Télécoms & Connectivité", value: telecom}
           - {label: "Türkiye ↔ Afrique", value: corridor}
           - {label: "GreenTech", value: green}
           - {label: "Mobilité intelligente", value: mobility}

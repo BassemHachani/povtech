@@ -469,3 +469,9 @@ html[dir="rtl"] .listen-bar span{margin-left:auto}
 @media(max-width:1000px){.gt-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.gt-grid{grid-template-columns:1fr}.gt-hero{padding:165px 0 70px}.gt-stats{gap:24px}.gt-empty,.gt-partner{flex-direction:column;align-items:flex-start;padding:28px}}
 [dir=rtl] .gt-stats b{font-family:Inter,sans-serif}
+
+/* v9 — Telecoms & Connectivity accent; 7 pillars */
+[data-v="telecom"],.news-card[data-filter-key="telecom"],a.pillar[href$="v=telecom"]{--acc:#4c8dff;--acc-ink:#1f5fd1}
+.pillars{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.pillars{grid-template-columns:repeat(2,1fr)}.pillars>.pillar:last-child{grid-column:1/-1}}
+a.pillar[href$="greentech.html"]{--acc:#3DDC97;--acc-ink:#0E7A4E}
