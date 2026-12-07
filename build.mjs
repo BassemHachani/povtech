@@ -374,6 +374,16 @@ for (const [idx, a] of published.entries()) {
     inLanguage: ['fr', 'en', 'ar', 'tr'], author: { '@type': 'Person', name: a.author || 'Bassem Hachani' },
     publisher: { '@type': 'Organization', name: 'POV Tech', logo: { '@type': 'ImageObject', url: SITE_URL + '/assets/logo/pov-icon-512.png' } },
     mainEntityOfPage: url, articleSection: (VERTICALS[a.vertical] || VERTICALS.other).fr });
+  // listen: one narrated file per language (audio.fr / en / ar / tr); shown only for files that exist
+  const audioFiles = Object.fromEntries(Object.entries(a.audio || {}).filter(([l, f]) => f && ['fr', 'en', 'ar', 'tr'].includes(l)
+    && (/^https?:/i.test(f) || fs.existsSync(path.join(OUT, String(f).replace(/^\//, ''))))));
+  const listenHTML = Object.keys(audioFiles).length ? `<div class="listen" ${Object.entries(audioFiles).map(([l, f]) => `data-src-${l}="${esc(imgSrc(f, base))}"`).join(' ')}>
+          <button type="button" class="listen-btn" aria-label="Écouter" data-fr-label="Écouter" data-en-label="Listen" data-ar-label="استمع" data-tr-label="Dinle"><svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+          <div class="listen-body">${T('b', t3('Écouter l’introduction', 'Listen to the intro', 'استمع إلى المقدّمة', 'Girişi dinleyin'))}
+            <div class="listen-bar"><span></span></div>
+            <div class="listen-meta"><span class="listen-time" dir="ltr">0:00</span>${T('span', t3('Voix générée par IA · ElevenLabs', 'AI-generated voice · ElevenLabs', 'صوت مولّد بالذكاء الاصطناعي · ElevenLabs', 'Yapay zekâ sesi · ElevenLabs'))}</div></div>
+          <audio preload="none"></audio>
+        </div>` : '';
   const body = `    <div class="read-progress" aria-hidden="true"><span></span></div>
     <article class="article">
       <header class="article-hero"><div class="wrap article-wrap">
@@ -381,6 +391,7 @@ for (const [idx, a] of published.entries()) {
         ${T('h1', title)}
         ${T('p', tri(a, 'summary'), 'class="article-standfirst"')}
         <div class="byline"><span class="about-avatar small" aria-hidden="true">${esc((a.author || 'POV').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span><span>${esc(a.author || 'POV Tech')} · ${T('time', fmtDate(a.date), `datetime="${esc(String(a.date).slice(0, 10))}"`)}</span></div>
+        ${listenHTML}
       </div></header>
       <div class="wrap article-wrap article-body">
         ${cover}${vid}

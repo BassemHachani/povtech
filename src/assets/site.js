@@ -134,3 +134,20 @@
     location.href='mailto:'+f.dataset.newsletter+'?subject='+encodeURIComponent('Newsletter POV Tech')+'&body='+encodeURIComponent('Inscription à la newsletter POV Tech / Newsletter sign-up\n\nE-mail : '+em+'\nLangue / Language : '+lang);
   }));
 })();
+
+// v7: listen to the article, in the language the page is shown in
+(()=>{
+  document.querySelectorAll('.listen').forEach(box=>{
+    const audio=box.querySelector('audio'),btn=box.querySelector('.listen-btn'),bar=box.querySelector('.listen-bar span'),time=box.querySelector('.listen-time');
+    const pick=()=>{const l=document.documentElement.lang||'fr';return box.dataset['src'+l.charAt(0).toUpperCase()+l.slice(1)]||box.dataset.srcFr||box.dataset.srcEn||box.dataset.srcAr||box.dataset.srcTr};
+    const fmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+    const load=()=>{const src=pick();if(src&&audio.getAttribute('src')!==src){audio.pause();audio.setAttribute('src',src);box.classList.remove('is-playing');bar.style.width='0';time.textContent='0:00'}};
+    btn.addEventListener('click',()=>{load();if(audio.paused){audio.play().catch(()=>{})}else audio.pause()});
+    audio.addEventListener('play',()=>box.classList.add('is-playing'));
+    audio.addEventListener('pause',()=>box.classList.remove('is-playing'));
+    audio.addEventListener('ended',()=>{box.classList.remove('is-playing')});
+    audio.addEventListener('timeupdate',()=>{if(audio.duration){bar.style.width=(audio.currentTime/audio.duration*100)+'%';time.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration)}});
+    box.querySelector('.listen-bar').addEventListener('click',e=>{if(!audio.duration)return;const r=e.currentTarget.getBoundingClientRect();let k=(e.clientX-r.left)/r.width;if(document.documentElement.dir==='rtl')k=1-k;audio.currentTime=k*audio.duration});
+    new MutationObserver(()=>{if(audio.getAttribute('src'))load()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  });
+})();
