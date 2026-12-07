@@ -463,7 +463,7 @@ const shownArticles = published.concat(upcoming);
     </div></section>` : '';
   // article count on each vertical card
   const countFor = k => { const n = published.filter(a => (a.vertical || 'other') === k).length;
-    return n ? T('span', t3(`${n} article${n > 1 ? 's' : ''} →`, `${n} article${n > 1 ? 's' : ''} →`, `${n} ${n > 2 && n < 11 ? 'مقالات' : 'مقال'} ←`, `${n} makale →`), 'class="pillar-count"')
+    return n ? T('span', t3(`${n} article${n > 1 ? 's' : ''} →`, `${n} article${n > 1 ? 's' : ''} →`, (n === 2 ? 'مقالان ←' : `${n} ${n > 2 && n < 11 ? 'مقالات' : 'مقال'} ←`), `${n} makale →`), 'class="pillar-count"')
       : T('span', t3('Bientôt', 'Coming soon', 'قريبًا', 'Yakında'), 'class="pillar-count is-soon"'); };
   const homeLD = ld({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', '@id': SITE_URL + '/#org', name: 'POV Tech', url: SITE_URL + '/', logo: SITE_URL + '/assets/logo/pov-icon-512.png', email: site.email,
@@ -593,7 +593,7 @@ if (BASE_PATH) {
   const cards = TOPICS.map(tp => { const n = listFor(tp.key).length; return `<a class="gt-card" href="#gt-${tp.key}">
           <span class="gt-photo"><img src="${esc(imgSrc(tp.src, ''))}" alt="${esc(tp.alt)}" width="800" height="500" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.visibility='hidden'"></span>
           <span class="gt-card-body"><span class="gt-icon">${leaf}${tp.icon}</svg></span>${T('h2', tp.title)}${T('p', tp.desc)}
-          ${T('span', n ? t3(`${n} article${n > 1 ? 's' : ''} →`, `${n} article${n > 1 ? 's' : ''} →`, `${n} ${n > 2 && n < 11 ? 'مقالات' : 'مقال'} ←`, `${n} makale →`) : t3('Premiers sujets en préparation', 'First stories in preparation', 'المواضيع الأولى قيد الإعداد', 'İlk haberler hazırlanıyor'), 'class="gt-count"')}</span>
+          ${T('span', n ? t3(`${n} article${n > 1 ? 's' : ''} →`, `${n} article${n > 1 ? 's' : ''} →`, (n === 2 ? 'مقالان ←' : `${n} ${n > 2 && n < 11 ? 'مقالات' : 'مقال'} ←`), `${n} makale →`) : t3('Premiers sujets en préparation', 'First stories in preparation', 'المواضيع الأولى قيد الإعداد', 'İlk haberler hazırlanıyor'), 'class="gt-count"')}</span>
         </a>`; }).join('');
   const sections = TOPICS.map(tp => { const list = listFor(tp.key); return `<section class="gt-section" id="gt-${tp.key}"><div class="wrap">
         <div class="section-head"><div><span class="gt-icon small">${leaf}${tp.icon}</svg></span>${T('h2', tp.title)}</div></div>

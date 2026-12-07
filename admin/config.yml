@@ -66,6 +66,15 @@ collections:
           - {label: "Mobilité intelligente", value: mobility}
           - {label: "Auto / New Tech", value: auto}
           - {label: "Autre", value: other}
+      - label: "Rubrique GreenTech (page GreenTech)"
+        name: green_topic
+        widget: select
+        required: false
+        options:
+          - {label: "Énergies nouvelles", value: energy}
+          - {label: "AgriTech & eau", value: agri}
+          - {label: "Climat & environnement", value: climate}
+          - {label: "Économie circulaire & mobilité verte", value: circular}
       - label: Type
         name: kind
         widget: select
