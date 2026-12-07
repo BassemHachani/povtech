@@ -1,10 +1,16 @@
 {
   "email": "bassemhachani@gmail.com",
   "phone": "+21650699075",
-  "phone_display": "+216 50 699 075",
-  "whatsapp": "21650699075",
-  "footer_line_fr": "Bassem Hachani · Spécialiste médias",
-  "footer_line_en": "Bassem Hachani · Media Specialist",
-  "footer_line_ar": "بسام الحشاني · مختص في الإعلام",
-  "socials": []
+  "phone_display": "+21650699075",
+  "whatsapp": "905340538254",
+  "footer_line_fr": "Bassam Hachani · Spécialiste Multimédias",
+  "footer_line_en": "Bassam Hachani · Multimedia Specialist",
+  "footer_line_ar": "بسام الحشاني · مختص في الإعلام الرقمي",
+  "newsletter_url": "",
+  "socials": [
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/share/1A24krKsDS/?mibextid=wwXIfr"
+    }
+  ]
 }
