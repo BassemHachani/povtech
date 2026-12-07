@@ -81,7 +81,7 @@ collections:
         widget: select
         default: Article
         options: [Article, Analyse, Guide, Portrait, Enquête, Décryptage, Reportage, Interview, Vidéo courte, Podcast]
-      - {label: Auteur, name: author, widget: string, default: "Bassem Hachani"}
+      - {label: Auteur, name: author, widget: string, default: "Rédaction POV Tech"}
       - {label: "Image principale", name: image, widget: image, required: false, choose_url: true}
       - {label: "Description de l’image", name: image_alt, widget: string, required: false, hint: "Ce que montre l’image (lu par Google et les lecteurs d’écran)."}
       - {label: "Vidéo (lien YouTube, Vimeo ou fichier MP4)", name: video, widget: string, required: false}

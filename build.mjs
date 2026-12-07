@@ -373,7 +373,7 @@ for (const [idx, a] of published.entries()) {
         <div class="news-grid">${related.map(o => articleCard(o, base)).join('')}</div>` : '';
   const head = ld({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title.fr, description: tri(a, 'summary').fr,
     image: a.image ? [absUrl(a.image)] : undefined, datePublished: String(a.date).slice(0, 10), dateModified: String(a.updated || a.date).slice(0, 10),
-    inLanguage: ['fr', 'en', 'ar', 'tr'], author: { '@type': 'Person', name: a.author || 'Bassem Hachani' },
+    inLanguage: ['fr', 'en', 'ar', 'tr'], author: (a.author || 'Rédaction POV Tech').startsWith('Rédaction') ? { '@type': 'Organization', name: a.author || 'Rédaction POV Tech', url: SITE_URL } : { '@type': 'Person', name: a.author },
     publisher: { '@type': 'Organization', name: 'POV Tech', logo: { '@type': 'ImageObject', url: SITE_URL + '/assets/logo/pov-icon-512.png' } },
     mainEntityOfPage: url, articleSection: (VERTICALS[a.vertical] || VERTICALS.other).fr });
   // listen: one narrated file per language (audio.fr / en / ar / tr); shown only for files that exist
@@ -392,7 +392,7 @@ for (const [idx, a] of published.entries()) {
         <div class="news-meta">${T('span', v, `class="pill" data-v="${esc(a.vertical || 'other')}"`)}${T('span', kindT(a.kind))}<span dir="ltr">${readMin(a)} min</span></div>
         ${T('h1', title)}
         ${T('p', tri(a, 'summary'), 'class="article-standfirst"')}
-        <div class="byline"><span class="about-avatar small" aria-hidden="true">${esc((a.author || 'POV').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span><span>${esc(a.author || 'POV Tech')} · ${T('time', fmtDate(a.date), `datetime="${esc(String(a.date).slice(0, 10))}"`)}</span></div>
+        <div class="byline"><span class="about-avatar small" aria-hidden="true">${esc((a.author || 'POV').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span><span>${(a.author || '') === 'Rédaction POV Tech' ? T('span', t3('Rédaction POV Tech', 'POV Tech newsroom', 'هيئة تحرير POV Tech', 'POV Tech yazı ekibi')) : esc(a.author || 'POV Tech')} · ${T('time', fmtDate(a.date), `datetime="${esc(String(a.date).slice(0, 10))}"`)}</span></div>
         ${listenHTML}
       </div></header>
       <div class="wrap article-wrap article-body">
