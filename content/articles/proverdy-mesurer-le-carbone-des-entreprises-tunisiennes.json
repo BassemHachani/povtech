@@ -30,5 +30,10 @@
   "audio": {
     "fr": "/assets/audio/proverdy-fr.mp3",
     "ar": "/assets/audio/proverdy-ar.mp3"
+  },
+  "audio_kind": "resume",
+  "audio_duration": {
+    "fr": 35,
+    "ar": 40
   }
 }

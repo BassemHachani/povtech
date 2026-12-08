@@ -565,3 +565,8 @@ a.pillar[href$="corridor.html"]{--acc:#ff5a5f;--acc-ink:#b3262b}
 .pt-final .btn-primary{background:#D8FF48;color:#0B132B}.pt-contact{color:#cfe3d8;margin:0}
 @media(max-width:1000px){.pt-offers{grid-template-columns:repeat(2,1fr)}.pt-steps{grid-template-columns:repeat(2,1fr)}.pt-rules{grid-template-columns:1fr}}
 @media(max-width:620px){.pt-offers,.pt-facts{grid-template-columns:1fr 1fr}.pt-offers{grid-template-columns:1fr}.pt-facts b{font-size:28px}}
+
+/* v13 — audio: badge on cards, language note in the player */
+.news-media{position:relative}
+.audio-badge{position:absolute;inset-inline-start:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(11,19,43,.86);color:#D8FF48;font-size:12px;font-weight:700;backdrop-filter:blur(4px)}
+.listen-lang{font-weight:500;font-size:13px;color:#9fb0c8;margin-inline-start:4px}

@@ -6,7 +6,7 @@
   "kind": "Enquête",
   "author": "Rédaction POV Tech",
   "image": "/assets/uploads/covers/5g-en-tunisie-la-box-avant-le-smartphone.jpg",
-  "image_alt": "Antenne de télécommunications sous un ciel bleu (photo d’illustration)",
+  "image_alt": "Couverture de l’enquête : ×39 box 5G en 17 mois, −178 000 abonnés ADSL",
   "video": "",
   "video_format": "16:9",
   "summary": "Nous avons croisé les chiffres de l’INT, de nPerf et d’Opensignal. Résultat : la 5G a d’abord transformé l’internet à la maison, au détriment de l’ADSL, et elle reste très inégale entre Tunis et l’intérieur.",
@@ -29,5 +29,10 @@
   "audio": {
     "fr": "/assets/audio/5g-fr.mp3",
     "ar": "/assets/audio/5g-ar.mp3"
+  },
+  "audio_kind": "resume",
+  "audio_duration": {
+    "fr": 32,
+    "ar": 45
   }
 }

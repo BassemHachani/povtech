@@ -30,5 +30,10 @@
   "audio": {
     "fr": "/assets/audio/solaire-fr.mp3",
     "ar": "/assets/audio/solaire-ar.mp3"
+  },
+  "audio_kind": "resume",
+  "audio_duration": {
+    "fr": 34,
+    "ar": 42
   }
 }

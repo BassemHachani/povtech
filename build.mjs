@@ -324,7 +324,9 @@ function articleCard(a, base = '') {
   const href = `${base}articles/${a.slug}.html`;
   const img = a.image ? `<img src="${esc(imgSrc(a.image, base))}" width="800" height="500" alt="${esc(a.image_alt || '')}" loading="lazy" decoding="async"${fallback(a.image, a.vertical, base)}>`
     : `<img src="${base}assets/media-${VERTICAL_ART[a.vertical] || 'articles'}.svg" width="800" height="500" alt="" loading="lazy" decoding="async">`;
-  const badge = live ? '' : T('span', t3('Bientôt', 'Coming soon', 'قريبًا'), 'class="soon"');
+  const hasAudio = live && Object.values(a.audio || {}).some(f => f && fs.existsSync(path.join(OUT, String(f).replace(/^\//, ''))));
+  const badge = (live ? '' : T('span', t3('Bientôt', 'Coming soon', 'قريبًا'), 'class="soon"'))
+    + (hasAudio ? `<span class="audio-badge"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>${T('span', t3('Audio', 'Audio', 'صوت', 'Sesli'))}</span>` : '');
   const title = tri(a, 'title');
   return `<article class="news-card${live ? ' is-live' : ''}" data-filter-key="${esc(a.vertical || 'other')}">
           <div class="news-media">${img}${badge}</div>
@@ -382,9 +384,15 @@ for (const [idx, a] of published.entries()) {
     && (/^https?:/i.test(f) || fs.existsSync(path.join(OUT, String(f).replace(/^\//, ''))))));
   const listenHTML = Object.keys(audioFiles).length ? `<div class="listen" ${Object.entries(audioFiles).map(([l, f]) => `data-src-${l}="${esc(imgSrc(f, base))}"`).join(' ')}>
           <button type="button" class="listen-btn" aria-label="Écouter" data-fr-label="Écouter" data-en-label="Listen" data-ar-label="استمع" data-tr-label="Dinle"><svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
-          <div class="listen-body">${T('b', t3('Écouter l’introduction', 'Listen to the intro', 'استمع إلى المقدّمة', 'Girişi dinleyin'))}
+          <div class="listen-body">${T('b', a.audio_kind === 'resume' ? t3('Écouter le résumé', 'Listen to the summary', 'استمع إلى الملخّص', 'Özeti dinleyin') : t3('Écouter l’introduction', 'Listen to the intro', 'استمع إلى المقدّمة', 'Girişi dinleyin'))}${(() => {
+              // readers whose language has no recording hear the French one: say so
+              const fb = audioFiles.fr ? 'fr' : Object.keys(audioFiles)[0];
+              const name = { fr: ['en français', 'in French', 'بالفرنسية', 'Fransızca'], en: ['en anglais', 'in English', 'بالإنجليزية', 'İngilizce'], ar: ['en arabe', 'in Arabic', 'بالعربية', 'Arapça'], tr: ['en turc', 'in Turkish', 'بالتركية', 'Türkçe'] }[fb];
+              const note = ['fr', 'en', 'ar', 'tr'].map((l, i) => (audioFiles[l] || l === fb) ? '' : `(${name[i]})`);
+              return note.some(Boolean) ? ' ' + T('span', { fr: note[0], en: note[1], ar: note[2], tr: note[3] }, 'class="listen-lang"') : '';
+            })()}
             <div class="listen-bar"><span></span></div>
-            <div class="listen-meta"><span class="listen-time" dir="ltr">0:00</span>${T('span', t3('Voix générée par IA · ElevenLabs', 'AI-generated voice · ElevenLabs', 'صوت مولّد بالذكاء الاصطناعي · ElevenLabs', 'Yapay zekâ sesi · ElevenLabs'))}</div></div>
+            <div class="listen-meta"><span class="listen-time" dir="ltr" data-dur="${esc(JSON.stringify(a.audio_duration || {}))}">${a.audio_duration?.fr ? `0:${String(a.audio_duration.fr).padStart(2, '0')}` : '0:00'}</span>${T('span', t3('Voix générée par IA · ElevenLabs', 'AI-generated voice · ElevenLabs', 'صوت مولّد بالذكاء الاصطناعي · ElevenLabs', 'Yapay zekâ sesi · ElevenLabs'))}</div></div>
           <audio preload="none"></audio>
         </div>` : '';
   const body = `    <div class="read-progress" aria-hidden="true"><span></span></div>
