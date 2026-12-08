@@ -1,0 +1,26 @@
+[
+ {
+  "url": "https://elevenlabsusercontent.com/database/workspace/d926530eea7d4ab099e6546767d67782/content_generation/lnmT3dcM0AAftsiRJQsW/figqqmTrtpI4tJTvf3O7/content.mp3?Expires=1796749200&KeyName=assets-cdn-key-1&Signature=mk5zw0ctrcsVU9IwIHYufqz85Ag=",
+  "path": "src/assets/audio/5g-fr.mp3"
+ },
+ {
+  "url": "https://elevenlabsusercontent.com/database/workspace/d926530eea7d4ab099e6546767d67782/content_generation/i4Sn69MF5webRDwLC0D6/67pJWMZ4gpSCr4iGXvbK/content.mp3?Expires=1796749200&KeyName=assets-cdn-key-1&Signature=Zo_juX0CqMFThpjK-3hRHR7WpIE=",
+  "path": "src/assets/audio/5g-ar.mp3"
+ },
+ {
+  "url": "https://elevenlabsusercontent.com/database/workspace/d926530eea7d4ab099e6546767d67782/content_generation/LlKSKPoH1aDF0VjZvT7H/L2z5GU3UIcc1jU4DvjDw/content.mp3?Expires=1796749200&KeyName=assets-cdn-key-1&Signature=-PY8ydqw6DtHWHuFPPXhoXbTdI4=",
+  "path": "src/assets/audio/solaire-fr.mp3"
+ },
+ {
+  "url": "https://elevenlabsusercontent.com/database/workspace/d926530eea7d4ab099e6546767d67782/content_generation/GyiGIymxAYQySiUkOKGZ/eFsSYCDmd8HrAZvnXnt9/content.mp3?Expires=1796749200&KeyName=assets-cdn-key-1&Signature=YoVoYV65FD-gZO3LHqJPG86bVRI=",
+  "path": "src/assets/audio/solaire-ar.mp3"
+ },
+ {
+  "url": "https://elevenlabsusercontent.com/database/workspace/d926530eea7d4ab099e6546767d67782/content_generation/AdqOjIcZauD2ikuD0Q1U/qavFqaTrJNiu9VGFu7Xn/content.mp3?Expires=1796749200&KeyName=assets-cdn-key-1&Signature=xyY7qB5sFX7NnV_gMLrRTh6jZJU=",
+  "path": "src/assets/audio/proverdy-fr.mp3"
+ },
+ {
+  "url": "https://elevenlabsusercontent.com/database/workspace/d926530eea7d4ab099e6546767d67782/content_generation/eOhjnEa3JLpWM0aOgjTj/QJIJ2fM9l5wuYW0BKUyh/content.mp3?Expires=1796749200&KeyName=assets-cdn-key-1&Signature=YWQXitA3IV4cUzRsotEik5Z4qSA=",
+  "path": "src/assets/audio/proverdy-ar.mp3"
+ }
+]

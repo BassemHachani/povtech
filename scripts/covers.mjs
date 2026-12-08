@@ -40,6 +40,8 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  'NORD · ≈ 78 %': ['NORTH · ≈ 78%', 'الشمال · ≈ 78 %', 'KUZEY · ≈ %78'], 'CENTRE · ≤ 13 %': ['CENTRE · ≤ 13%', 'الوسط · ≤ 13 %', 'ORTA · ≤ %13'],
+  '67 %': ['67%', '67 %', '%67'], 'remplissage national, printemps 2026': ['national fill rate, spring 2026', 'نسبة الامتلاء الوطنية · ربيع 2026', 'ulusal doluluk, 2026 baharı'],
   '714 560': ['714,560', '714 560', '714.560'], 'VE importés en 2025': ['EVs imported in 2025', 'مركبة كهربائية مستوردة 2025', '2025’te ithal EV'],
   'depuis 2023': ['since 2023', 'منذ 2023', '2023’ten beri'], '> 95 %': ['> 95%', '> 95 %', '> %95'], 'deux-roues chinois': ['Chinese two-wheelers', 'درّاجات صينية', 'Çin iki tekerlekli'],
   'Afrique · données Université du Maryland': ['Africa · University of Maryland data', 'إفريقيا · بيانات جامعة ميريلاند', 'Afrika · Maryland Üniversitesi verisi'],
@@ -155,6 +157,10 @@ const COVERS = {
   'robocare-agriculture-de-precision-ia-tunisie': { t: 'full',
     photo: 'f:female-technologist-agronomist-with-tablet-computer-field-checking-quality-growth-crops-agriculture_342744-593',
     badge: ['−35 %', 'd’eau'], sub: 'Tunisie · oliviers, céréales, tomates' },
+  'barrages-tunisie-le-nord-deborde-le-centre-a-soif': { t: 'split',
+    a: 'f:aerial-drone-view-vidraru-dam-romania_1268-19331', labelA: 'NORD · ≈ 78 %',
+    b: 'f:fishing-boat-dry-ground-top-view_1150-16041', labelB: 'CENTRE · ≤ 13 %',
+    badge: ['67 %', 'remplissage national, printemps 2026'] },
   '5g-en-tunisie-la-box-avant-le-smartphone': { t: 'diag',
     photo: 'f:red-white-tower-communications-with-lot-different-antennas-blue-sky-clouds_1127-3496',
     stats: [['×39', 'box 5G en 17 mois'], ['−178 000', 'abonnés ADSL']], source: 'Enquête data : la 5G en Tunisie' },
