@@ -4,6 +4,7 @@
 // If a photo cannot be downloaded, the cover is still drawn, on a plain night-blue ground.
 // `node scripts/covers.mjs src` refreshes the copies committed in src (shown if this build step ever fails).
 // To add a cover for a new article, add an entry to COVERS below (key = the article's file name).
+// Each cover is drawn in 4 languages (slug.jpg, slug-en.jpg, slug-ar.jpg, slug-tr.jpg): add the French texts of a new cover to COVER_I18N.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -19,6 +20,71 @@ const PILLAR = { ai: 'IA & DeepTech', fintech: 'Fintech', green: 'GreenTech', mo
 const here = path.dirname(new URL(import.meta.url).pathname);
 const font = f => opentype.loadSync(path.join(here, 'fonts', f));
 const F = { display: font('InterDisplay-ExtraBold.otf'), bold: font('Inter-Bold.otf'), semi: font('Inter-SemiBold.otf') };
+// Arabic: IBM Plex Sans Arabic (shaped by opentype.js); Latin words and figures inside Arabic text stay in Inter.
+const FA = { bold: font('IBMPlexSansArabic-Bold.woff'), semi: font('IBMPlexSansArabic-SemiBold.woff') };
+const LOGO = (() => { const s = fs.readFileSync(path.join(here, '../src/assets/logo/pov-tech-logo-on-dark.svg'), 'utf8'); return s.slice(s.indexOf('>') + 1, s.lastIndexOf('</svg>')); })();
+
+// ---------- languages: one cover per language (slug.jpg = French, slug-en.jpg, slug-ar.jpg, slug-tr.jpg) ----------
+const LANGS = ['fr', 'en', 'ar', 'tr'];
+const PILLAR_I18N = {
+  en: { ai: 'AI & DeepTech', fintech: 'Fintech', green: 'GreenTech', mobility: 'Smart Mobility', auto: 'Auto / New Tech', telecom: 'Telecoms', corridor: 'Türkiye ↔ Africa', other: 'Tech' },
+  ar: { ai: 'الذكاء الاصطناعي', fintech: 'التكنولوجيا المالية', green: 'التكنولوجيا الخضراء', mobility: 'التنقل الذكي', auto: 'السيارات والتقنيات الحديثة', telecom: 'الاتصالات', corridor: 'تركيا ↔ إفريقيا', other: 'تكنولوجيا' },
+  tr: { ai: 'Yapay Zekâ & DeepTech', fintech: 'Fintek', green: 'GreenTech', mobility: 'Akıllı Ulaşım', auto: 'Otomotiv / Yeni Teknoloji', telecom: 'Telekom', corridor: 'Türkiye ↔ Afrika', other: 'Teknoloji' },
+};
+const KIND_I18N = {
+  Article: ['Article', 'مقال', 'Makale'], Analyse: ['Analysis', 'تحليل', 'Analiz'], Guide: ['Guide', 'دليل', 'Rehber'],
+  Portrait: ['Profile', 'بورتريه', 'Portre'], 'Enquête': ['Investigation', 'تحقيق', 'Araştırma'], 'Décryptage': ['Explainer', 'قراءة معمّقة', 'Açıklayıcı'],
+  Reportage: ['Field report', 'ريبورتاج', 'Röportaj'], Interview: ['Interview', 'حوار', 'Söyleşi'], 'Vidéo courte': ['Short video', 'فيديو قصير', 'Kısa video'], Podcast: ['Podcast', 'بودكاست', 'Podcast'],
+};
+const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of view', ar: 'وجهة نظر تقنية', tr: 'teknolojiye bakış açısı' };
+const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
+// French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
+const COVER_I18N = {
+  'İSTANBUL': ['İSTANBUL', 'إسطنبول', 'İSTANBUL'], 'NAIROBI': ['NAIROBI', 'نيروبي', 'NAİROBİ'],
+  'Égypte · Golfe · MENA : la porte d’entrée africaine': ['Egypt · Gulf · MENA: the gateway to Africa', 'مصر · الخليج · الشرق الأوسط: بوابة إفريقيا', 'Mısır · Körfez · MENA: Afrika’ya açılan kapı'],
+  'Données : KPMG, Turkish Startup Investments Review 2025': ['Data: KPMG, Turkish Startup Investments Review 2025', 'البيانات: KPMG، Turkish Startup Investments Review 2025', 'Veri: KPMG, Turkish Startup Investments Review 2025'],
+  'IA en langues africaines · bureautique africaine · satellite': ['AI in African languages · African office software · satellite', 'ذكاء اصطناعي باللغات الإفريقية · برمجيات مكتبية إفريقية · أقمار صناعية', 'Afrika dillerinde yapay zekâ · Afrika ofis yazılımı · uydu'],
+  'Enquête POV Tech · Tunisie': ['POV Tech investigation · Tunisia', 'تحقيق POV Tech · تونس', 'POV Tech araştırması · Tunus'],
+  'Casablanca · Afrique francophone · Maghreb': ['Casablanca · French-speaking Africa · Maghreb', 'الدار البيضاء · إفريقيا الفرنكوفونية · المغرب العربي', 'Kazablanka · Frankofon Afrika · Mağrip'],
+  'Nos règles : pas de fausses citations, pas de fausses images': ['Our rules: no fake quotes, no fake images', 'قواعدنا: لا اقتباسات مزيفة ولا صور مزيفة', 'Kurallarımız: sahte alıntı yok, sahte görsel yok'],
+  'FIBRE · NIGERIA': ['FIBRE · NIGERIA', 'الألياف · نيجيريا', 'FİBER · NİJERYA'], 'VTC ÉLECTRIQUES · AFRIQUE DU SUD': ['ELECTRIC RIDE-HAILING · SOUTH AFRICA', 'سيارات أجرة كهربائية · جنوب إفريقيا', 'ELEKTRİKLİ TAKSİ · GÜNEY AFRİKA'],
+  'LE CAIRE · GPU': ['CAIRO · GPU', 'القاهرة · GPU', 'KAHİRE · GPU'], 'ZAMBIE · SATELLITES': ['ZAMBIA · SATELLITES', 'زامبيا · أقمار صناعية', 'ZAMBİYA · UYDULAR'],
+  'Tunisie · bilan carbone · IA': ['Tunisia · carbon accounting · AI', 'تونس · البصمة الكربونية · ذكاء اصطناعي', 'Tunus · karbon muhasebesi · yapay zekâ'],
+  'Tunisie · oliviers, céréales, tomates': ['Tunisia · olives, cereals, tomatoes', 'تونس · زياتين وحبوب وطماطم', 'Tunus · zeytin, tahıl, domates'],
+  'Enquête data : la 5G en Tunisie': ['Data investigation: 5G in Tunisia', 'تحقيق بالبيانات: الجيل الخامس في تونس', 'Veri araştırması: Tunus’ta 5G'],
+  'EN SERVICE · 200 MW': ['RUNNING · 200 MW', 'في الخدمة · 200 MW', 'ÇALIŞIYOR · 200 MW'], 'SUR LE PAPIER · 548 MW': ['ON PAPER · 548 MW', 'على الورق · 548 MW', 'KÂĞIT ÜZERİNDE · 548 MW'],
+  'Tunisie : les ménages en tête de la production solaire': ['Tunisia: households lead solar production', 'تونس: الأسر في صدارة إنتاج الطاقة الشمسية', 'Tunus: güneş üretiminde haneler önde'],
+  'Afrique du Sud · plus de 690 réseaux · ports 800G': ['South Africa · 690+ networks · 800G ports', 'جنوب إفريقيا · أكثر من 690 شبكة · منافذ 800G', 'Güney Afrika · 690’dan fazla ağ · 800G portlar'],
+  'Banques · énergie · hôpitaux': ['Banks · energy · hospitals', 'بنوك · طاقة · مستشفيات', 'Bankalar · enerji · hastaneler'],
+  'D17 · Flouci · banques · opérateurs': ['D17 · Flouci · banks · operators', 'D17 · Flouci · بنوك · مشغّلون', 'D17 · Flouci · bankalar · operatörler'],
+  'Bus neufs, trottinettes, VTC : ce qui va changer': ['New buses, scooters, ride-hailing: what will change', 'حافلات جديدة ودرّاجات وسيارات أجرة: ما الذي سيتغيّر', 'Yeni otobüsler, scooterlar, taksi uygulamaları: neler değişecek'],
+  'Garantie · recharge · autonomie · revente': ['Warranty · charging · range · resale', 'الضمان · الشحن · المدى · إعادة البيع', 'Garanti · şarj · menzil · ikinci el'],
+  '37 Md$': ['$37bn', '37 مليار دولار', '37 milyar $'], 'd’échanges en 2024': ['in trade in 2024', 'من المبادلات في 2024', '2024’te ticaret hacmi'],
+  '16–19 nov.': ['16–19 Nov.', '16–19 نوفمبر', '16–19 Kasım'], 'Cape Town': ['Cape Town', 'كيب تاون', 'Cape Town'],
+  '26 M$ · First Circle': ['$26M · First Circle', '26 مليون دولار · First Circle', '26 milyon $ · First Circle'], '40 M€ · Saviu': ['€40M · Saviu', '40 مليون يورو · Saviu', '40 milyon € · Saviu'],
+  '3 M$': ['$3M', '3 ملايين $', '3 milyon $'], 'LEVÉS': ['RAISED', 'تمويل', 'YATIRIM'],
+  'Recherche': ['Research', 'بحث', 'Araştırma'], 'Rédaction': ['Writing', 'تحرير', 'Yazım'], 'Traduction': ['Translation', 'ترجمة', 'Çeviri'], 'Illustration': ['Illustration', 'رسوم', 'İllüstrasyon'],
+  '90 000 km': ['90,000 km', '90 000 كم', '90.000 km'], 'de fibre optique': ['of fibre optic', 'من الألياف البصرية', 'fiber optik'],
+  '5 pays': ['5 countries', '5 دول', '5 ülke'], 'à la une': ['in focus', 'في الواجهة', 'gündemde'],
+  'Startup': ['Startup', 'شركة ناشئة', 'Yılın'], 'de l’année 2026': ['of the year 2026', 'السنة 2026', 'girişimi 2026'],
+  '−35 %': ['−35%', '−35 %', '−%35'], 'd’eau': ['water', 'من الماء', 'su'],
+  '7,7 %': ['7.7%', '7,7 %', '%7,7'], 'de l’électricité (sept. 2026)': ['of electricity (Sept. 2026)', 'من الكهرباء · سبتمبر 2026', 'elektriğin (Eylül 2026)'],
+  'en pointe': ['peak traffic', 'في الذروة', 'zirve trafik'],
+  '2 M$ levés': ['$2M raised', '2 مليون دولار', '2 milyon $ yatırım'], 'Nigeria': ['Nigeria', 'نيجيريا', 'Nijerya'],
+  '719 000 wallets': ['719,000 wallets', '719 000 محفظة', '719.000 cüzdan'], '+53 % en un an': ['+53% in a year', '+53 % في سنة', 'bir yılda +%53'],
+  'Grand Tunis': ['Greater Tunis', 'تونس الكبرى', 'Büyük Tunus'], 'métro léger · TGM · RFR': ['light rail · TGM · RFR', 'المترو الخفيف · TGM · RFR', 'hafif raylı · TGM · RFR'],
+  '≈ 50 000 DT': ['≈ 50,000 TND', '≈ 50 000 دينار', '≈ 50.000 TND'], 'les petites électriques': ['small electric cars', 'السيارات الكهربائية الصغيرة', 'küçük elektrikliler'],
+  'startups acceptées': ['startups accepted', 'شركة ناشئة مقبولة', 'kabul edilen girişim'], 'dossiers déposés': ['applications filed', 'ملف مقدَّم', 'başvuru'],
+  'opérations en 2025': ['deals in 2025', 'صفقة في 2025', '2025’te işlem'], '1,4 Md$': ['$1.4bn', '1,4 مليار دولار', '1,4 milyar $'], 'volume total': ['total volume', 'الحجم الجملي', 'toplam hacim'],
+  '380 M$': ['$380M', '380 مليون دولار', '380 milyon $'], 'early-stage': ['early-stage', 'المراحل الأولى', 'erken aşama'],
+  'Addis-Abeba': ['Addis Ababa', 'أديس أبابا', 'Addis Ababa'], 'Éthiopie': ['Ethiopia', 'إثيوبيا', 'Etiyopya'],
+  'box 5G en 17 mois': ['5G home boxes in 17 months', 'موزّع 5G في 17 شهرًا', '17 ayda 5G modem'], '−178 000': ['−178,000', '−178 000', '−178.000'], 'abonnés ADSL': ['ADSL subscriptions', 'اشتراك ADSL', 'ADSL aboneliği'],
+  '9,2 %': ['9.2%', '9,2 %', '%9,2'], 'de renouvelables': ['renewables', 'طاقات متجددة', 'yenilenebilir'], '35 %': ['35%', '35 %', '%35'], 'objectif 2030': ['2030 target', 'هدف 2030', '2030 hedefi'],
+};
+const PHOTO_KEYS = new Set(['t', 'a', 'b', 'photo', 'bg', 'lens', 'portrait']);
+const trS = (s, lang) => (lang === 'fr' || typeof s !== 'string') ? s : (COVER_I18N[s]?.[['en', 'ar', 'tr'].indexOf(lang)] ?? s);
+const trC = (v, lang, key) => PHOTO_KEYS.has(key) ? v : Array.isArray(v) ? v.map(x => trC(x, lang)) : trS(v, lang);
+let CUR = 'fr';
 
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
@@ -101,8 +167,44 @@ const COVERS = {
 };
 
 // ---------- text as vector paths (no font needed on the build machine) ----------
-const adv = (f, text, size, track = 0) => f.getAdvanceWidth(text, size) + track * size * Math.max(0, [...text].length - 1);
+const isAr = s => /[\u0600-\u06FF]/.test(String(s));
+const arFont = f => (f === F.semi ? FA.semi : FA.bold);
+/** Arabic line as runs in visual order (right to left); Latin words and figures keep their own direction and font. */
+const AR_CLASS = /[\u0600-\u06FF\u0640:،؛؟!«»]/;
+function arRuns(f, text, size) {
+  const items = [];
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    const chunks = word === '·' ? ['·'] : (word.match(/[\u0600-\u06FF\u0640:،؛؟!«»]+|[^\u0600-\u06FF\u0640:،؛؟!«»]+/g) || []);
+    chunks.forEach((t, i) => items.push({ t, ar: AR_CLASS.test(t[0]), n: t === '·', sp: i === 0 && items.length > 0 }));
+  }
+  const groups = [];
+  for (const it of items) {
+    const last = groups[groups.length - 1];
+    if (last && last.ar === it.ar && !last.n && !it.n) last.t += (it.sp ? ' ' : '') + it.t; else groups.push({ ...it, ar: it.n ? true : it.ar });
+  }
+  // inside an Arabic group, characters the Arabic font lacks (':' for instance) are drawn in Inter, still right to left
+  const out = [];
+  for (const g of groups) {
+    if (!g.ar) { out.push({ ...g, f, w: f.getAdvanceWidth(g.t, size) }); continue; }
+    const af = arFont(f), pieces = [];
+    for (const ch of g.t) {
+      const own = ch === ' ' ? 'sp' : af.charToGlyph(ch).index > 0, last = pieces[pieces.length - 1];
+      if (last && last.own === own && own !== 'sp') last.t += ch; else pieces.push({ t: ch, own });
+    }
+    pieces.forEach((pc, i) => { const pf = pc.own ? af : f; out.push({ t: pc.t, ar: true, sp: i === 0 ? g.sp : false, f: pf, w: pf.getAdvanceWidth(pc.t, size) }); });
+  }
+  return out;
+}
+const arGap = (f, size) => arFont(f).getAdvanceWidth(' ', size);
+const advAr = (f, text, size) => { const r = arRuns(f, text, size); return r.reduce((a, x, i) => a + x.w + (i && x.sp ? arGap(f, size) : 0), 0); };
+const adv = (f, text, size, track = 0) => isAr(text) ? advAr(f, text, size) : f.getAdvanceWidth(text, size) + track * size * Math.max(0, [...text].length - 1);
 function txt(f, text, x, y, size, fill, { track = 0, anchor = 'start' } = {}) {
+  if (isAr(text)) {
+    const w = advAr(f, text, size); let cx = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x, d = '';
+    const r = arRuns(f, text, size);
+    for (let i = r.length - 1; i >= 0; i--) { d += r[i].f.getPath(r[i].t, cx, y, size).toPathData(2); cx += r[i].w + (i && r[i].sp ? arGap(f, size) : 0); }
+    return `<path d="${d}" fill="${fill}"/>`;
+  }
   const w = adv(f, text, size, track);
   let cx = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;
   if (!track) return `<path d="${f.getPath(text, cx, y, size).toPathData(2)}" fill="${fill}"/>`;
@@ -125,20 +227,21 @@ function title(text, x, y, max, size, maxLines = 3) {
   let lines;
   for (; size > 34; size -= 2) { lines = wrap(F.display, text, size, max); if (lines.length <= maxLines) break; }
   const lh = size * 1.08;
-  return { svg: lines.map((l, i) => txt(F.display, l, x, y + size + i * lh, size, C.white)).join(''), bottom: y + size + (lines.length - 1) * lh + size * 0.3 };
+  const rtl = isAr(text);
+  return { svg: lines.map((l, i) => txt(F.display, l, rtl ? x + max : x, y + size + i * lh, size, C.white, { anchor: rtl ? 'end' : 'start' })).join(''), bottom: y + size + (lines.length - 1) * lh + size * 0.3 };
 }
 function pill(text, x, y, { bg, fg = C.night, size = 20, anchor = 'start', stroke = '' } = {}) {
   const w = adv(F.bold, text, size, 0.1) + size * 1.6, h = size * 2;
   if (anchor === 'end') x -= w;
   return { svg: `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${bg}"${stroke ? ` stroke="${stroke}" stroke-width="2"` : ''}/>` + txt(F.bold, text, x + size * 0.8, y + size * 1.36, size, fg, { track: 0.1 }), w, h };
 }
-const brand = (x, y, acc) => txt(F.display, 'POV', x, y, 30, C.white) + txt(F.display, 'Tech', x + adv(F.display, 'POV ', 30), y, 30, acc)
-  + txt(F.semi, 'le point de vue technologique', x + adv(F.display, 'POV Tech', 30) + 16, y - 2, 15, C.mist);
+const brand = (x, y) => `<svg x="${x}" y="${y - 38}" width="181" height="48" viewBox="0 -6 498 132">${LOGO}</svg>`
+  + txt(F.semi, TAGLINE[CUR], x + 199, y - 6, 15, C.mist);
 const svg = (inner, defs = '') => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs}</defs>${inner}</svg>`);
 const lin = (id, horizontal, stops) => `<linearGradient id="${id}" x1="0" y1="0" x2="${horizontal ? 1 : 0}" y2="${horizontal ? 0 : 1}">${stops.map(([o, a]) => `<stop offset="${o}" stop-color="${C.night}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
 const layer = buf => ({ input: buf, left: 0, top: 0 });
 // brand bottom-left, photo credit bottom-right, kept inside the 16:9 crop of the home slider
-const footer = (acc, credit) => brand(90, 912, acc) + (credit ? txt(F.semi, credit, 1510, 910, 14, 'rgba(255,255,255,.6)', { anchor: 'end' }) : '');
+const footer = (acc, credit) => brand(90, 912) + (credit ? txt(F.semi, credit, 1510, 910, 14, 'rgba(255,255,255,.6)', { anchor: 'end' }) : '');
 const fit = (f, text, size, max) => Math.min(size, size * max / adv(f, text, size));
 
 // ---------- photos ----------
@@ -162,7 +265,7 @@ async function placed(src, { left = 0, top = 0, w = W, h = H, shape = null, brig
   if (shape) img = sharp(await img.png().toBuffer()).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${shape}</svg>`), blend: 'dest-in' }]);
   return { input: await img.png().toBuffer(), left, top };
 }
-const creditOf = (...srcs) => srcs.every(s => s.startsWith('f:')) ? `Photo${srcs.length > 1 ? 's' : ''} : Freepik` : srcs.some(s => s.startsWith('f:')) ? 'Photos : Freepik, POV Tech' : '';
+const creditOf = (...srcs) => srcs.every(s => s.startsWith('f:')) ? CREDIT[CUR][srcs.length > 1 ? 1 : 0] : srcs.some(s => s.startsWith('f:')) ? CREDIT[CUR][2] : '';
 
 // ---------- the five compositions ----------
 const T = {
@@ -206,7 +309,7 @@ const T = {
     const k = pill(a.kicker, 90, 120, { bg: a.acc });
     const t = title(a.title, 90, 190, 780, 74, 4);
     const col = 760 / c.stats.length;
-    const stats = c.stats.map(([n, l], i) => txt(F.display, n, 90 + i * col, t.bottom + 100, fit(F.display, n, 64, col - 30), a.acc) + txt(F.semi, l, 90 + i * col, t.bottom + 138, 20, C.mist)).join('');
+    const stats = c.stats.map(([n, l], i) => txt(F.display, n, 90 + i * col, t.bottom + 100, fit(F.display, n, 64, col - 30), a.acc) + txt(F.semi, l, 90 + i * col, t.bottom + 138, fit(F.semi, l, 20, col - 30), C.mist)).join('');
     const stamp = `<g transform="rotate(-14 1070 790)"><circle cx="1070" cy="790" r="104" fill="${a.acc}"/><circle cx="1070" cy="790" r="88" fill="none" stroke="${C.night}" stroke-width="3" stroke-dasharray="6 6"/>
       ${txt(F.display, c.stamp[0], 1070, 790, fit(F.display, c.stamp[0], 40, 140), C.night, { anchor: 'middle' })}${txt(F.display, c.stamp[1], 1070, 828, fit(F.display, c.stamp[1], 34, 140), C.night, { anchor: 'middle' })}</g>`;
     return [
@@ -224,7 +327,7 @@ const T = {
     if (c.stats) block = c.stats.map(([n, l], i) => {
       const x = 90 + i * 235;
       return `<rect x="${x}" y="630" width="215" height="160" rx="20" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.14)"/><rect x="${x}" y="630" width="215" height="6" rx="3" fill="${a.acc}"/>`
-        + txt(F.display, n, x + 22, 716, fit(F.display, n, 46, 175), C.white) + txt(F.semi, l, x + 22, 758, 18, C.mist);
+        + txt(F.display, n, x + 22, 716, fit(F.display, n, 46, 175), C.white) + txt(F.semi, l, x + 22, 758, fit(F.semi, l, 18, 150), C.mist);
     }).join('');
     else if (c.chips) {
       let x = 90, y = 690;
@@ -267,11 +370,17 @@ for (const [slug, c] of Object.entries(COVERS)) {
   if (!fs.existsSync(file)) { console.warn('Cover skipped, no article:', slug); continue; }
   const art = JSON.parse(fs.readFileSync(file, 'utf8'));
   const v = ACCENT[art.vertical] ? art.vertical : 'other';
-  const a = { title: art.title, acc: ACCENT[v], kicker: `${PILLAR[v]} · ${art.kind || 'Article'}`.toUpperCase() };
-  try {
-    const layers = await T[c.t](c, a);
-    const buf = await sharp({ create: { width: W, height: H, channels: 3, background: C.night } }).composite(layers).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
-    fs.writeFileSync(path.join(dir, slug + '.jpg'), buf); built++;
-  } catch (err) { console.warn(`Cover not built (${err.message}): ${slug}`); }
+  for (const lang of LANGS) {
+    CUR = lang;
+    const kind = art.kind || 'Article', li = ['en', 'ar', 'tr'].indexOf(lang);
+    const kicker = lang === 'fr' ? `${PILLAR[v]} · ${kind}` : `${PILLAR_I18N[lang][v]} · ${KIND_I18N[kind]?.[li] ?? kind}`;
+    const a = { title: (lang === 'fr' ? art.title : art[lang]?.title) || art.title, acc: ACCENT[v], kicker: lang === 'tr' ? kicker.toLocaleUpperCase('tr') : kicker.toUpperCase() };
+    const cl = Object.fromEntries(Object.entries(c).map(([k, x]) => [k, trC(x, lang, k)]));
+    try {
+      const layers = await T[c.t](cl, a);
+      const buf = await sharp({ create: { width: W, height: H, channels: 3, background: C.night } }).composite(layers).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
+      fs.writeFileSync(path.join(dir, slug + (lang === 'fr' ? '' : '-' + lang) + '.jpg'), buf); if (lang === 'fr') built++;
+    } catch (err) { console.warn(`Cover not built (${err.message}): ${slug} [${lang}]`); }
+  }
 }
 console.log(`Covers built: ${built}/${Object.keys(COVERS).length}` + (missing ? ` (${missing} photo(s) not loaded, drawn on a plain ground)` : ''));

@@ -151,3 +151,21 @@
     new MutationObserver(()=>{if(audio.getAttribute('src'))load()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   });
 })();
+
+/* v11 — article covers in the reader's language: <slug>.jpg (fr), <slug>-en.jpg, -ar.jpg, -tr.jpg */
+(function(){
+  var RE=/(\/assets\/uploads\/covers\/[^\/?#"')]+?)(?:-(?:en|ar|tr))?\.jpg/g;
+  function swap(lang){
+    var suf=(lang==='en'||lang==='ar'||lang==='tr')?'-'+lang:'';
+    document.querySelectorAll('img[src*="/uploads/covers/"],img[src^="assets/uploads/covers/"],img[src*="uploads/covers/"]').forEach(function(img){
+      var n=img.getAttribute('src').replace(RE,'$1'+suf+'.jpg');
+      if(n!==img.getAttribute('src')){img.onerror=function(){this.onerror=null;this.src=this.src.replace(/-(en|ar|tr)\.jpg/,'.jpg');};img.setAttribute('src',n);}
+    });
+    document.querySelectorAll('[style*="uploads/covers/"]').forEach(function(el){
+      var st=el.getAttribute('style'),n=st.replace(RE,'$1'+suf+'.jpg');if(n!==st)el.setAttribute('style',n);
+    });
+  }
+  RE=/((?:\/|^|["'(])(?:[^"'()]*?)assets\/uploads\/covers\/[^\/?#"')]+?)(?:-(?:en|ar|tr))?\.jpg/g;
+  new MutationObserver(function(){swap(document.documentElement.lang);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  swap(document.documentElement.lang);
+})();
