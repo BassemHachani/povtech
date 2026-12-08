@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../src/assets/fonts/inter-latin-wght-normal.woff2)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../src/assets/fonts/inter-latin-ext-wght-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:Plex;font-weight:600;src:url(../../src/assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{background:#000}
+#profile{width:720px;height:720px;background:#0B132B;display:flex;align-items:center;justify-content:center}
+#profile img{width:470px;height:470px}
+#cover{width:1640px;height:624px;position:relative;overflow:hidden;font-family:Inter,sans-serif;color:#fff;
+ background:radial-gradient(900px 500px at 85% 20%,rgba(85,227,235,.16),transparent 60%),radial-gradient(700px 420px at 10% 110%,rgba(216,255,72,.10),transparent 60%),linear-gradient(135deg,#0b132b,#111e3c)}
+#cover .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:52px 52px}
+#cover .in{position:absolute;left:275px;right:265px;top:70px;bottom:78px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+#cover .logo{height:92px;align-self:flex-start}
+#cover h1{font-size:44px;font-weight:750;letter-spacing:-.02em;line-height:1.08;max-width:1000px}
+#cover h1 em{font-style:normal;color:#55E3EB}
+#cover .langs{font-size:19px;color:#bfc9dc;display:flex;gap:26px;align-items:center;white-space:nowrap}#cover .langs span{white-space:nowrap}
+#cover .langs b{color:#d8ff48;font-weight:650}
+#cover .ar{font-family:Plex;font-weight:600}
+#cover .chips{display:flex;gap:10px;flex-wrap:wrap}
+#cover .chip{font-size:17px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:9px}
+#cover .chip i{width:11px;height:11px;border-radius:50%;display:inline-block}
+#cover .url{position:absolute;right:275px;bottom:34px;font-size:20px;color:#55E3EB;font-weight:600}
+#cover .bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#55e3eb,#3ddc97,#d8ff48,#ffb547,#ff5a5f,#a78bfa,#4c8dff)}
+</style></head><body>
+<div id="profile"><img src="../../src/assets/logo/pov-icon.svg"></div>
+<div id="cover"><div class="grid"></div><div class="in">
+<img class="logo" src="../../src/assets/logo/pov-tech-logo-on-dark.svg">
+<h1>Le média tech multilingue né en Tunisie,<br>pour raconter <em>la tech qui transforme l’Afrique</em>.</h1>
+<div class="langs"><span><b>FR</b> le point de vue technologique</span><span><b>EN</b> the tech point of view</span><span><b>AR</b> <span class="ar">وجهة نظر تقنية</span></span><span><b>TR</b> teknolojiye bakış açısı</span></div>
+<div class="chips">
+<span class="chip"><i style="background:#3ddc97"></i>GreenTech</span><span class="chip"><i style="background:#4c8dff"></i>Télécoms</span><span class="chip"><i style="background:#55e3eb"></i>IA &amp; DeepTech</span><span class="chip"><i style="background:#d8ff48"></i>Fintech</span><span class="chip"><i style="background:#ffb547"></i>Mobilité</span><span class="chip"><i style="background:#a78bfa"></i>Auto</span><span class="chip"><i style="background:#ff5a5f"></i>Türkiye ↔ Afrique</span>
+</div></div>
+<div class="url">bassemhachani.github.io/povtech</div><div class="bar"></div></div>
+</body></html>
