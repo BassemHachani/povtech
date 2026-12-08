@@ -545,7 +545,7 @@ for (const p of pages) {
 }
 
 // 5. sitemap
-const urls = ['', 'media.html', 'studio.html', 'actualites.html', 'episodes.html', 'gallery.html', 'mentions-legales.html']
+const urls = ['', 'partenaires.html', 'media.html', 'studio.html', 'actualites.html', 'episodes.html', 'gallery.html', 'mentions-legales.html']
   .concat(published.map(a => `articles/${a.slug}.html`), pages.map(p => p.file));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE_URL}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 
@@ -677,6 +677,129 @@ ${newsletterHTML('')}`;
   write('corridor.html', layout({ file: 'corridor.html', title: t3('Türkiye ↔ Afrique — POV Tech', 'Türkiye ↔ Africa — POV Tech', 'تركيا ↔ إفريقيا — POV Tech', 'Türkiye ↔ Afrika — POV Tech'),
     desc: t3('Investissement, startups et programmes : le corridor tech entre la Türkiye et l’Afrique.', 'Investment, startups and programmes: the tech corridor between Türkiye and Africa.', 'الاستثمار والشركات الناشئة والبرامج: الممر التقني بين تركيا وإفريقيا.', 'Yatırım, girişimler ve programlar: Türkiye ile Afrika arasındaki teknoloji koridoru.'),
     body }));
+}
+
+// ---------------------------------------------------------------- Partners page + media kit
+// partenaires.html: what a sponsor, NGO or company can do with POV Tech. media-kit.html: the same, printable (PDF in assets/docs).
+{
+  const nArt = published.length, nVid = (typeof episodes !== 'undefined' ? episodes.length : 0);
+  const ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  const OFFERS = [
+    { key: 'serie', icon: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/><path d="M8 21h8"/>',
+      title: t3('Série sponsorisée', 'Sponsored series', 'سلسلة برعاية', 'Sponsorlu seri'),
+      desc: t3('4 à 6 épisodes vidéo et articles sur un thème qui vous tient à cœur : eau, énergie, inclusion numérique, entrepreneuriat.', '4 to 6 video episodes and articles on a theme you care about: water, energy, digital inclusion, entrepreneurship.', 'من 4 إلى 6 حلقات فيديو ومقالات حول موضوع يهمّكم: الماء، الطاقة، الإدماج الرقمي، ريادة الأعمال.', 'Önem verdiğiniz bir konuda 4–6 video bölüm ve makale: su, enerji, dijital kapsayıcılık, girişimcilik.'),
+      inc: [t3('Tournage et montage', 'Filming and editing', 'تصوير ومونتاج', 'Çekim ve kurgu'), t3('4 langues', '4 languages', '4 لغات', '4 dil'), t3('Diffusion site + réseaux', 'Site + social distribution', 'نشر على الموقع والشبكات', 'Site + sosyal medya yayını'), t3('Bilan d’audience', 'Audience report', 'تقرير الجمهور', 'İzleyici raporu')],
+      who: t3('ONG, bailleurs, fondations', 'NGOs, funders, foundations', 'منظمات، مانحون، مؤسسات', 'STK’lar, fon sağlayıcılar, vakıflar') },
+    { key: 'rubrique', icon: '<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/>',
+      title: t3('Parrainage de rubrique', 'Section sponsorship', 'رعاية قسم', 'Bölüm sponsorluğu'),
+      desc: t3('Votre nom associé à une rubrique (GreenTech, Télécoms, Fintech…) pendant 3 à 6 mois, sans intervention sur les contenus.', 'Your name attached to a section (GreenTech, Telecoms, Fintech…) for 3 to 6 months, with no say over the content.', 'اسمكم مرتبط بقسم (التكنولوجيا الخضراء، الاتصالات، التكنولوجيا المالية…) لمدة 3 إلى 6 أشهر، دون تدخّل في المحتوى.', 'Adınız 3–6 ay boyunca bir bölümle (GreenTech, Telekom, Fintek…) anılır; içeriğe müdahale olmadan.'),
+      inc: [t3('« En partenariat avec » + logo', '“In partnership with” + logo', '«بالشراكة مع» + الشعار', '“İş birliğiyle” + logo'), t3('Page et newsletter de la rubrique', 'Section page and newsletter', 'صفحة القسم والنشرة', 'Bölüm sayfası ve bülten'), t3('Bilan mensuel', 'Monthly report', 'تقرير شهري', 'Aylık rapor')],
+      who: t3('Opérateurs, banques, énergéticiens', 'Operators, banks, energy firms', 'مشغّلون، بنوك، شركات طاقة', 'Operatörler, bankalar, enerji şirketleri') },
+    { key: 'marque', icon: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+      title: t3('Contenu de marque', 'Branded content', 'محتوى العلامة', 'Marka içeriği'),
+      desc: t3('Portrait, reportage ou interview réalisé avec vous, toujours signalé « Partenariat » pour garder la confiance des lecteurs.', 'A profile, field report or interview made with you, always labelled “Partnership” to keep readers’ trust.', 'بورتريه أو ريبورتاج أو حوار يُنجز معكم، مع إشارة «شراكة» دائمًا للحفاظ على ثقة القرّاء.', 'Sizinle hazırlanan portre, röportaj veya söyleşi; okur güvenini korumak için her zaman “İş birliği” etiketiyle.'),
+      inc: [t3('Article + vidéo courte', 'Article + short video', 'مقال + فيديو قصير', 'Makale + kısa video'), t3('Version audio', 'Audio version', 'نسخة صوتية', 'Sesli sürüm'), t3('Relais Facebook et LinkedIn', 'Facebook and LinkedIn push', 'نشر على فيسبوك ولينكدإن', 'Facebook ve LinkedIn paylaşımı')],
+      who: t3('Startups, entreprises, institutions', 'Startups, companies, institutions', 'شركات ناشئة، مؤسسات، هياكل عمومية', 'Girişimler, şirketler, kurumlar') },
+    { key: 'data', icon: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+      title: t3('Dossier data', 'Data report', 'ملف بيانات', 'Veri dosyası'),
+      desc: t3('Une enquête chiffrée et ses graphiques sur un enjeu de votre secteur, à partir de données publiques vérifiées. La rédaction garde la main sur les conclusions.', 'A data investigation with charts on an issue in your sector, built on verified public data. The newsroom keeps control of the conclusions.', 'تحقيق بالأرقام والرسوم البيانية حول رهان في قطاعكم، انطلاقًا من بيانات عمومية موثّقة. وتحتفظ هيئة التحرير باستنتاجاتها.', 'Sektörünüzdeki bir konu hakkında, doğrulanmış kamu verilerine dayalı grafikli bir veri araştırması. Sonuçlar yazı ekibine aittir.'),
+      inc: [t3('Graphiques', 'Charts', 'رسوم بيانية', 'Grafikler'), t3('Version PDF à partager', 'Shareable PDF', 'نسخة PDF', 'Paylaşılabilir PDF'), t3('Présentation possible', 'Presentation on request', 'عرض عند الطلب', 'İsteğe bağlı sunum')],
+      who: t3('Bailleurs, associations professionnelles', 'Funders, trade associations', 'مانحون، جمعيات مهنية', 'Fon sağlayıcılar, meslek birlikleri') },
+    { key: 'studio', icon: '<circle cx="12" cy="12" r="3"/><path d="M3 7h4l2-3h6l2 3h4v12H3z"/>',
+      title: t3('Production vidéo', 'Video production', 'إنتاج فيديو', 'Video prodüksiyon'),
+      desc: t3('Films institutionnels, motion design, podcasts et capsules pour vos propres canaux, par une équipe de plus de 15 ans d’expérience télé et documentaire.', 'Corporate films, motion design, podcasts and clips for your own channels, by a team with 15+ years in TV and documentary.', 'أفلام مؤسساتية وموشن ديزاين وبودكاست وكبسولات لقنواتكم، بفريق له أكثر من 15 سنة خبرة في التلفزيون والوثائقي.', 'Kendi kanallarınız için kurumsal film, motion design, podcast ve kısa videolar; 15 yılı aşkın TV ve belgesel deneyimli bir ekiple.'),
+      inc: [t3('Tunis et Istanbul', 'Tunis and Istanbul', 'تونس وإسطنبول', 'Tunus ve İstanbul'), t3('Arabe, français, anglais, turc', 'Arabic, French, English, Turkish', 'عربية، فرنسية، إنجليزية، تركية', 'Arapça, Fransızca, İngilizce, Türkçe')],
+      who: t3('Entreprises, agences', 'Companies, agencies', 'شركات، وكالات', 'Şirketler, ajanslar') },
+    { key: 'event', icon: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+      title: t3('Événements', 'Events', 'فعاليات', 'Etkinlikler'),
+      desc: t3('Couverture, interviews sur place, modération de panels et récapitulatif vidéo de vos salons, conférences et compétitions.', 'Coverage, on-site interviews, panel moderation and a video recap of your trade shows, conferences and competitions.', 'تغطية وحوارات في عين المكان وتنشيط الجلسات وملخّص فيديو لمعارضكم ومؤتمراتكم ومسابقاتكم.', 'Fuar, konferans ve yarışmalarınız için haber, yerinde söyleşi, panel moderasyonu ve video özet.'),
+      inc: [t3('Article + vidéo récap', 'Article + video recap', 'مقال + ملخّص فيديو', 'Makale + video özet'), t3('Interviews d’intervenants', 'Speaker interviews', 'حوارات مع المتدخّلين', 'Konuşmacı söyleşileri')],
+      who: t3('Organisateurs, incubateurs', 'Organisers, incubators', 'منظّمون، حاضنات', 'Organizatörler, kuluçka merkezleri') },
+  ];
+  const RULES = [
+    t3('Tout contenu financé est signalé « Partenariat ».', 'All paid content is labelled “Partnership”.', 'كل محتوى ممول يحمل إشارة «شراكة».', 'Ücretli tüm içerikler “İş birliği” olarak etiketlenir.'),
+    t3('La rédaction décide seule de ses articles d’information.', 'The newsroom alone decides its news stories.', 'هيئة التحرير وحدها تقرّر مقالاتها الإخبارية.', 'Haber içeriklerine yalnızca yazı ekibi karar verir.'),
+    t3('Chaque chiffre est sourcé ; aucune fausse citation, aucune fausse image.', 'Every figure is sourced; no fake quotes, no fake images.', 'كل رقم موثّق المصدر؛ لا اقتباسات مزيفة ولا صور مزيفة.', 'Her rakamın kaynağı var; sahte alıntı yok, sahte görsel yok.'),
+    t3('L’usage de l’IA est encadré et relu par un humain.', 'AI use is supervised and checked by a human.', 'استعمال الذكاء الاصطناعي مؤطّر ويراجعه إنسان.', 'Yapay zekâ kullanımı denetlenir ve bir insan tarafından kontrol edilir.'),
+  ];
+  const FACTS = [
+    [String(nArt), t3('articles publiés', 'stories published', 'مقالًا منشورًا', 'yayımlanmış haber')],
+    ['4', t3('langues : FR · AR · EN · TR', 'languages: FR · AR · EN · TR', 'لغات: FR · AR · EN · TR', 'dil: FR · AR · EN · TR')],
+    ['8', t3('rubriques', 'sections', 'أقسام', 'bölüm')],
+    ['3', t3('formats : texte, vidéo, audio', 'formats: text, video, audio', 'صيغ: نص، فيديو، صوت', 'format: metin, video, ses')],
+  ];
+  const mail = 'mailto:bassemhachani@gmail.com?subject=POV%20Tech%20-%20Partenariat';
+  const offerCard = o => `<article class="pt-offer" id="offre-${o.key}"><span class="pt-ic">${ic}${o.icon}</svg></span>${T('h3', o.title)}${T('p', o.desc)}
+        <ul>${o.inc.map(x => T('li', x)).join('')}</ul>
+        <div class="pt-who">${T('span', t3('Pour', 'For', 'لـ', 'Kimler için'), 'class="pt-who-k"')} ${T('span', o.who)}</div>
+        ${T('div', t3('Tarif sur devis', 'Price on request', 'السعر حسب الطلب', 'Fiyat teklif üzerine'), 'class="pt-price"')}</article>`;
+  const facts = `<div class="pt-facts">${FACTS.map(([n, l]) => `<div><b dir="ltr">${n}</b>${T('span', l)}</div>`).join('')}</div>`;
+  const body = `    <section class="gt-hero pt-hero"><div class="wrap">
+      ${T('div', t3('Partenaires · ONG · Entreprises', 'Partners · NGOs · Companies', 'الشركاء · المنظمات · الشركات', 'Ortaklar · STK’lar · Şirketler'), 'class="eyebrow"')}
+      ${T('h1', t3('Racontons ensemble la tech qui change l’Afrique.', 'Let’s tell the story of the tech changing Africa, together.', 'لنروِ معًا قصة التكنولوجيا التي تغيّر إفريقيا.', 'Afrika’yı değiştiren teknolojiyi birlikte anlatalım.'))}
+      ${T('p', t3('POV Tech est un média tech né à Tunis, publié en quatre langues et tourné vers l’Afrique et la Türkiye. Nous proposons aux ONG, bailleurs et entreprises des formats éditoriaux clairs, signalés et mesurés.', 'POV Tech is a tech media outlet born in Tunis, published in four languages and focused on Africa and Türkiye. We offer NGOs, funders and companies clear, labelled and measured editorial formats.', 'POV Tech وسيلة إعلام تقنية وُلدت في تونس، تصدر بأربع لغات وتتّجه نحو إفريقيا وتركيا. نقترح على المنظمات والمانحين والشركات صيغًا تحريرية واضحة ومُعلَنة وقابلة للقياس.', 'POV Tech, Tunus’ta doğmuş, dört dilde yayımlanan ve Afrika ile Türkiye’ye odaklanan bir teknoloji medyası. STK’lara, fon sağlayıcılara ve şirketlere net, etiketli ve ölçülebilir editoryal formatlar sunuyoruz.'), 'class="hero-copy"')}
+      <div class="pt-hero-cta">${T('a', t3('Parler d’un partenariat →', 'Discuss a partnership →', 'لنتحدث عن شراكة ←', 'Ortaklık için görüşelim →'), `class="btn btn-primary" href="${mail}"`)}${T('a', t3('Télécharger le media kit (PDF)', 'Download the media kit (PDF)', 'تحميل الملف الإعلامي (PDF)', 'Medya kitini indir (PDF)'), 'class="btn pt-ghost" href="assets/docs/pov-tech-media-kit-fr.pdf" download')}${T('a', t3('English version', 'English version', 'النسخة الإنجليزية', 'İngilizce sürüm'), 'class="pt-alt" href="assets/docs/pov-tech-media-kit-en.pdf" download')}</div>
+      ${facts}
+    </div></section>
+    <section class="section pt-offers-wrap"><div class="wrap">
+      <div class="section-head"><div>${T('div', t3('Nos offres', 'What we offer', 'عروضنا', 'Tekliflerimiz'), 'class="kicker"')}${T('h2', t3('Six façons de travailler avec nous', 'Six ways to work with us', 'ست طرق للعمل معنا', 'Bizimle çalışmanın altı yolu'))}</div></div>
+      <div class="pt-offers">${OFFERS.map(offerCard).join('')}</div>
+    </div></section>
+    <section class="section pt-rules-wrap"><div class="wrap pt-rules">
+      <div>${T('div', t3('Notre charte', 'Our charter', 'ميثاقنا', 'İlkelerimiz'), 'class="kicker"')}${T('h2', t3('Un partenaire, pas un annonceur déguisé.', 'A partner, not a disguised advertiser.', 'شريك، لا معلن متخفٍّ.', 'Gizli bir reklamveren değil, bir ortak.'))}
+        ${T('p', t3('Notre crédibilité est ce que vous achetez. Elle repose sur quatre règles que nous appliquons à chaque partenariat.', 'Our credibility is what you are buying. It rests on four rules we apply to every partnership.', 'مصداقيتنا هي ما تستثمرون فيه، وهي تقوم على أربع قواعد نطبّقها في كل شراكة.', 'Satın aldığınız şey güvenilirliğimiz. Her ortaklıkta uyguladığımız dört kurala dayanır.'))}</div>
+      <ol>${RULES.map(r => T('li', r)).join('')}</ol>
+    </div></section>
+    <section class="section pt-steps-wrap"><div class="wrap">
+      <div class="section-head"><div>${T('div', t3('Comment ça se passe', 'How it works', 'كيف نعمل', 'Nasıl işliyor'), 'class="kicker"')}${T('h2', t3('De l’idée à la publication en 4 étapes', 'From idea to publication in 4 steps', 'من الفكرة إلى النشر في 4 مراحل', 'Fikirden yayına 4 adım'))}</div></div>
+      <div class="pt-steps">${[
+        [t3('Échange', 'Call', 'نقاش', 'Görüşme'), t3('Vos objectifs, vos publics, votre calendrier.', 'Your goals, audiences and timeline.', 'أهدافكم وجمهوركم وجدولكم الزمني.', 'Hedefleriniz, kitleniz, takviminiz.')],
+        [t3('Proposition', 'Proposal', 'مقترح', 'Teklif'), t3('Format, sujets, budget et indicateurs, sous 5 jours.', 'Format, topics, budget and metrics, within 5 days.', 'الصيغة والمواضيع والميزانية والمؤشرات، خلال 5 أيام.', '5 gün içinde format, konular, bütçe ve göstergeler.')],
+        [t3('Production', 'Production', 'إنتاج', 'Prodüksiyon'), t3('Tournage, écriture et traduction en 4 langues.', 'Filming, writing and translation into 4 languages.', 'تصوير وكتابة وترجمة إلى 4 لغات.', 'Çekim, yazım ve 4 dile çeviri.')],
+        [t3('Bilan', 'Report', 'حصيلة', 'Rapor'), t3('Diffusion, puis rapport d’audience et de résultats.', 'Publication, then an audience and results report.', 'النشر ثم تقرير عن الجمهور والنتائج.', 'Yayın, ardından izleyici ve sonuç raporu.')],
+      ].map(([h, p], i) => `<div class="pt-step"><b dir="ltr">0${i + 1}</b>${T('h3', h)}${T('p', p)}</div>`).join('')}</div>
+    </div></section>
+    <section class="section gt-partner-wrap"><div class="wrap"><div class="gt-partner pt-final">
+      <div>${T('div', t3('Contact', 'Contact', 'اتصل بنا', 'İletişim'), 'class="kicker"')}
+        ${T('h2', t3('Un projet, une idée de série, un événement ?', 'A project, a series idea, an event?', 'مشروع، فكرة سلسلة، فعالية؟', 'Bir proje, bir seri fikri, bir etkinlik?'))}
+        <p dir="ltr" class="pt-contact">bassemhachani@gmail.com · +216 50 699 075</p></div>
+      ${T('a', t3('Écrire à la rédaction →', 'Email the newsroom →', 'راسل هيئة التحرير ←', 'Yazı ekibine yazın →'), `class="btn btn-primary" href="${mail}"`)}
+    </div></div></section>`;
+  write('partenaires.html', layout({ file: 'partenaires.html', title: t3('Partenaires — POV Tech', 'Partners — POV Tech', 'الشركاء — POV Tech', 'Ortaklar — POV Tech'),
+    desc: t3('Séries sponsorisées, parrainage de rubrique, contenu de marque, dossiers data, production vidéo et événements : travailler avec POV Tech.', 'Sponsored series, section sponsorship, branded content, data reports, video production and events: working with POV Tech.', 'سلاسل برعاية ورعاية الأقسام ومحتوى العلامات وملفات البيانات وإنتاج الفيديو والفعاليات: العمل مع POV Tech.', 'Sponsorlu seriler, bölüm sponsorluğu, marka içeriği, veri dosyaları, video prodüksiyon ve etkinlikler: POV Tech ile çalışmak.'),
+    body }));
+
+  // printable media kit (2 A4 pages), one file per language: media-kit.html (FR) and media-kit-en.html
+  const plain = (x, l) => (typeof x === 'string' ? x : x[l] || x.fr);
+  for (const l of ['fr', 'en']) {
+    const P = x => esc(plain(x, l));
+    const kit = `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><title>POV Tech — Media kit</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/site.css"><style>
+@page{size:A4;margin:0}body{margin:0;background:#fff;color:#0B132B;font-family:Inter,sans-serif}.mk{width:210mm;height:297mm;box-sizing:border-box;padding:16mm 16mm 12mm;position:relative;overflow:hidden;page-break-after:always}
+.mk-dark{background:#0B132B;color:#fff}.mk h1{font-size:34pt;line-height:1.05;margin:14mm 0 6mm;letter-spacing:-.02em}.mk h2{font-size:15pt;margin:0 0 4mm}.mk p{font-size:10.5pt;line-height:1.5;margin:0 0 3mm}
+.mk-logo{height:13mm}.mk-k{font-size:8.5pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#D8FF48}.mk-lead{font-size:12pt;color:#cfd8ea;max-width:150mm}
+.mk-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:10mm 0}.mk-facts div{border:1px solid rgba(255,255,255,.18);border-radius:4mm;padding:5mm}.mk-facts b{display:block;font-size:24pt;color:#55E3EB}.mk-facts span{font-size:9pt;color:#cfd8ea}
+.mk-cols{display:grid;grid-template-columns:1fr 1fr;gap:8mm}.mk-tags{display:flex;flex-wrap:wrap;gap:2mm}.mk-tags span{font-size:8.5pt;padding:1.5mm 3mm;border-radius:10mm;background:rgba(255,255,255,.1)}
+.mk-off{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.mk-off div{border:1px solid #dfe5ef;border-radius:4mm;padding:5mm}.mk-off h3{font-size:11.5pt;margin:0 0 2mm}.mk-off p{font-size:9pt;margin:0 0 2mm;color:#3c4a5c}.mk-off small{font-size:8pt;color:#07899D;font-weight:700}
+.mk-rules{margin:7mm 0 0;padding:5mm 6mm;background:#F5F7FB;border-radius:4mm}.mk-rules li{font-size:9.5pt;margin:1mm 0}.mk-foot{position:absolute;left:16mm;right:16mm;bottom:10mm;display:flex;justify-content:space-between;font-size:9pt;color:#6b7a8c}
+.mk-dark .mk-foot{color:#9fb0c8}</style></head><body>
+<section class="mk mk-dark"><img class="mk-logo" src="assets/logo/pov-tech-logo-on-dark.svg" alt="POV Tech">
+<h1>${P(t3('Le média tech multilingue de Tunis vers l’Afrique.', 'The multilingual tech media from Tunis to Africa.', '', ''))}</h1>
+<p class="mk-lead">${P(t3('Actualités, enquêtes data, vidéos courtes et audio en français, arabe, anglais et turc. Priorités : GreenTech, télécoms, fintech et le corridor Türkiye ↔ Afrique.', 'News, data investigations, short videos and audio in French, Arabic, English and Turkish. Priorities: GreenTech, telecoms, fintech and the Türkiye ↔ Africa corridor.', '', ''))}</p>
+<div class="mk-facts">${FACTS.map(([n, lab]) => `<div><b>${n}</b><span>${P(lab)}</span></div>`).join('')}</div>
+<div class="mk-cols"><div><div class="mk-k">${P(t3('Rubriques', 'Sections', '', ''))}</div><div class="mk-tags" style="margin-top:3mm">${['GreenTech', 'AI & DeepTech', 'Fintech', P(t3('Télécoms', 'Telecoms', '', '')), 'Smart Mobility', 'Auto / New Tech', 'Smart Devices', 'Türkiye ↔ Afrique'].map(x => `<span>${x}</span>`).join('')}</div></div>
+<div><div class="mk-k">${P(t3('Formats', 'Formats', '', ''))}</div><div class="mk-tags" style="margin-top:3mm">${[t3('Articles', 'Articles', '', ''), t3('Enquêtes data', 'Data investigations', '', ''), t3('Vidéos « دقيقة Tech »', '“دقيقة Tech” videos', '', ''), t3('Audio', 'Audio', '', ''), t3('Reportages', 'Field reports', '', ''), t3('Podcasts', 'Podcasts', '', '')].map(x => `<span>${P(x)}</span>`).join('')}</div></div></div>
+<div style="margin-top:9mm" class="mk-cols"><div><div class="mk-k">${P(t3('Publics', 'Audiences', '', ''))}</div><p style="margin-top:3mm;color:#cfd8ea">${P(t3('Décideurs, entrepreneurs, étudiants et professionnels de la tech en Tunisie, au Maghreb, en Afrique francophone et dans la diaspora ; partenaires turcs intéressés par l’Afrique.', 'Decision-makers, entrepreneurs, students and tech professionals in Tunisia, the Maghreb, French-speaking Africa and the diaspora; Turkish partners interested in Africa.', '', ''))}</p></div>
+<div><div class="mk-k">${P(t3('Diffusion', 'Distribution', '', ''))}</div><p style="margin-top:3mm;color:#cfd8ea">${P(t3('Site web, page Facebook POV, LinkedIn, newsletter. Statistiques d’audience détaillées fournies sur demande et dans chaque bilan de partenariat.', 'Website, POV Facebook page, LinkedIn, newsletter. Detailed audience statistics on request and in every partnership report.', '', ''))}</p></div></div>
+<div class="mk-foot"><span>bassemhachani.github.io/povtech</span><span>1/2</span></div></section>
+<section class="mk"><img class="mk-logo" src="assets/logo/pov-tech-logo-on-light.svg" alt="POV Tech">
+<h2 style="margin-top:9mm;font-size:19pt">${P(t3('Six façons de travailler avec nous', 'Six ways to work with us', '', ''))}</h2>
+<div class="mk-off">${OFFERS.map(o => `<div><h3>${P(o.title)}</h3><p>${P(o.desc)}</p><small>${P(t3('Pour', 'For', '', ''))} : ${P(o.who)} · ${P(t3('sur devis', 'price on request', '', ''))}</small></div>`).join('')}</div>
+<div class="mk-rules"><b style="font-size:10.5pt">${P(t3('Notre charte', 'Our charter', '', ''))}</b><ul style="margin:2mm 0 0;padding-left:5mm">${RULES.map(r => `<li>${P(r)}</li>`).join('')}</ul></div>
+<div style="margin-top:7mm"><b style="font-size:12pt">${P(t3('Contact', 'Contact', '', ''))}</b><p style="margin-top:2mm">Bassem Hachani · bassemhachani@gmail.com · +216 50 699 075</p></div>
+<div class="mk-foot"><span>POV Tech · Tunis — Istanbul</span><span>2/2</span></div></section></body></html>`;
+    fs.writeFileSync(path.join(OUT, l === 'fr' ? 'media-kit.html' : 'media-kit-en.html'), kit);
+  }
 }
 
 // ---------------------------------------------------------------- hreflang

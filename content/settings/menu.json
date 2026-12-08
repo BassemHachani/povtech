@@ -93,7 +93,8 @@
       "label_fr": "Partenaires",
       "label_en": "Partners",
       "label_ar": "الشركاء",
-      "link": "#sponsors"
+      "link": "partenaires.html",
+      "label_tr": "Ortaklar"
     },
     {
       "label_fr": "À propos",
