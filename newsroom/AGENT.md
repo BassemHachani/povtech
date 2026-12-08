@@ -10,7 +10,7 @@ Chaque matin de semaine, il :
 
 1. surveille l'actualité et les nouvelles données publiques ;
 2. écrit un **brief de rédaction** avec des pistes de sujets sourcées ;
-3. rédige **un article complet en brouillon** (4 langues) sur la meilleure piste ;
+3. rédige **un article complet en brouillon** (4 langues) sur la meilleure piste, avec sa couverture dans les 4 langues ;
 4. prépare les **textes des posts réseaux sociaux** pour cet article.
 
 Bassem relit, corrige, publie l'article dans le CMS (Statut → « Publié ») et publie les posts.
@@ -89,11 +89,27 @@ Graphique (`type` : `line`, `bar`, `hbar` ou `stack`) :
 - Toujours une ligne `source`.
 - Exemple complet : `content/articles/5g-en-tunisie-la-box-avant-le-smartphone.json`.
 
+## Couverture automatique (4 langues)
+
+Chaque brouillon reçoit une couverture générée par `scripts/covers.mjs`, dans les 4 langues (`<slug>.jpg`, `-en`, `-ar`, `-tr`).
+
+1. **Photo** : chercher une photo gratuite Freepik avec l'outil Magnific `stock_search` (licence `free`, `photo`, orientation `landscape`, sans IA). Prendre le *slug* de son `previewUrl` (`https://img.magnific.com/free-photo/<slug>.jpg`). Jamais de photo d'une personne réelle identifiable, de logo de marque ou de lieu présenté comme autre chose que ce qu'il est.
+2. **Entrée dans `COVERS`** (dans `scripts/covers.mjs`, avant les autres entrées), en choisissant le modèle selon le sujet :
+   - `diag` : chiffres clés (2 à 4 `stats`) — enquêtes et décryptages data ;
+   - `split` : deux lieux ou deux situations à comparer (`a`, `labelA`, `b`, `labelB`, `badge`) ;
+   - `lens` : un sujet, un objet (`lens`, `chips`, `sub`) ;
+   - `card` : un chiffre ou une liste (`stats`, `stamp`, `chips`) ;
+   - `full` : une grande photo (`photo`, `badge`, `sub`).
+   S'inspirer d'une entrée existante du même modèle. Textes courts : 1 à 4 mots par libellé.
+3. **Traductions** : ajouter chaque texte français de la couverture dans `COVER_I18N` avec ses versions `[anglais, arabe, turc]`. Pas de parenthèses ni de guillemets dans l'arabe (utiliser « · »). Les noms propres et chiffres identiques dans toutes les langues peuvent être omis.
+4. **Vérifier** : `COVERS_OFFLINE=1 npm run build` doit afficher `Covers built` sans « Cover not built ». Les photos ne se chargent pas dans le bac à sable (fond bleu uni) : c'est normal, elles se chargent lors de la publication sur GitHub.
+5. Si aucune photo libre ne convient, garder le modèle `diag` ou `card` (qui fonctionnent sans photo forte) et le signaler dans le brief.
+
 ## Format des fichiers
 
 - Brouillon d'article : `content/articles/<slug>.json`, en copiant la structure d'un article existant.
   - `"status": "draft"` (obligatoire), `"author": "Rédaction POV Tech"`, `date` du jour, `kind` parmi Article, Analyse, Guide, Portrait, Enquête, Décryptage.
-  - `image`, `image_alt`, `video` vides : Bassem choisit l'illustration.
+  - `video` vide. `image` = `/assets/uploads/covers/<slug>.jpg` et `image_alt` décrit la couverture (voir « Couverture automatique »).
 - Brief : `newsroom/briefs/<AAAA-MM-JJ>.md`, en français :
   1. **À la une** : le sujet rédigé, en 2 lignes.
   2. **Pistes** : 4 à 6 sujets, chacun avec rubrique, angle en une phrase, format conseillé (article, enquête data, vidéo courte), lien(s) source.
