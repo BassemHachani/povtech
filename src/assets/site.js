@@ -172,3 +172,12 @@
   new MutationObserver(function(){swap(document.documentElement.lang);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   swap(document.documentElement.lang);
 })();
+
+/* v14 — Povi, the assistant (loaded after the page, from the same folder as this file) */
+(function(){
+  if (/\/admin\//.test(location.pathname)) return;
+  var me=document.querySelector('script[src$="assets/site.js"]');if(!me)return;
+  window.POVI_BASE=me.getAttribute('src').replace(/assets\/site\.js$/,'');
+  var go=function(){var s=document.createElement('script');s.src=window.POVI_BASE+'assets/povi.js';s.defer=true;document.body.appendChild(s);};
+  if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);
+})();

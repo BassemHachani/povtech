@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "POV Tech — site et panneau de contrôle (Decap CMS)",
+  "description": "POV Tech \u2014 site et panneau de contr\u00f4le (Decap CMS)",
   "scripts": {
-    "build": "node build.mjs && node scripts/covers.mjs"
+    "build": "node build.mjs && node scripts/covers.mjs && node scripts/povi-index.mjs"
   },
   "dependencies": {
     "marked": "^15.0.12",

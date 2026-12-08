@@ -570,3 +570,48 @@ a.pillar[href$="corridor.html"]{--acc:#ff5a5f;--acc-ink:#b3262b}
 .news-media{position:relative}
 .audio-badge{position:absolute;inset-inline-start:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(11,19,43,.86);color:#D8FF48;font-size:12px;font-weight:700;backdrop-filter:blur(4px)}
 .listen-lang{font-weight:500;font-size:13px;color:#9fb0c8;margin-inline-start:4px}
+
+/* v14 — Povi assistant */
+.povi{position:fixed;z-index:60;inset-inline-end:18px;bottom:86px;font-family:Inter,'IBM Plex Sans Arabic',sans-serif}
+.povi-launch{position:relative;width:68px;height:68px;border-radius:50%;border:0;padding:4px;background:#0B132B;box-shadow:0 12px 30px -8px rgba(11,19,43,.55),0 0 0 3px rgba(85,227,235,.45);cursor:pointer;animation:povi-bob 3.2s ease-in-out infinite}
+.povi-launch .povi-face{width:100%;height:100%}
+.povi-dot{position:absolute;top:4px;inset-inline-end:4px;width:13px;height:13px;border-radius:50%;background:#D8FF48;border:2px solid #0B132B}
+.povi.is-open .povi-launch{animation:none}
+@keyframes povi-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.povi-eyes{animation:povi-blink 4.5s infinite;transform-origin:60px 58px}
+@keyframes povi-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.povi-ant{animation:povi-ant 2.4s ease-in-out infinite}
+@keyframes povi-ant{50%{fill:#55E3EB}}
+.povi.is-talking .povi-mouth{animation:povi-talk .22s ease-in-out infinite alternate;transform-origin:60px 72px}
+@keyframes povi-talk{from{transform:scaleY(1)}to{transform:scaleY(3.2)}}
+.povi-panel{position:absolute;bottom:80px;inset-inline-end:0;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100vh - 190px));display:flex;flex-direction:column;background:#F5F7FB;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(11,19,43,.55);border:1px solid rgba(11,19,43,.08)}
+.povi-panel[hidden]{display:none}
+.povi-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#0B132B;color:#fff}
+.povi-ava{width:46px;height:46px;flex:none}.povi-ava .povi-face{width:100%;height:100%}
+.povi-head b{display:block;font-size:17px}.povi-head small{color:#bfc9dc;font-size:12.5px}
+.povi-x{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.povi-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.povi-msg{max-width:92%;font-size:14.5px;line-height:1.5}
+.povi-msg p{margin:0}
+.povi-msg.bot{align-self:flex-start;background:#fff;border:1px solid #e3e8f0;border-radius:16px;border-start-start-radius:4px;padding:10px 12px;color:#0B132B}
+.povi-msg.me{align-self:flex-end;background:#0B132B;color:#fff;border-radius:16px;border-start-end-radius:4px;padding:9px 12px}
+.povi-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.povi-chip{border:1px solid #cfd8e6;background:#F5F7FB;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:600;color:#0B132B;cursor:pointer}
+.povi-chip:hover{background:#D8FF48;border-color:#D8FF48}
+.povi-card{display:flex;gap:10px;margin-top:10px;padding:8px;border-radius:12px;background:#F5F7FB;color:inherit;text-decoration:none}
+.povi-card img{width:84px;height:56px;object-fit:cover;border-radius:8px;flex:none;background:#0B132B}
+.povi-card-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.povi-card-b small{font-size:11.5px;color:#07899D;font-weight:700}
+.povi-card-b b{font-size:13.5px;line-height:1.3}
+.povi-card-b p{font-size:12.5px;color:#3c4a5c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.povi-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.povi-btn{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;background:#D8FF48;color:#0B132B;text-decoration:none;cursor:pointer;align-self:flex-start}
+.povi-btn.ghost{background:#fff;border:1px solid #cfd8e6}
+.povi-sub{margin-top:10px!important;font-weight:700;font-size:13px}
+.povi-form{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #e3e8f0}
+.povi-in{flex:1;min-width:0;border:1px solid #cfd8e6;border-radius:999px;padding:10px 14px;font:inherit;font-size:14.5px}
+.povi-send{width:42px;height:42px;border-radius:50%;border:0;background:#0B132B;color:#D8FF48;cursor:pointer}
+[dir=rtl] .povi-send svg{transform:scaleX(-1)}
+.povi-note{margin:0;padding:0 14px 10px;background:#fff;font-size:11px;color:#6b7a8c}
+@media(max-width:620px){.povi{bottom:80px;inset-inline-end:12px}.povi-launch{width:60px;height:60px}.povi-panel{position:fixed;inset:auto 8px 8px 8px;width:auto;height:min(78vh,640px);bottom:8px}}
+@media(prefers-reduced-motion:reduce){.povi-launch,.povi-eyes,.povi-ant{animation:none}}
