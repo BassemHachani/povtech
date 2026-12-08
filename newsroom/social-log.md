@@ -7,3 +7,7 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-08 | biogaz-l-energie-qui-dort-dans-les-decharges-tunisiennes | Facebook | FR | 09:40 |
 | 2026-12-08 | biogaz-l-energie-qui-dort-dans-les-decharges-tunisiennes | Facebook | AR | 09:45 |
 | 2026-12-08 | solaire-en-tunisie-on-signe-vite-on-branche-lentement | — | — | publié avant la règle, non posté par l'agent |
+| 2026-12-08 | afrique-vehicules-electriques-importations-x5 | Facebook | FR | 12:28 |
+| 2026-12-08 | afrique-vehicules-electriques-importations-x5 | Facebook | AR | 12:33 |
+| 2026-12-08 | maurice-maac-cable-sous-marin-afrique-asie-google | Facebook | FR | 12:28 |
+| 2026-12-08 | maurice-maac-cable-sous-marin-afrique-asie-google | Facebook | AR | 12:33 |
