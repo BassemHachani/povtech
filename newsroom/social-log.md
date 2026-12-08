@@ -1,0 +1,9 @@
+# Journal des posts réseaux sociaux
+
+Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne jamais publier deux fois le même article.
+
+| Date | Article (slug) | Réseau | Langue | Heure de publication (Tunis) |
+| --- | --- | --- | --- | --- |
+| 2026-12-08 | biogaz-l-energie-qui-dort-dans-les-decharges-tunisiennes | Facebook | FR | 09:40 |
+| 2026-12-08 | biogaz-l-energie-qui-dort-dans-les-decharges-tunisiennes | Facebook | AR | 09:45 |
+| 2026-12-08 | solaire-en-tunisie-on-signe-vite-on-branche-lentement | — | — | publié avant la règle, non posté par l'agent |

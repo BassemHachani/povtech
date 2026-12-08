@@ -13,8 +13,15 @@ Chaque matin de semaine, il :
 3. rédige **un article complet en brouillon** (4 langues) sur la meilleure piste, avec sa couverture dans les 4 langues ;
 4. prépare les **textes des posts réseaux sociaux** pour cet article.
 
-Bassem relit, corrige, publie l'article dans le CMS (Statut → « Publié ») et publie les posts.
-L'agent ne publie aucun article, ne publie rien sur les réseaux sociaux et n'envoie aucun e-mail.
+Bassem relit, corrige et publie l'article dans le CMS (Statut → « Publié »).
+L'agent ne publie aucun article et n'envoie aucun e-mail.
+
+### Facebook après publication (décision de Bassem, 8 décembre 2026)
+
+Une fois que Bassem a publié un brouillon du jour, l'agent **poste sur la page Facebook POV** (via Metricool, marque « POV ») les deux textes Facebook préparés dans le brief : le français, puis l'arabe cinq minutes plus tard, sans les modifier.
+- Seulement pour un article dont le statut est `published` dans le dépôt, dont la page est déployée, dont les textes Facebook figurent dans un brief de `newsroom/briefs/`, et qui n'est pas déjà dans `newsroom/social-log.md`.
+- Chaque post programmé est noté dans `newsroom/social-log.md` (date, slug, langue, heure) pour ne jamais poster deux fois.
+- Rien d'autre : pas de LinkedIn, pas d'autre réseau, pas de post pour un article non publié.
 
 ## Le média
 
