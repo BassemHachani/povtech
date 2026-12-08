@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '714 560': ['714,560', '714 560', '714.560'], 'VE importés en 2025': ['EVs imported in 2025', 'مركبة كهربائية مستوردة 2025', '2025’te ithal EV'],
+  'depuis 2023': ['since 2023', 'منذ 2023', '2023’ten beri'], '> 95 %': ['> 95%', '> 95 %', '> %95'], 'deux-roues chinois': ['Chinese two-wheelers', 'درّاجات صينية', 'Çin iki tekerlekli'],
+  'Afrique · données Université du Maryland': ['Africa · University of Maryland data', 'إفريقيا · بيانات جامعة ميريلاند', 'Afrika · Maryland Üniversitesi verisi'],
+  'Maurice ↔ Asie': ['Mauritius ↔ Asia', 'موريشيوس ↔ آسيا', 'Mauritius ↔ Asya'],
   '307 M m³': ['307M m³', '307 مليون م³', '307 milyon m³'], 'de biogaz captés': ['of biogas captured', 'من الغاز الحيوي الملتقط', 'biyogaz toplandı'],
   'décharges équipées': ['equipped landfills', 'مصبّات مجهّزة', 'donatılmış depolama alanı'],
   '307 millimes': ['307 millimes', '307 مليمات', '307 milim'], 'le kWh racheté': ['per kWh bought back', 'للكيلواط ساعة عند الشراء', 'kWh alım fiyatı'],
@@ -93,6 +97,13 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'afrique-vehicules-electriques-importations-x5': { t: 'diag',
+    photo: 'f:electric-cars-parking-lot-charging_23-2148972405',
+    stats: [['714 560', 'VE importés en 2025'], ['×5', 'depuis 2023'], ['> 95 %', 'deux-roues chinois']], source: 'Afrique · données Université du Maryland' },
+  'maurice-maac-cable-sous-marin-afrique-asie-google': { t: 'lens',
+    bg: 'f:crystal-clear-turquoise-water-with-sun-reflections_84443-84073',
+    lens: 'f:beautiful-optical-fiber-detail_23-2149182565',
+    chips: ['MAAC', 'Maurice ↔ Asie'], sub: 'Mauritius Telecom · Emtel · Google' },
   'biogaz-l-energie-qui-dort-dans-les-decharges-tunisiennes': { t: 'diag',
     photo: 'f:wheel-loader-transporting-municipal-waste-waste-treatment-plant_181624-57005',
     stats: [['307 M m³', 'de biogaz captés'], ['10', 'décharges équipées'], ['307 millimes', 'le kWh racheté']], source: 'Tunisie · biogaz des décharges' },
