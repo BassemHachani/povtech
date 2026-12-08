@@ -67,15 +67,15 @@
           "label_ar": "الأجهزة الذكية",
           "label_tr": "Akıllı Cihazlar",
           "link": "actualites.html?v=devices"
-        },
-        {
-          "label_fr": "Türkiye ↔ Afrique",
-          "label_en": "Türkiye ↔ Africa",
-          "label_ar": "تركيا ↔ إفريقيا",
-          "label_tr": "Türkiye ↔ Afrika",
-          "link": "actualites.html?v=corridor"
         }
       ]
+    },
+    {
+      "label_fr": "Türkiye ↔ Afrique",
+      "label_en": "Türkiye ↔ Africa",
+      "label_ar": "تركيا ↔ إفريقيا",
+      "label_tr": "Türkiye ↔ Afrika",
+      "link": "actualites.html?v=corridor"
     },
     {
       "label_fr": "Vidéos",
