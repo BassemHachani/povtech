@@ -499,3 +499,7 @@ figure.dchart figcaption.dchart-title span{font-size:13px;font-weight:500}
 .dstat b{direction:ltr;unicode-bidi:isolate}
 [dir=rtl] .dstat b{text-align:right}
 .dstat small,.dstat span{unicode-bidi:plaintext}
+
+/* v11 — Smart Devices: 8th pillar (4×2 grid, no lone last card) */
+[data-v="devices"],.news-card[data-filter-key="devices"],a.pillar[href$="v=devices"]{--acc:#ff7ad9;--acc-ink:#b0247f}
+@media(max-width:900px){.pillars>.pillar:last-child{grid-column:auto}}

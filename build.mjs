@@ -58,10 +58,11 @@ const VERTICALS = {
   mobility: t3('Mobilité intelligente', 'Smart Mobility', 'التنقل الذكي'),
   auto: t3('Auto / New Tech', 'Auto / New Tech', 'السيارات والتقنيات الحديثة'),
   telecom: t3('Télécoms & Connectivité', 'Telecoms & Connectivity', 'الاتصالات والربط'),
+  devices: t3('Smart Devices', 'Smart Devices', 'الأجهزة الذكية', 'Akıllı Cihazlar'),
   corridor: t3('Türkiye ↔ Afrique', 'Türkiye ↔ Africa', 'تركيا ↔ إفريقيا'),
   other: t3('Tech', 'Tech', 'تكنولوجيا'),
 };
-const VERTICAL_ART = { ai: 'articles', fintech: 'shorts', green: 'reportages', mobility: 'shorts', auto: 'articles', telecom: 'articles', corridor: 'reportages', other: 'articles' };
+const VERTICAL_ART = { ai: 'articles', fintech: 'shorts', green: 'reportages', mobility: 'shorts', auto: 'articles', telecom: 'articles', devices: 'articles', corridor: 'reportages', other: 'articles' };
 const KINDS = {
   'Article': t3('Article', 'Article', 'مقال'), 'Analyse': t3('Analyse', 'Analysis', 'تحليل', 'Analiz'), 'Guide': t3('Guide', 'Guide', 'دليل', 'Rehber'), 'Portrait': t3('Portrait', 'Profile', 'بورتريه'),
   'Enquête': t3('Enquête', 'Feature', 'تحقيق'), 'Décryptage': t3('Décryptage', 'Explainer', 'شرح'),

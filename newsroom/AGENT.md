@@ -35,6 +35,7 @@ Une fois que Bassem a publié un brouillon du jour, l'agent **poste sur la page 
   - `mobility` — Mobilité intelligente
   - `auto` — Auto / New Tech
   - `telecom` — Télécoms & Connectivité
+  - `devices` — Smart Devices (smartphones, écrans, ordinateurs, accessoires : marché, prix, lancements, assemblage local ; pas de « test » d’un appareil que personne de l’équipe n’a eu en main)
   - `corridor` — Türkiye ↔ Afrique
   - `other` — Tech (revues de la semaine)
 - Priorités éditoriales : GreenTech (pour les partenaires et ONG), Télécoms, puis Tunisie et Maghreb avant le reste de l'Afrique.

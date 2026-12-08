@@ -14,8 +14,8 @@ const OUT = process.argv[2] || '_site';
 const W = 1600, H = 1000;
 const C = { night: '#0b132b', night2: '#111e3c', mist: '#bfc9dc', white: '#ffffff' };
 // same colours as the pillar tags of the site (src/assets/site.css)
-const ACCENT = { ai: '#55e3eb', fintech: '#d8ff48', green: '#3ddc97', mobility: '#ffb547', auto: '#a78bfa', telecom: '#4c8dff', corridor: '#ff5a5f', other: '#55e3eb' };
-const PILLAR = { ai: 'IA & DeepTech', fintech: 'Fintech', green: 'GreenTech', mobility: 'Smart Mobility', auto: 'Auto / New Tech', telecom: 'Télécoms', corridor: 'Türkiye ↔ Afrique', other: 'Tech' };
+const ACCENT = { ai: '#55e3eb', fintech: '#d8ff48', green: '#3ddc97', mobility: '#ffb547', auto: '#a78bfa', telecom: '#4c8dff', devices: '#ff7ad9', corridor: '#ff5a5f', other: '#55e3eb' };
+const PILLAR = { ai: 'IA & DeepTech', fintech: 'Fintech', green: 'GreenTech', mobility: 'Smart Mobility', auto: 'Auto / New Tech', telecom: 'Télécoms', devices: 'Smart Devices', corridor: 'Türkiye ↔ Afrique', other: 'Tech' };
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const font = f => opentype.loadSync(path.join(here, 'fonts', f));
@@ -27,9 +27,9 @@ const LOGO = (() => { const s = fs.readFileSync(path.join(here, '../src/assets/l
 // ---------- languages: one cover per language (slug.jpg = French, slug-en.jpg, slug-ar.jpg, slug-tr.jpg) ----------
 const LANGS = ['fr', 'en', 'ar', 'tr'];
 const PILLAR_I18N = {
-  en: { ai: 'AI & DeepTech', fintech: 'Fintech', green: 'GreenTech', mobility: 'Smart Mobility', auto: 'Auto / New Tech', telecom: 'Telecoms', corridor: 'Türkiye ↔ Africa', other: 'Tech' },
-  ar: { ai: 'الذكاء الاصطناعي', fintech: 'التكنولوجيا المالية', green: 'التكنولوجيا الخضراء', mobility: 'التنقل الذكي', auto: 'السيارات والتقنيات الحديثة', telecom: 'الاتصالات', corridor: 'تركيا ↔ إفريقيا', other: 'تكنولوجيا' },
-  tr: { ai: 'Yapay Zekâ & DeepTech', fintech: 'Fintek', green: 'GreenTech', mobility: 'Akıllı Ulaşım', auto: 'Otomotiv / Yeni Teknoloji', telecom: 'Telekom', corridor: 'Türkiye ↔ Afrika', other: 'Teknoloji' },
+  en: { ai: 'AI & DeepTech', fintech: 'Fintech', green: 'GreenTech', mobility: 'Smart Mobility', auto: 'Auto / New Tech', telecom: 'Telecoms', devices: 'Smart Devices', corridor: 'Türkiye ↔ Africa', other: 'Tech' },
+  ar: { ai: 'الذكاء الاصطناعي', fintech: 'التكنولوجيا المالية', green: 'التكنولوجيا الخضراء', mobility: 'التنقل الذكي', auto: 'السيارات والتقنيات الحديثة', telecom: 'الاتصالات', devices: 'الأجهزة الذكية', corridor: 'تركيا ↔ إفريقيا', other: 'تكنولوجيا' },
+  tr: { ai: 'Yapay Zekâ & DeepTech', fintech: 'Fintek', green: 'GreenTech', mobility: 'Akıllı Ulaşım', auto: 'Otomotiv / Yeni Teknoloji', telecom: 'Telekom', devices: 'Akıllı Cihazlar', corridor: 'Türkiye ↔ Afrika', other: 'Teknoloji' },
 };
 const KIND_I18N = {
   Article: ['Article', 'مقال', 'Makale'], Analyse: ['Analysis', 'تحليل', 'Analiz'], Guide: ['Guide', 'دليل', 'Rehber'],
