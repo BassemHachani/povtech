@@ -47,7 +47,7 @@ const site = readJSON(`${C}/settings/site.json`);
 const menu = readJSON(`${C}/settings/menu.json`).items || [];
 const articles = listJSON(`${C}/articles`).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 const episodes = listJSON(`${C}/episodes`).filter(e => e.status !== 'draft').sort((a, b) => String(b.date).localeCompare(String(a.date)));
-const RESERVED = new Set(['index', 'media', 'studio', 'gallery', 'actualites', 'episodes', 'mentions-legales', 'merci', 'admin', 'articles', 'assets']);
+const RESERVED = new Set(['index', 'greentech', 'corridor', 'media', 'studio', 'gallery', 'actualites', 'episodes', 'mentions-legales', 'merci', 'admin', 'articles', 'assets']);
 const pages = listJSON(`${C}/pages`).filter(p => p.status !== 'draft').map(p => ({ ...p, file: (RESERVED.has(p.slug) ? p.slug + '-page' : p.slug) + '.html' }));
 const pageFileBySlug = Object.fromEntries(pages.map(p => [p.slug, p.file]));
 
@@ -623,6 +623,60 @@ ${newsletterHTML('')}`;
   write('greentech.html', layout({ file: 'greentech.html', title: t3('GreenTech — POV Tech', 'GreenTech — POV Tech', 'التكنولوجيا الخضراء — POV Tech', 'GreenTech — POV Tech'),
     desc: t3('Énergies nouvelles, agritech, climat et économie circulaire : la tech verte en Tunisie et en Afrique.', 'New energy, agritech, climate and the circular economy: green tech in Tunisia and Africa.', 'الطاقات الجديدة والتكنولوجيا الزراعية والمناخ والاقتصاد الدائري: التكنولوجيا الخضراء في تونس وإفريقيا.', 'Yeni enerjiler, tarım teknolojisi, iklim ve döngüsel ekonomi: Tunus’ta ve Afrika’da yeşil teknoloji.'),
     body, image: hero }));
+}
+
+// ---------------------------------------------------------------- Türkiye ↔ Afrique hub
+// corridor.html: the three corridor sub-sections (article field corridor_topic), same build as the GreenTech hub, red accent.
+{
+  const TOPICS = [
+    { key: 'invest', icon: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+      title: t3('Investissement & commerce', 'Investment & trade', 'الاستثمار والتجارة', 'Yatırım ve ticaret'),
+      desc: t3('Fonds, levées, échanges commerciaux : l’argent qui circule entre la Türkiye et l’Afrique, et ce qu’il finance dans la tech.', 'Funds, raises and trade flows: the money moving between Türkiye and Africa, and what it funds in tech.', 'الصناديق وجولات التمويل والمبادلات التجارية: الأموال المتداولة بين تركيا وإفريقيا وما تموّله في قطاع التكنولوجيا.', 'Fonlar, yatırım turları ve ticaret akışları: Türkiye ile Afrika arasında dolaşan para ve teknolojide neyi finanse ettiği.') },
+    { key: 'startups', icon: '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 12l3 3"/><path d="M14.5 4.5c2-2 5.5-1.5 5.5-1.5s.5 3.5-1.5 5.5L12 15l-3-3z"/>',
+      title: t3('Startups & entreprises', 'Startups & companies', 'الشركات الناشئة والمؤسسات', 'Girişimler ve şirketler'),
+      desc: t3('Les entreprises turques qui s’installent en Afrique, et les startups africaines qui regardent vers Istanbul.', 'Turkish companies setting up in Africa, and African startups looking towards Istanbul.', 'الشركات التركية التي تستقر في إفريقيا، والشركات الناشئة الإفريقية التي تتطلّع إلى إسطنبول.', 'Afrika’ya yerleşen Türk şirketleri ve İstanbul’a yönelen Afrikalı girişimler.') },
+    { key: 'programs', icon: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+      title: t3('Programmes & événements', 'Programmes & events', 'البرامج والفعاليات', 'Programlar ve etkinlikler'),
+      desc: t3('Visas, accords, incubateurs, salons : les dispositifs qui ouvrent le corridor, et comment en profiter.', 'Visas, agreements, incubators and trade shows: the schemes opening the corridor, and how to use them.', 'التأشيرات والاتفاقيات وحاضنات الأعمال والمعارض: الآليات التي تفتح الممر وكيفية الاستفادة منها.', 'Vizeler, anlaşmalar, kuluçka merkezleri ve fuarlar: koridoru açan imkânlar ve bunlardan nasıl yararlanılacağı.') },
+  ];
+  const ic = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  const icBig = '<svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  const listFor = k => published.filter(a => a.vertical === 'corridor' && a.corridor_topic === k);
+  const other = published.filter(a => a.vertical === 'corridor' && !TOPICS.some(tp => tp.key === a.corridor_topic));
+  const total = published.filter(a => a.vertical === 'corridor').length;
+  const countLabel = n => n ? t3(`${n} article${n > 1 ? 's' : ''} →`, `${n} article${n > 1 ? 's' : ''} →`, (n === 2 ? 'مقالان ←' : `${n} ${n > 2 && n < 11 ? 'مقالات' : 'مقال'} ←`), `${n} makale →`) : t3('Premiers sujets en préparation', 'First stories in preparation', 'المواضيع الأولى قيد الإعداد', 'İlk haberler hazırlanıyor');
+  const cards = TOPICS.map(tp => `<a class="gt-card" href="#cr-${tp.key}">
+          <span class="gt-photo cr-art">${icBig}${tp.icon}</svg></span>
+          <span class="gt-card-body"><span class="gt-icon">${ic}${tp.icon}</svg></span>${T('h2', tp.title)}${T('p', tp.desc)}
+          ${T('span', countLabel(listFor(tp.key).length), 'class="gt-count"')}</span>
+        </a>`).join('');
+  const section = (id, title, icon, list) => `<section class="gt-section" id="cr-${id}"><div class="wrap">
+        <div class="section-head"><div>${icon ? `<span class="gt-icon small">${ic}${icon}</svg></span>` : ''}${T('h2', title)}</div></div>
+        ${list.length ? `<div class="news-grid">${list.map(a => articleCard(a)).join('')}</div>`
+          : `<div class="gt-empty">${T('p', t3('Premiers sujets en préparation. Vous portez un projet entre la Türkiye et l’Afrique ? Écrivez-nous.', 'First stories in preparation. Working on a project between Türkiye and Africa? Write to us.', 'المواضيع الأولى قيد الإعداد. هل لديك مشروع بين تركيا وإفريقيا؟ راسلنا.', 'İlk haberler hazırlanıyor. Türkiye ile Afrika arasında bir projeniz mi var? Bize yazın.'))}${T('a', t3('Proposer un sujet →', 'Suggest a story →', 'اقترح موضوعًا ←', 'Konu önerin →'), 'class="btn btn-ghost" href="index.html#contact"')}</div>`}
+      </div></section>`;
+  const sections = TOPICS.map(tp => section(tp.key, tp.title, tp.icon, listFor(tp.key))).join('')
+    + (other.length ? section('autres', t3('Aussi dans le corridor', 'Also in the corridor', 'أيضًا في الممر', 'Koridordan diğer haberler'), '', other) : '');
+  const body = `    <div class="cr-page">
+    <section class="gt-hero cr-hero"><div class="wrap">
+      ${T('div', t3('Türkiye ↔ Afrique · Corridor tech', 'Türkiye ↔ Africa · Tech corridor', 'تركيا ↔ إفريقيا · الممر التقني', 'Türkiye ↔ Afrika · Teknoloji koridoru'), 'class="eyebrow"')}
+      ${T('h1', t3('Istanbul, Tunis, Lagos : le corridor tech qui se construit.', 'Istanbul, Tunis, Lagos: the tech corridor in the making.', 'إسطنبول، تونس، لاغوس: ممرّ تقني قيد البناء.', 'İstanbul, Tunus, Lagos: inşa edilen teknoloji koridoru.'))}
+      ${T('p', t3('Investissements, entreprises, programmes : POV tech suit ce qui relie la Türkiye et l’Afrique dans la tech, depuis son bureau de Tunis et sa société de production à Istanbul.', 'Investment, companies, programmes: POV tech follows what links Türkiye and Africa in tech, from its Tunis newsroom and its production company in Istanbul.', 'الاستثمارات والشركات والبرامج: تتابع POV tech ما يربط تركيا بإفريقيا في مجال التكنولوجيا، من مكتبها في تونس وشركة إنتاجها في إسطنبول.', 'Yatırımlar, şirketler, programlar: POV tech, Tunus’taki haber merkezinden ve İstanbul’daki yapım şirketinden Türkiye ile Afrika’yı teknolojide birbirine bağlayanları takip ediyor.'), 'class="hero-copy"')}
+      <div class="gt-stats"><span><b dir="ltr">${TOPICS.length}</b>${T('span', t3('rubriques', 'sections', 'أقسام', 'bölüm'))}</span><span><b dir="ltr">${total}</b>${T('span', t3('articles du corridor', 'corridor stories', 'مقالات عن الممر', 'koridor haberi'))}</span><span><b dir="ltr">4</b>${T('span', t3('langues', 'languages', 'لغات', 'dil'))}</span></div>
+    </div></section>
+    <section class="gt-grid-wrap"><div class="wrap"><div class="gt-grid cr-grid">${cards}</div></div></section>
+${sections}
+    <section class="section gt-partner-wrap"><div class="wrap"><div class="gt-partner">
+      <div>${T('div', t3('Partenaires', 'Partners', 'الشركاء', 'Ortaklar'), 'class="kicker"')}
+        ${T('h2', t3('Entreprises, agences, investisseurs : racontons ensemble le corridor Türkiye ↔ Afrique.', 'Companies, agencies, investors: let’s tell the Türkiye ↔ Africa corridor together.', 'شركات ووكالات ومستثمرون: لنروِ معًا قصة ممرّ تركيا ↔ إفريقيا.', 'Şirketler, ajanslar, yatırımcılar: Türkiye ↔ Afrika koridorunu birlikte anlatalım.'))}
+        ${T('p', t3('Séries vidéo, reportages et articles en quatre langues, produits entre Tunis et Istanbul.', 'Video series, field reports and articles in four languages, produced between Tunis and Istanbul.', 'سلاسل فيديو وريبورتاجات ومقالات بأربع لغات، تُنتَج بين تونس وإسطنبول.', 'Tunus ile İstanbul arasında üretilen, dört dilde video serileri, röportajlar ve makaleler.'))}</div>
+      ${T('a', t3('Devenir partenaire →', 'Become a partner →', 'كن شريكًا ←', 'Ortak olun →'), 'class="btn btn-primary" href="index.html#contact"')}
+    </div></div></section>
+    </div>
+${newsletterHTML('')}`;
+  write('corridor.html', layout({ file: 'corridor.html', title: t3('Türkiye ↔ Afrique — POV Tech', 'Türkiye ↔ Africa — POV Tech', 'تركيا ↔ إفريقيا — POV Tech', 'Türkiye ↔ Afrika — POV Tech'),
+    desc: t3('Investissement, startups et programmes : le corridor tech entre la Türkiye et l’Afrique.', 'Investment, startups and programmes: the tech corridor between Türkiye and Africa.', 'الاستثمار والشركات الناشئة والبرامج: الممر التقني بين تركيا وإفريقيا.', 'Yatırım, girişimler ve programlar: Türkiye ile Afrika arasındaki teknoloji koridoru.'),
+    body }));
 }
 
 // ---------------------------------------------------------------- hreflang

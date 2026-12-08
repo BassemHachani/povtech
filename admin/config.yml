@@ -77,6 +77,14 @@ collections:
           - {label: "AgriTech & eau", value: agri}
           - {label: "Climat & environnement", value: climate}
           - {label: "Économie circulaire & mobilité verte", value: circular}
+      - label: "Rubrique Türkiye ↔ Afrique (page corridor)"
+        name: corridor_topic
+        widget: select
+        required: false
+        options:
+          - {label: "Investissement & commerce", value: invest}
+          - {label: "Startups & entreprises", value: startups}
+          - {label: "Programmes & événements", value: programs}
       - label: Type
         name: kind
         widget: select
