@@ -13,10 +13,69 @@
       "link": "actualites.html"
     },
     {
-      "label_fr": "GreenTech",
-      "label_en": "GreenTech",
-      "label_ar": "التكنولوجيا الخضراء",
-      "link": "greentech.html"
+      "label_fr": "Rubriques",
+      "label_en": "Pillars",
+      "label_ar": "الأقسام",
+      "label_tr": "Bölümler",
+      "link": "",
+      "children": [
+        {
+          "label_fr": "GreenTech",
+          "label_en": "GreenTech",
+          "label_ar": "التكنولوجيا الخضراء",
+          "label_tr": "Yeşil Teknoloji",
+          "link": "greentech.html"
+        },
+        {
+          "label_fr": "AI & DeepTech",
+          "label_en": "AI & DeepTech",
+          "label_ar": "الذكاء الاصطناعي",
+          "label_tr": "Yapay Zekâ & DeepTech",
+          "link": "actualites.html?v=ai"
+        },
+        {
+          "label_fr": "Fintech",
+          "label_en": "Fintech",
+          "label_ar": "التكنولوجيا المالية",
+          "label_tr": "Fintek",
+          "link": "actualites.html?v=fintech"
+        },
+        {
+          "label_fr": "Mobilité intelligente",
+          "label_en": "Smart Mobility",
+          "label_ar": "التنقل الذكي",
+          "label_tr": "Akıllı Ulaşım",
+          "link": "actualites.html?v=mobility"
+        },
+        {
+          "label_fr": "Auto / New Tech",
+          "label_en": "Auto / New Tech",
+          "label_ar": "السيارات والتقنيات الحديثة",
+          "label_tr": "Otomotiv / Yeni Teknoloji",
+          "link": "actualites.html?v=auto"
+        },
+        {
+          "label_fr": "Télécoms & Connectivité",
+          "label_en": "Telecoms & Connectivity",
+          "label_ar": "الاتصالات والربط",
+          "label_tr": "Telekom & Bağlantı",
+          "link": "actualites.html?v=telecom"
+        },
+        {
+          "label_fr": "Smart Devices",
+          "label_en": "Smart Devices",
+          "label_ar": "الأجهزة الذكية",
+          "label_tr": "Akıllı Cihazlar",
+          "link": "actualites.html?v=devices"
+        },
+        {
+          "label_fr": "Türkiye ↔ Afrique",
+          "label_en": "Türkiye ↔ Africa",
+          "label_ar": "تركيا ↔ إفريقيا",
+          "label_tr": "Türkiye ↔ Afrika",
+          "link": "actualites.html?v=corridor"
+        }
+      ]
     },
     {
       "label_fr": "Vidéos",

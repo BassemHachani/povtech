@@ -145,7 +145,7 @@ function footerHTML(base, onIndex) {
     if (it.children?.length) for (const k of it.children) flat.push(k); else flat.push(it);
   }
   const pageLinks = [T('a', t3('Accueil', 'Home', 'الرئيسية'), `href="${base}index.html"`)].concat(
-    flat.filter(it => (it.page || (it.link && it.link !== 'index.html' && !it.link.startsWith('#') && !/^https?:/.test(it.link))))
+    flat.filter(it => (it.page || (it.link && it.link !== 'index.html' && !it.link.startsWith('#') && !it.link.includes('?v=') && !/^https?:/.test(it.link))))
       .map(it => T('a', triLabel(it), `href="${esc(resolveLink(it, base, onIndex))}"`))).join('');
   const socials = (site.socials || []).filter(s => s.url && s.name);
   const social = socials.length ? `<div class="footer-social">${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}">${socialIcon(s.name)}<span>${esc(s.name)}</span></a>`).join('')}</div>` : '';
