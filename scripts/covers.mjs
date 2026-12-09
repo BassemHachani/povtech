@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '365,3 MDT': ['TND 365.3M', '365,3 م.د', '365,3 milyon TND'], 'data fixe · T2 2026': ['fixed data · Q2 2026', 'البيانات الثابتة · الثلاثي 2 2026', 'sabit veri · 2026 2. çeyrek'],
+  '−33 %': ['−33%', '−33 %', '−%33'], 'abonnés ADSL en un an': ['ADSL subscribers in a year', 'مشتركو ADSL في سنة', 'bir yılda ADSL abonesi'],
+  '+90 %': ['+90%', '+90 %', '+%90'], 'abonnés fibre': ['fibre subscribers', 'مشتركو الألياف', 'fiber abonesi'],
+  'Tunisie · données INT': ['Tunisia · INT data', 'تونس · بيانات الهيئة الوطنية للاتصالات', 'Tunus · INT verileri'],
   'NORD · ≈ 78 %': ['NORTH · ≈ 78%', 'الشمال · ≈ 78 %', 'KUZEY · ≈ %78'], 'CENTRE · ≤ 13 %': ['CENTRE · ≤ 13%', 'الوسط · ≤ 13 %', 'ORTA · ≤ %13'],
   '67 %': ['67%', '67 %', '%67'], 'remplissage national, printemps 2026': ['national fill rate, spring 2026', 'نسبة الامتلاء الوطنية · ربيع 2026', 'ulusal doluluk, 2026 baharı'],
   '714 560': ['714,560', '714 560', '714.560'], 'VE importés en 2025': ['EVs imported in 2025', 'مركبة كهربائية مستوردة 2025', '2025’te ithal EV'],
@@ -99,6 +103,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'telecoms-tunisie-l-internet-fixe-rapporte-plus-que-la-data-mobile': { t: 'diag',
+    photo: 'f:beautiful-optical-fiber-detail_23-2149182565',
+    stats: [['365,3 MDT', 'data fixe · T2 2026'], ['−33 %', 'abonnés ADSL en un an'], ['+90 %', 'abonnés fibre']], source: 'Tunisie · données INT' },
   'afrique-vehicules-electriques-importations-x5': { t: 'diag',
     photo: 'f:electric-cars-parking-lot-charging_23-2148972405',
     stats: [['714 560', 'VE importés en 2025'], ['×5', 'depuis 2023'], ['> 95 %', 'deux-roues chinois']], source: 'Afrique · données Université du Maryland' },
