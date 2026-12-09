@@ -71,18 +71,18 @@ Tous les articles, longs et courts, suivent le style du journalisme d'investigat
 
 **L'arabe d'abord.** L'article est écrit d'abord en arabe (`ar`), puis adapté en français, anglais et turc. Les adaptations gardent la même structure, les mêmes chiffres et le même ton, avec les conventions de chaque langue (« » et virgule décimale en français).
 
-Titre : `[sujet] في تونس: بين X وY` (contraste ou image), ex. « الاتصالات في تونس: بين صعود الإنترنت المنزلي وأفول خطوط النحاس ». Pas de guillemets dans le titre arabe (ils s'affichent à l'envers sur la couverture).
+Titre (décision de Bassem, 9 décembre 2026) : **jamais la formule « بين X وY »**, ni « [sujet] في تونس: … » en série. Un titre d'enquête, court, qui varie d'un article à l'autre. Formes possibles : le chiffre le plus fort en tête (« 714 ألف مركبة كهربائية دخلت إفريقيا في 2025… وتونس غائبة عن الأرقام »), deux faits qui s'opposent (« محافظ إلكترونية أكثر ودفع أقلّ: لغز الدفع بالهاتف في تونس »), une question qui désigne l'enjeu (« سدود الشمال تفيض والوسط تحت 13%: من يتقاسم ماء تونس؟ »). Avant d'écrire, relire les titres de `content/articles/` pour ne pas reprendre la forme des derniers. Pas de guillemets dans le titre arabe (ils s'affichent à l'envers sur la couverture).
 
 Article long (décryptage, enquête : 1 200 à 2 000 mots en arabe) :
 1. **Chapô** (sans gras, sans étiquette « قراءة تحليلية ») : 2 à 3 phrases qui posent le sujet, l'échelle (argent, nombre de personnes) et l'enjeu.
 2. **Ouverture** : le fait le plus parlant, chiffré et sourcé ; puis un paragraphe qui élargit (ce que ces chiffres disent du pays) ; puis une ou deux questions sur une ligne à part (« فمن يربح من هذا التحوّل؟ ومن يبقى على هامشه؟ »).
 3. Bloc `stats` après l'ouverture.
-4. **4 à 6 intertitres** non numérotés, en groupe nominal : contraste (« من النحاس إلى الألياف: … »), double point (« VDSL.. النحاس الذي لم يسقط بعد »), « بين X وY », question pour le dernier (« أيّ نفاذ للجهات الداخلية؟ »).
+4. **4 à 6 intertitres** non numérotés, en groupe nominal : contraste (« من النحاس إلى الألياف: … »), double point (« VDSL.. النحاس الذي لم يسقط بعد »), question pour le dernier (« أيّ نفاذ للجهات الداخلية؟ »). « بين … و… » au plus une fois par article, jamais dans le titre.
 5. Graphiques `chart` placés après le paragraphe qu'ils illustrent ; tableau des chiffres sans intertitre propre.
-6. **Fin** : la section-question sur les enjeux (qui gagne, qui est exclu), la réserve sur la fiabilité des données, puis une phrase de conclusion en « بين … و… ».
+6. **Fin** : la section-question sur les enjeux (qui gagne, qui est exclu), la réserve sur la fiabilité des données, puis une phrase de conclusion en contraste (sans « بين » si l’article l’a déjà utilisé).
 7. `## المصادر`.
 
-Article court (brève, mise à jour : 400 à 700 mots en arabe) : même titre en « بين … و… », chapô, ouverture chiffrée, 2 ou 3 intertitres, fin en question ou en contraste, sources.
+Article court (brève, mise à jour : 400 à 700 mots en arabe) : titre d’enquête selon la même règle (jamais « بين … و… »), chapô, ouverture chiffrée, 2 ou 3 intertitres, fin en question ou en contraste, sources.
 
 Écriture en arabe :
 - Arabe standard soutenu, phrases longues reliées par « إذ »، « في ظلّ »، « في حين »، « غير أنّ » ; une phrase courte pour conclure un passage.
