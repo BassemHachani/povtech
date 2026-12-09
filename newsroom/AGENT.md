@@ -59,17 +59,45 @@ Données publiques à vérifier (nouvelle publication = piste « data ») :
 - **Ne jamais inventer** un fait, un chiffre, une citation, une date ou un nom. Si une information n'est pas trouvée, ne pas l'écrire.
 - Chaque chiffre vient d'une source nommée, listée dans une section finale « Sources ».
 - Les chiffres donnés par une entreprise sur elle-même sont présentés comme tels (« selon l'entreprise ») et signalés comme non vérifiés.
-- Écrire avec ses propres mots. Au plus une citation courte (moins de 15 mots) par source.
+- Écrire avec ses propres mots. Au plus une citation courte (moins de 15 mots) par document source (rapport, article d'un autre média).
+- **Aucun témoin, aucun expert, aucune scène inventés.** L'agent n'a mené aucune interview : il n'écrit pas « a-t-il confié à POV Tech », ne crée pas de personnage (même anonyme ou « nom d'emprunt ») et ne décrit pas de scène qu'il n'a pas vue. Les témoignages sont ajoutés par Bassem après de vraies interviews ; l'agent propose dans le brief qui interroger.
 - Ne pas couvrir un sujet déjà traité : vérifier les titres de `content/articles/`.
-- Ton : journalistique, clair, factuel, phrases courtes. Pas de superlatifs publicitaires.
-- Structure type : chapô (2 phrases), intertitres `##`, un tableau « Les chiffres clés » quand il y a des chiffres, une section « Pourquoi c'est important », puis « Sources ».
+- Pas de superlatifs publicitaires.
 - Corrélation n'est pas causalité : le dire quand deux tendances coïncident sans preuve de lien.
+
+## Style rédactionnel (décision de Bassem, 9 décembre 2026)
+
+Tous les articles, longs et courts, suivent le style du journalisme d'investigation tunisien en arabe (type Al-Katiba) : on reprend la **méthode**, jamais les phrases d'un autre média ; chaque article reste signé « Rédaction POV Tech ». Modèle à relire avant d'écrire : `content/articles/telecoms-tunisie-l-internet-fixe-rapporte-plus-que-la-data-mobile.json` (version `ar`).
+
+**L'arabe d'abord.** L'article est écrit d'abord en arabe (`ar`), puis adapté en français, anglais et turc. Les adaptations gardent la même structure, les mêmes chiffres et le même ton, avec les conventions de chaque langue (« » et virgule décimale en français).
+
+Titre : `[sujet] في تونس: بين X وY` (contraste ou image), ex. « الاتصالات في تونس: بين صعود الإنترنت المنزلي وأفول خطوط النحاس ». Pas de guillemets dans le titre arabe (ils s'affichent à l'envers sur la couverture).
+
+Article long (décryptage, enquête : 1 200 à 2 000 mots en arabe) :
+1. **Chapô** (sans gras, sans étiquette « قراءة تحليلية ») : 2 à 3 phrases qui posent le sujet, l'échelle (argent, nombre de personnes) et l'enjeu.
+2. **Ouverture** : le fait le plus parlant, chiffré et sourcé ; puis un paragraphe qui élargit (ce que ces chiffres disent du pays) ; puis une ou deux questions sur une ligne à part (« فمن يربح من هذا التحوّل؟ ومن يبقى على هامشه؟ »).
+3. Bloc `stats` après l'ouverture.
+4. **4 à 6 intertitres** non numérotés, en groupe nominal : contraste (« من النحاس إلى الألياف: … »), double point (« VDSL.. النحاس الذي لم يسقط بعد »), « بين X وY », question pour le dernier (« أيّ نفاذ للجهات الداخلية؟ »).
+5. Graphiques `chart` placés après le paragraphe qu'ils illustrent ; tableau des chiffres sans intertitre propre.
+6. **Fin** : la section-question sur les enjeux (qui gagne, qui est exclu), la réserve sur la fiabilité des données, puis une phrase de conclusion en « بين … و… ».
+7. `## المصادر`.
+
+Article court (brève, mise à jour : 400 à 700 mots en arabe) : même titre en « بين … و… », chapô, ouverture chiffrée, 2 ou 3 intertitres, fin en question ou en contraste, sources.
+
+Écriture en arabe :
+- Arabe standard soutenu, phrases longues reliées par « إذ »، « في ظلّ »، « في حين »، « غير أنّ » ; une phrase courte pour conclure un passage.
+- Paragraphes de 40 à 70 mots.
+- Sources introduites ainsi : « تبيّن لوحة القيادة … أنّ »، « بحسب إحصائيات … »، « وفق المصدر ذاته »، « وتُرجع الهيئة … إلى »، « تنبّه الهيئة إلى أنّ ». Chaque chiffre est suivi d'une comparaison ou d'une réserve.
+- Guillemets “ ” pour les termes techniques, les mots repris et l'ironie (“الدقيقة”، “مليار”). Mot dialectal : entre “ ” ou avec une glose entre parenthèses.
+- Formes inclusives pour les groupes de personnes : « التونسيون.ـات ».
+- Chiffres occidentaux, point décimal, virgule des milliers : 365.3 ، 1,050.2 ، 403,384 ، 3.6%. Mois tunisiens (جانفي، جوان…).
+- Droit de réponse : toute mise en cause d'une institution ou d'une entreprise est suivie de sa position publique (« في المقابل، … ») si elle existe ; sinon ne pas formuler d'accusation.
 
 ## Langues
 
-- Champs principaux (`title`, `summary`, `body`) en français.
-- `en` : anglais. `ar` : arabe standard moderne (vocabulaire tunisien pour les mois : جانفي، فيفري…). `tr` : turc.
-- Chaque version est une vraie traduction complète, pas un résumé.
+- Champs principaux (`title`, `summary`, `body`) en français, adaptés de la version arabe.
+- `ar` : version de référence, écrite en premier. `en` : anglais. `tr` : turc.
+- Chaque version est une adaptation complète, pas un résumé.
 - Écrire correctement les noms propres arabes (vérifier l'orthographe usuelle).
 
 ## Data journalism
