@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '3,02 Md$': ['$3.02bn', '3.02 مليار $', '3,02 milyar $'], 'levés en Afrique': ['raised in Africa', 'تمويل في إفريقيا', 'Afrika’da yatırım'],
+  '198 M$': ['$198M', '198 مليون $', '198 milyon $'], 'Maroc': ['Morocco', 'المغرب', 'Fas'],
+  '410 000 $': ['$410,000', '410,000 $', '410.000 $'], 'Tunisie': ['Tunisia', 'تونس', 'Tunus'],
+  'Startups · janv.–oct. 2026 · TechCabal Insights': ['Startups · Jan–Oct 2026 · TechCabal Insights', 'الشركات الناشئة · جانفي–أكتوبر 2026 · TechCabal Insights', 'Girişimler · Ocak–Ekim 2026 · TechCabal Insights'],
   '365,3 MDT': ['TND 365.3M', '365.3 م.د', '365,3 milyon TND'], 'data fixe · T2 2026': ['fixed data · Q2 2026', 'البيانات الثابتة · الثلاثي 2 2026', 'sabit veri · 2026 2. çeyrek'],
   '−33 %': ['−33%', '−33%', '−%33'], 'abonnés ADSL en un an': ['ADSL subscribers in a year', 'مشتركو ADSL في سنة', 'bir yılda ADSL abonesi'],
   '+90 %': ['+90%', '+90%', '+%90'], 'abonnés fibre': ['fibre subscribers', 'مشتركو الألياف', 'fiber abonesi'],
@@ -103,6 +107,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'startups-tunisie-410-000-dollars-sur-3-milliards': { t: 'diag',
+    photo: 'f:coins-stacked-increasing-height-with-small-plant-growing-from-top_84443-94458',
+    stats: [['3,02 Md$', 'levés en Afrique'], ['198 M$', 'Maroc'], ['410 000 $', 'Tunisie']], source: 'Startups · janv.–oct. 2026 · TechCabal Insights' },
   'telecoms-tunisie-l-internet-fixe-rapporte-plus-que-la-data-mobile': { t: 'diag',
     photo: 'f:wireless-router-mockup-5g-network-device_53876-96815',
     stats: [['365,3 MDT', 'data fixe · T2 2026'], ['−33 %', 'abonnés ADSL en un an'], ['+90 %', 'abonnés fibre']], source: 'Tunisie · données INT' },
