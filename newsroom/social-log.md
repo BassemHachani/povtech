@@ -13,3 +13,5 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-08 | maurice-maac-cable-sous-marin-afrique-asie-google | Facebook | AR | 12:33 |
 | 2026-12-09 | telecoms-tunisie-l-internet-fixe-rapporte-plus-que-la-data-mobile | Facebook | FR | 14:28 |
 | 2026-12-09 | telecoms-tunisie-l-internet-fixe-rapporte-plus-que-la-data-mobile | Facebook | AR | 14:33 |
+| 2026-12-10 | startups-tunisie-410-000-dollars-sur-3-milliards | Facebook | FR | 20:28 |
+| 2026-12-10 | startups-tunisie-410-000-dollars-sur-3-milliards | Facebook | AR | 20:33 |
