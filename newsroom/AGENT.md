@@ -65,6 +65,13 @@ Données publiques à vérifier (nouvelle publication = piste « data ») :
 - Pas de superlatifs publicitaires.
 - Corrélation n'est pas causalité : le dire quand deux tendances coïncident sans preuve de lien.
 
+## Deux sections sur la page Actualités (décision de Bassem, 10 décembre 2026)
+
+Chaque article porte le champ `section` :
+- `actualite` — **Actualités tech / أخبار تكنولوجية** : l’info du jour, brève, revue de la semaine (300 à 700 mots en arabe). Le rythme est quotidien.
+- `enquete` — **Enquêtes tech / تحقيقات تكنولوجية** : long format (1 200 à 2 000 mots), données, sources croisées, question de responsabilité.
+Le brouillon du jour est en principe une `actualite` ; une `enquete` seulement quand la matière le justifie.
+
 ## Style rédactionnel (décision de Bassem, 9 décembre 2026)
 
 Tous les articles, longs et courts, suivent le style du journalisme d'investigation tunisien en arabe (type Al-Katiba) : on reprend la **méthode**, jamais les phrases d'un autre média ; chaque article reste signé « Rédaction POV Tech ». Modèle à relire avant d'écrire : `content/articles/telecoms-tunisie-l-internet-fixe-rapporte-plus-que-la-data-mobile.json` (version `ar`).

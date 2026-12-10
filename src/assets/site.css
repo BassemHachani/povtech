@@ -615,3 +615,15 @@ a.pillar[href$="corridor.html"]{--acc:#ff5a5f;--acc-ink:#b3262b}
 .povi-note{margin:0;padding:0 14px 10px;background:#fff;font-size:11px;color:#6b7a8c}
 @media(max-width:620px){.povi{bottom:80px;inset-inline-end:12px}.povi-launch{width:60px;height:60px}.povi-panel{position:fixed;inset:auto 8px 8px 8px;width:auto;height:min(78vh,640px);bottom:8px}}
 @media(prefers-reduced-motion:reduce){.povi-launch,.povi-eyes,.povi-ant{animation:none}}
+
+/* v7: news page split in two sections (tech news / tech investigations) */
+.sec-tabs{display:flex;gap:6px;padding:6px;margin-bottom:22px;background:#fff;border:1px solid var(--line);border-radius:18px;width:max-content;max-width:100%}
+.sec-tab{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:13px;font-weight:800;font-size:16px;color:var(--ink);text-decoration:none;min-height:46px}
+.sec-tab:hover{background:var(--paper)}
+.sec-tab[aria-selected="true"]{background:var(--night);color:var(--lime)}
+.sec-count{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--paper);color:var(--muted)}
+.sec-tab[aria-selected="true"] .sec-count{background:rgba(216,255,72,.16);color:var(--lime)}
+.sec-panel[hidden]{display:none}
+.sec-desc{color:var(--muted);margin:-6px 0 22px;font-size:15px}
+.sec-panel .empty[hidden]{display:none}
+@media (max-width:560px){.sec-tabs{width:100%}.sec-tab{flex:1;justify-content:center;padding:11px 10px;font-size:14px}}

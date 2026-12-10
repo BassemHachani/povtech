@@ -10,7 +10,24 @@
       "label_fr": "Actualités",
       "label_en": "News",
       "label_ar": "الأخبار",
-      "link": "actualites.html"
+      "link": "",
+      "label_tr": "Haberler",
+      "children": [
+        {
+          "label_fr": "Actualités tech",
+          "label_en": "Tech news",
+          "label_ar": "أخبار تكنولوجية",
+          "label_tr": "Teknoloji haberleri",
+          "link": "actualites.html"
+        },
+        {
+          "label_fr": "Enquêtes tech",
+          "label_en": "Tech investigations",
+          "label_ar": "تحقيقات تكنولوجية",
+          "label_tr": "Teknoloji araştırmaları",
+          "link": "actualites.html?s=enquete"
+        }
+      ]
     },
     {
       "label_fr": "Rubriques",

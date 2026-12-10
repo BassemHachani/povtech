@@ -90,6 +90,15 @@ collections:
         widget: select
         default: Article
         options: [Article, Analyse, Guide, Portrait, Enquête, Décryptage, Reportage, Interview, Vidéo courte, Podcast]
+      - label: "Section de la page Actualités"
+        name: section
+        widget: select
+        default: actualite
+        required: false
+        hint: "Actualités tech : brève ou info du jour, rapide à lire. Enquêtes tech : long format avec chiffres, sources et analyse."
+        options:
+          - {label: "Actualités tech (أخبار تكنولوجية)", value: actualite}
+          - {label: "Enquêtes tech (تحقيقات تكنولوجية)", value: enquete}
       - {label: Auteur, name: author, widget: string, default: "Rédaction POV Tech"}
       - {label: "Image principale", name: image, widget: image, required: false, choose_url: true}
       - {label: "Description de l’image", name: image_alt, widget: string, required: false, hint: "Ce que montre l’image (lu par Google et les lecteurs d’écran)."}

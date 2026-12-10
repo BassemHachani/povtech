@@ -82,6 +82,16 @@ const SHOWS = {
   'autre': { name: t3('Autre', 'Other', 'أخرى'), art: 'events', desc: t3('', '', ''), freq: t3('', '', '') },
 };
 const kindT = k => KINDS[k] || t3(k || '', k || '', k || '');
+// The news page has two sections: quick daily tech news, and long-form tech investigations.
+// An article's "section" field decides; without it, Enquête and Reportage go to investigations.
+const SECTIONS = {
+  actualite: { name: t3('Actualités tech', 'Tech news', 'أخبار تكنولوجية', 'Teknoloji haberleri'),
+    desc: t3('L’essentiel de la tech, chaque jour, en quelques minutes de lecture.', 'The tech news that matters, every day, in a few minutes’ read.', 'أهمّ أخبار التكنولوجيا يوميًّا، في دقائق قراءة.', 'Her gün, birkaç dakikada okunan önemli teknoloji haberleri.') },
+  enquete: { name: t3('Enquêtes tech', 'Tech investigations', 'تحقيقات تكنولوجية', 'Teknoloji araştırmaları'),
+    desc: t3('Des enquêtes au long cours, chiffres et sources à l’appui.', 'In-depth investigations, backed by figures and sources.', 'تحقيقات معمّقة، بالأرقام والمصادر.', 'Rakamlar ve kaynaklarla desteklenen derinlemesine araştırmalar.') },
+};
+const sectionOf = a => (SECTIONS[a.section] ? a.section : (['Enquête', 'Reportage'].includes(a.kind) ? 'enquete' : 'actualite'));
+const sectionHref = (s, base = '') => `${base}actualites.html${s === 'enquete' ? '?s=enquete' : ''}`;
 
 // ---------------------------------------------------------------- video
 function parseVideo(url) {
@@ -408,7 +418,9 @@ for (const [idx, a] of published.entries()) {
         ${cover}${vid}
         ${blocks(bodies, 'prose')}
         <div class="share">${T('span', t3('Partager', 'Share', 'شارك'))}<a href="https://wa.me/?text=${enc}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${enc}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener noreferrer">Facebook</a></div>
-        <p class="back">${T('a', t3('← Toutes les actualités', '← All news', 'كل الأخبار →'), `href="${base}actualites.html"`)}</p>
+        <p class="back">${sectionOf(a) === 'enquete'
+          ? T('a', t3('← Toutes les enquêtes tech', '← All tech investigations', 'كل التحقيقات التكنولوجية →', '← Tüm teknoloji araştırmaları'), `href="${sectionHref('enquete', base)}"`)
+          : T('a', t3('← Toutes les actualités tech', '← All tech news', 'كل الأخبار التكنولوجية →', '← Tüm teknoloji haberleri'), `href="${sectionHref('actualite', base)}"`)}</p>
       </div>
     </article>
     <section class="read-next"><div class="wrap">
@@ -486,19 +498,43 @@ const shownArticles = published.concat(upcoming);
     .replace(/<!--COUNT:(\w+)-->/g, (m, k) => countFor(k)).replace('</head>', homeLD + '\n</head>'));
 }
 const usedVerticals = Object.entries(VERTICALS).filter(([k]) => shownArticles.some(a => (a.vertical || 'other') === k));
+// two sections, shown as tabs; ?s=enquete opens the investigations, ?v=… still filters by vertical in both
+const secPanels = Object.keys(SECTIONS).map(s => {
+  const list = shownArticles.filter(a => sectionOf(a) === s);
+  return `<div class="sec-panel" id="sec-${s}" role="tabpanel" aria-labelledby="tab-${s}" data-sec-panel="${s}"${s === 'actualite' ? '' : ' hidden'}>
+        ${T('p', SECTIONS[s].desc, 'class="sec-desc"')}
+        <div class="news-grid">
+        ${list.map(a => articleCard(a)).join('\n        ')}
+        </div>
+        ${T('p', list.length ? t3('Rien dans cette rubrique pour le moment.', 'Nothing in this pillar yet.', 'لا شيء في هذا المجال حاليًا.', 'Bu bölümde henüz içerik yok.') : t3('Aucun article pour le moment.', 'No articles yet.', 'لا توجد مقالات حاليًا.', 'Henüz makale yok.'), `class="empty"${list.length ? ' hidden' : ''}`)}
+      </div>`;
+}).join('\n      ');
+const secTabs = `<div class="sec-tabs" role="tablist" aria-label="${esc(t3('Sections', 'Sections', 'الأقسام').fr)}" data-fr-label="Sections" data-en-label="Sections" data-ar-label="الأقسام">${Object.keys(SECTIONS).map(s => {
+  const n = shownArticles.filter(a => sectionOf(a) === s).length;
+  return `<a class="sec-tab" role="tab" id="tab-${s}" href="${sectionHref(s)}" aria-controls="sec-${s}" aria-selected="${s === 'actualite'}" data-sec="${s}">${T('span', SECTIONS[s].name)}<span class="sec-count" dir="ltr">${n}</span></a>`;
+}).join('')}</div>`;
+const SECTIONS_JS = `
+  <script>
+  {const tabs=[...document.querySelectorAll('.sec-tab')],panels=[...document.querySelectorAll('[data-sec-panel]')];
+   const empty=()=>panels.forEach(p=>{const e=p.querySelector('.empty'),cards=[...p.querySelectorAll('.news-card')];if(e&&cards.length)e.hidden=cards.some(c=>!c.hidden)});
+   const show=(s,push)=>{tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.sec===s)));panels.forEach(p=>{p.hidden=p.dataset.secPanel!==s});
+     if(push){try{const u=new URL(location.href);if(s==='enquete')u.searchParams.set('s',s);else u.searchParams.delete('s');history.replaceState(null,'',u)}catch{}}};
+   tabs.forEach(t=>t.addEventListener('click',e=>{e.preventDefault();show(t.dataset.sec,true)}));
+   document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>setTimeout(empty)));
+   const want=new URLSearchParams(location.search).get('s');if(want==='enquete')show('enquete');empty()}
+  </script>`;
 const newsBody = pageHero(t3('POV Tech / Actualités', 'POV Tech / News', 'POV Tech / الأخبار'),
   published.length ? t3('L’actualité tech, de Tunis vers l’Afrique.', 'Tech news, from Tunis to Africa.', 'أخبار التكنولوجيا، من تونس إلى أفريقيا.') : t3('Les premières histoires arrivent.', 'The first stories are on their way.', 'القصص الأولى في الطريق.'),
-  t3('Articles, reportages et vidéos sur la tech en Tunisie et en Afrique.', 'Articles, field reports and videos on tech in Tunisia and Africa.', 'مقالات وريبورتاجات وفيديوهات عن التكنولوجيا في تونس وأفريقيا.'),
+  t3('Des brèves chaque jour, des enquêtes au long cours : la tech en Tunisie et en Afrique.', 'Daily news and in-depth investigations on tech in Tunisia and Africa.', 'أخبار يومية سريعة وتحقيقات معمّقة عن التكنولوجيا في تونس وإفريقيا.', 'Tunus ve Afrika’da teknoloji üzerine günlük haberler ve derinlemesine araştırmalar.'),
   published.length ? t3(`${published.length} article${published.length > 1 ? 's' : ''}`, `${published.length} article${published.length > 1 ? 's' : ''}`, `${published.length} مقال`, `${published.length} makale`) : t3('Lancement · Décembre 2026', 'Launch · December 2026', 'الانطلاقة · ديسمبر 2026'))
   + `
     <section class="section news-section"><div class="wrap">
+      ${secTabs}
       ${usedVerticals.length > 1 ? chipsHTML(usedVerticals, t3('Filtrer par verticale', 'Filter by vertical', 'تصفية حسب المجال')) : ''}
-      <div class="news-grid">
-        ${shownArticles.map(a => articleCard(a)).join('\n        ') || T('p', t3('Aucun article pour le moment.', 'No articles yet.', 'لا توجد مقالات حاليًا.'), 'class="empty"')}
-      </div>
+      ${secPanels}
       ${ctaHTML(t3('Vous avez une histoire tech à raconter ?', 'Got a tech story to tell?', 'لديك قصة تقنية ترويها؟'), t3('Startup, chercheur, initiative locale : proposez votre sujet à la rédaction.', 'Startup, researcher or local initiative: suggest your story to the newsroom.', 'شركة ناشئة أو باحث أو مبادرة محلية: اقترح موضوعك على فريق التحرير.'), t3('Proposer un sujet', 'Suggest a story', 'اقترح موضوعًا'), 'index.html#contact')}
     </div></section>`;
-write('actualites.html', layout({ file: 'actualites.html', title: t3('Actualités — POV Tech', 'News — POV Tech', 'الأخبار — POV Tech'), desc: t3('Articles, reportages et vidéos sur la tech en Tunisie et en Afrique.', 'Articles, field reports and videos on tech in Tunisia and Africa.', 'مقالات وريبورتاجات وفيديوهات عن التكنولوجيا في تونس وأفريقيا.'), body: newsBody, script: FILTER_JS }));
+write('actualites.html', layout({ file: 'actualites.html', title: t3('Actualités — POV Tech', 'News — POV Tech', 'الأخبار — POV Tech'), desc: t3('Actualités tech quotidiennes et enquêtes tech sur la Tunisie et l’Afrique.', 'Daily tech news and tech investigations on Tunisia and Africa.', 'أخبار تكنولوجية يومية وتحقيقات تكنولوجية عن تونس وإفريقيا.', 'Tunus ve Afrika üzerine günlük teknoloji haberleri ve teknoloji araştırmaları.'), body: newsBody, script: FILTER_JS + SECTIONS_JS }));
 
 // 3. episodes
 function episodeCard(e) {
