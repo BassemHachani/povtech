@@ -40,6 +40,8 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '12 M$': ['$12M', '12 مليون $', '12 milyon $'], 'PRÊT': ['LOAN', 'قرض', 'KREDİ'],
+  'Kenya · Ghana': ['Kenya · Ghana', 'كينيا · غانا', 'Kenya · Gana'], 'motos électriques': ['electric motorcycles', 'درّاجات نارية كهربائية', 'elektrikli motosikletler'],
   '3,02 Md$': ['$3.02bn', '3.02 مليار $', '3,02 milyar $'], 'levés en Afrique': ['raised in Africa', 'تمويل في إفريقيا', 'Afrika’da yatırım'],
   '198 M$': ['$198M', '198 مليون $', '198 milyon $'], 'Maroc': ['Morocco', 'المغرب', 'Fas'],
   '410 000 $': ['$410,000', '410,000 $', '410.000 $'], 'Tunisie': ['Tunisia', 'تونس', 'Tunus'],
@@ -107,6 +109,10 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'greenwheels-12-millions-motos-electriques-kenya-ghana': { t: 'card',
+    bg: 'f:high-angle-shot-buildings-cloudy-sky-captured-kenya-nairobi-samburu_181624-8111',
+    portrait: 'f:motorcyclist-scooter-driving-open-road-scooter-with-storage-box-highway_169016-72183', stamp: ['12 M$', 'PRÊT'],
+    stats: [['Kenya · Ghana', 'motos électriques']] },
   'startups-tunisie-410-000-dollars-sur-3-milliards': { t: 'diag',
     photo: 'f:coins-stacked-increasing-height-with-small-plant-growing-from-top_84443-94458',
     stats: [['3,02 Md$', 'levés en Afrique'], ['198 M$', 'Maroc'], ['410 000 $', 'Tunisie']], source: 'Startups · janv.–oct. 2026 · TechCabal Insights' },
