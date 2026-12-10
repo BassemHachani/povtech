@@ -23,12 +23,27 @@
           button.setAttribute('aria-pressed',String(active));
         }
         try{localStorage.setItem('povtech-language',lang)}catch{}
+        // articles have one address per language (<slug>-ar.html…): the address bar and the share buttons follow the language shown
+        let pages=null;try{pages=JSON.parse(document.documentElement.dataset.langPages||'null')}catch{}
+        if(pages&&pages[lang]){
+          const target=new URL(pages[lang],location.href);
+          if(target.pathname!==location.pathname){try{history.replaceState(null,'',target.pathname+location.hash)}catch{}}
+          const enc=encodeURIComponent(target.origin+target.pathname);
+          document.querySelectorAll('.share a').forEach(link=>{
+            const h=link.getAttribute('href')||'';
+            if(h.includes('wa.me'))link.href='https://wa.me/?text='+enc;
+            else if(h.includes('linkedin.com'))link.href='https://www.linkedin.com/sharing/share-offsite/?url='+enc;
+            else if(h.includes('facebook.com'))link.href='https://www.facebook.com/sharer/sharer.php?u='+enc;
+          });
+        }
       }
       buttons.forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.setLang)));
       let initial='fr';
       try{const saved=localStorage.getItem('povtech-language');if(languages.includes(saved))initial=saved}catch{}
       // ?lang=en|ar|tr in the address (used by search engines and shared links) wins over the saved choice
       const asked=new URLSearchParams(location.search).get('lang');if(languages.includes(asked))initial=asked;
+      // a language page (an article's -ar / -en / -tr address) always opens in its language: that is the link that was shared
+      const pageLang=document.documentElement.dataset.pageLang;if(languages.includes(pageLang))initial=pageLang;
       setLanguage(initial);
     })();
 

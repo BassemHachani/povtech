@@ -627,3 +627,12 @@ a.pillar[href$="corridor.html"]{--acc:#ff5a5f;--acc-ink:#b3262b}
 .sec-desc{color:var(--muted);margin:-6px 0 22px;font-size:15px}
 .sec-panel .empty[hidden]{display:none}
 @media (max-width:560px){.sec-tabs{width:100%}.sec-tab{flex:1;justify-content:center;padding:11px 10px;font-size:14px}}
+/* beta: the site is still experimental */
+.brand{position:relative}
+.beta-tag{align-self:center;padding:3px 8px;border:1px solid rgba(216,255,72,.55);border-radius:99px;color:#d8ff48;background:#0b132b;font-size:10px;font-weight:850;letter-spacing:.08em;line-height:1.4;white-space:nowrap}
+html[dir="rtl"] .beta-tag{letter-spacing:normal;font-size:11px}
+.beta-note{display:flex;gap:9px;align-items:flex-start;margin:22px 0 0;padding:12px 14px;border:1px dashed rgba(216,255,72,.4);border-radius:12px;font-size:12.5px;line-height:1.5;color:#c9d3e3}
+.beta-note a{color:inherit;text-decoration:none}.beta-note a:hover{text-decoration:underline}
+.beta-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#d8ff48}
+@media(max-width:680px){.beta-tag{position:absolute;inset-inline-end:-4px;bottom:-11px;font-size:8px;padding:1px 6px}html[dir="rtl"] .beta-tag{font-size:9px}}
+.prose a{overflow-wrap:anywhere}

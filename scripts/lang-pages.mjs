@@ -1,0 +1,92 @@
+// Run last (npm run build). Two jobs on the built site in _site/:
+// 1. One address per language for every article: articles/<slug>.html (FR), <slug>-en.html, <slug>-ar.html, <slug>-tr.html.
+//    Each copy opens in its language and carries its own preview (title, summary, cover) for Facebook, WhatsApp
+//    and LinkedIn, which read the page without running its JavaScript. Share buttons and the address bar follow
+//    the language the reader picks, so a reader in Arabic shares the Arabic page.
+// 2. Marks the site as experimental: a « BÊTA » tag beside the logo and a note in the footer, in 4 languages.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const OUT = process.argv[2] || '_site';
+const OTHER = ['en', 'ar', 'tr'];
+const LOCALE = { fr: 'fr_FR', en: 'en_US', ar: 'ar_AR', tr: 'tr_TR' };
+const unesc = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const attr = (tag, lang) => { const m = tag.match(new RegExp(`data-${lang}="([^"]*)"`)); return m ? m[1] : null; };
+const metaContent = (s, re, value) => s.replace(re, m => m.replace(/content="[^"]*"/, `content="${value}"`));
+
+// ---------------------------------------------------------------- 1. language pages for articles
+const dir = path.join(OUT, 'articles');
+const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html') && !/-(en|ar|tr)\.html$/.test(f)) : [];
+let made = 0;
+for (const f of files) {
+  const slug = f.replace(/\.html$/, '');
+  let fr = fs.readFileSync(path.join(dir, f), 'utf8');
+  const canon = fr.match(/<link rel="canonical" href="([^"]+)">/);
+  if (!canon) continue;
+  const frUrl = canon[1];
+  const urlOf = l => (l === 'fr' ? frUrl : frUrl.replace(/\.html$/, `-${l}.html`));
+  const fileOf = l => (l === 'fr' ? `${slug}.html` : `${slug}-${l}.html`);
+  // hreflang: point to the language pages instead of ?lang=
+  for (const l of OTHER) fr = fr.split(`href="${frUrl}?lang=${l}"`).join(`href="${urlOf(l)}"`);
+  // tell site.js where each language lives (share buttons, address bar)
+  fr = fr.replace(/<html lang="fr" dir="ltr">/, `<html lang="fr" dir="ltr" data-lang-pages='${JSON.stringify(Object.fromEntries(['fr', ...OTHER].map(l => [l, fileOf(l)])))}'>`);
+  fs.writeFileSync(path.join(dir, f), fr);
+
+  const titleTag = fr.match(/<title [^>]*>/)?.[0] || '';
+  const descTag = fr.match(/<meta name="description"[^>]*>/)?.[0] || '';
+  const ogImage = fr.match(/<meta property="og:image" content="([^"]+)">/)?.[1] || '';
+  for (const l of OTHER) {
+    const title = attr(titleTag, l), desc = attr(descTag, l);
+    let s = fr.replace(/<html lang="fr" dir="ltr"/, `<html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}" data-page-lang="${l}"`);
+    if (title != null) {
+      s = s.replace(/(<title [^>]*>)[^<]*(<\/title>)/, `$1${title}$2`);
+      s = metaContent(s, /<meta property="og:title"[^>]*>/, title);
+    }
+    if (desc != null) {
+      s = s.replace(/(<meta name="description" content=")[^"]*"/, `$1${desc}"`);
+      s = metaContent(s, /<meta property="og:description"[^>]*>/, desc);
+    }
+    s = metaContent(s, /<meta property="og:locale"[^>]*>/, LOCALE[l]);
+    s = metaContent(s, /<meta property="og:url"[^>]*>/, urlOf(l));
+    s = s.replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="${urlOf(l)}">`);
+    // cover drawn in the reader's language, when it exists (scripts/covers.mjs)
+    const m = ogImage.match(/\/(assets\/uploads\/covers\/[^/]+)\.jpg$/);
+    if (m && fs.existsSync(path.join(OUT, `${m[1]}-${l}.jpg`))) s = metaContent(s, /<meta property="og:image"[^>]*>/, ogImage.replace(/\.jpg$/, `-${l}.jpg`));
+    fs.writeFileSync(path.join(dir, fileOf(l)), s);
+    made++;
+  }
+}
+
+// sitemap: list the language pages too
+const sm = path.join(OUT, 'sitemap.xml');
+if (fs.existsSync(sm)) {
+  let x = fs.readFileSync(sm, 'utf8');
+  x = x.replace(/  <url><loc>([^<]*\/articles\/[^<]+)\.html<\/loc><\/url>\n/g, (m, u) => m + OTHER.map(l => `  <url><loc>${u}-${l}.html</loc></url>\n`).join(''));
+  fs.writeFileSync(sm, x);
+}
+
+// ---------------------------------------------------------------- 2. beta marker on every page
+const BETA = { fr: 'BÊTA', en: 'BETA', ar: 'تجريبي', tr: 'BETA' };
+const NOTE = {
+  fr: 'Site en version bêta : POV Tech est en phase d’essai, des pages et des fonctions peuvent encore changer. Une erreur ? Écrivez-nous.',
+  en: 'Beta site: POV Tech is still being tested, and pages and features may change. Spotted a mistake? Write to us.',
+  ar: 'موقع في نسخته التجريبية: ما زال POV Tech في مرحلة الاختبار، وقد تتغيّر بعض الصفحات والوظائف. لاحظتم خطأ؟ راسلونا.',
+  tr: 'Beta sürüm: POV Tech hâlâ test aşamasında; sayfalar ve özellikler değişebilir. Bir hata mı gördünüz? Bize yazın.',
+};
+const data = (o, suf = '') => Object.entries(o).map(([l, v]) => `data-${l}${suf}="${v}"`).join(' ');
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'admin' ? [] : walk(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+let marked = 0;
+for (const file of walk(OUT)) {
+  let s = fs.readFileSync(file, 'utf8');
+  if (s.includes('class="beta-tag"') || !s.includes('class="brand"')) continue;
+  const email = s.match(/href="mailto:([^"?]+)"/)?.[1] || '';
+  // inside the logo link (no link in a link): the tag is visual, the footer note says it in words
+  const tag = `<span class="beta-tag" aria-hidden="true" ${data(BETA)}>${BETA.fr}</span>`;
+  s = s.replace(/(<a class="brand"[\s\S]*?)(<\/a>)/, `$1${tag}$2`);
+  const note = `<p class="beta-note" id="beta-note"><span class="beta-dot" aria-hidden="true"></span>${email ? `<a href="mailto:${email}?subject=${encodeURIComponent('POV Tech (bêta) : erreur à signaler')}">` : '<span>'}<span ${data(NOTE)}>${NOTE.fr}</span>${email ? '</a>' : '</span>'}</p>`;
+  if (/<div class="footer-legal">/.test(s)) s = s.replace(/<div class="footer-legal">/, `${note}\n    <div class="footer-legal">`);
+  else s = s.replace(/<\/footer>/, `${note}</footer>`);
+  fs.writeFileSync(file, s);
+  marked++;
+}
+console.log(`Language pages: ${made} article copies (${files.length} articles × ${OTHER.length}). Beta marker: ${marked} pages.`);
