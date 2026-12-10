@@ -1,8 +1,10 @@
 {
   "title": "12 millions de dollars pour doubler les motos électriques des chauffeurs Uber au Kenya et au Ghana",
-  "status": "draft",
+  "status": "published",
   "date": "2026-12-10",
   "vertical": "green",
+  "green_topic": "circular",
+  "corridor_topic": "",
   "kind": "Article",
   "section": "actualite",
   "author": "Rédaction POV Tech",
@@ -26,6 +28,5 @@
     "title": "Kenya ve Gana’da Uber sürücülerinin elektrikli motosikletlerini ikiye katlamak için 12 milyon dolar",
     "summary": "Greenwheels Africa, Kenya ve Gana’daki Uber sürücülerine yönelik elektrikli motosiklet filosunu büyütmek için Africa Go Green fonundan 12 milyon dolar kredi aldı; filoyu 2027’de ikiye katlamayı hedefliyor.",
     "body": "Greenwheels Africa, Cygnum Capital’in yönettiği iklim odaklı borç fonu Africa Go Green’den 12 milyon dolarlık teminatlı borç finansmanı aldı. Fon yöneticisi anlaşmayı 9 Aralık’ta duyurdu. Finansman, şirketin Kenya ve Gana’da Uber üzerinden çalışan sürücülere sağladığı elektrikli motosiklet filosunu büyütmek için kullanılacak.\n\n```stats\n[{\"value\":\"12 milyon $\",\"label\":\"Africa Go Green fonundan teminatlı borç\"},{\"value\":\"×2\",\"label\":\"2027 filo hedefi\",\"note\":\"şirkete göre\"},{\"value\":\"%40–60\",\"label\":\"Kenya’da benzinli motosiklet sürücülerinin kazancından yakıta giden pay\",\"note\":\"IEA, Ecofin aracılığıyla\"}]\n```\n\n## Satın almadan motosiklet\n\nŞirket motosikletleri sağlıyor, sürücüleri eğitiyor ve platforma bağlıyor; sürücüler aracın bedelini tek seferde ödemeden elektrikli bir motosiklete erişiyor. Ecofin modeli, sürücünün kazancından taksitle ödenen bir kiralama-satın alma olarak tanımlıyor. CEO Nabil Anjarwalla, filoyu gelecek yıl ikiye katlamayı planladıklarını söylüyor. Ecofin, yatırımcı Novastar Ventures’a dayanarak 2.200’den fazla motosikletin sahada olduğunu yazıyor; şirket bu rakamı doğrulamadı.\n\nKredinin vadesi ve faiz oranı açıklanmadı.\n\n## Kaynaklar\n\n- Cygnum Capital, « Africa GoGreen Fund provides US$12 million to Greenwheels to scale electric fleet operations in Kenya and Ghana », 9 Aralık 2026: https://www.cygnumcapital.com/news/africa-gogreen-fund-provides-us-12-million-to-greenwheels-to-scale-electric-fleet-operations-in-kenya-and-ghana\n- Agence Ecofin, « Greenwheels Africa Gets $12 Million Loan to Double Its Electric Motorcycle Fleet in 2027 », 10 Aralık 2026: https://www.ecofinagency.com/news-infrastructures/1012-61732-greenwheels-africa-gets-12-million-loan-to-double-its-electric-motorcycle-fleet-in-2027\n- Innovation Village, « Africa Go Green Fund commits $12M to Greenwheels Africa », 10 Aralık 2026: https://innovation-village.com/africa-go-green-fund-commits-12m-to-greenwheels-africa/"
-  },
-  "green_topic": "circular"
+  }
 }
