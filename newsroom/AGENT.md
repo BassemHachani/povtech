@@ -68,9 +68,22 @@ Données publiques à vérifier (nouvelle publication = piste « data ») :
 ## Deux sections sur la page Actualités (décision de Bassem, 10 décembre 2026)
 
 Chaque article porte le champ `section` :
-- `actualite` — **Actualités tech / أخبار تكنولوجية** : l’info du jour, brève, revue de la semaine (300 à 700 mots en arabe). Le rythme est quotidien.
-- `enquete` — **Enquêtes tech / تحقيقات تكنولوجية** : long format (1 200 à 2 000 mots), données, sources croisées, question de responsabilité.
+- `actualite` — **Actualités tech / أخبار تكنولوجية** : tous les articles et tous les rapports (`kind` Article, Analyse, Décryptage, Guide, Portrait, revue de la semaine). Le rythme est quotidien.
+- `enquete` — **Enquêtes tech / تحقيقات تكنولوجية** : une section à part, réservée aux enquêtes (`kind` « Enquête ») : long format (1 200 à 2 000 mots), données, sources croisées, question de responsabilité.
+Règle (décision de Bassem, 10 décembre 2026) : `kind` « Enquête » ⇔ `section` `enquete` ; tout le reste va dans `actualite`.
 Le brouillon du jour est en principe une `actualite` ; une `enquete` seulement quand la matière le justifie.
+
+### Les nouvelles économiques et tech : courtes et utiles (décision de Bassem, 10 décembre 2026)
+
+Une nouvelle de la section `actualite` est **courte, a un but, et apporte une information nouvelle** sur l’un de ces trois objets :
+1. un **événement** (une levée, un contrat, une loi, une inauguration, un chiffre publié) ;
+2. une **nouvelle technologie** (un produit, un service, un réseau, un procédé) ;
+3. un **problème dans une région** (une panne, une pénurie, un retard, un territoire laissé de côté).
+- 150 à 350 mots en arabe (hors blocs `stats` et `chart`). La nouvelle tient dans la première phrase : qui, quoi, où, quand, le chiffre.
+- Un ou deux paragraphes de contexte, au plus un intertitre, un seul graphique ou bloc de chiffres si utile.
+- Pas de longue analyse, pas de section sur « ce que cela révèle », pas de pistes secondaires mêlées au sujet : elles vont dans le brief.
+- Une phrase de réserve sur la fiabilité si nécessaire, puis les sources.
+- Si la matière appelle une analyse longue, c’est une enquête (`section` `enquete`, `kind` « Enquête ») : la proposer dans le brief plutôt que d’allonger la nouvelle.
 
 ## Style rédactionnel (décision de Bassem, 9 décembre 2026)
 
@@ -80,7 +93,7 @@ Tous les articles, longs et courts, suivent le style du journalisme d'investigat
 
 Titre (décision de Bassem, 9 décembre 2026) : **jamais la formule « بين X وY »**, ni « [sujet] في تونس: … » en série. Un titre d'enquête, court, qui varie d'un article à l'autre. Formes possibles : le chiffre le plus fort en tête (« 714 ألف مركبة كهربائية دخلت إفريقيا في 2025… وتونس غائبة عن الأرقام »), deux faits qui s'opposent (« محافظ إلكترونية أكثر ودفع أقلّ: لغز الدفع بالهاتف في تونس »), une question qui désigne l'enjeu (« سدود الشمال تفيض والوسط تحت 13%: من يتقاسم ماء تونس؟ »). Avant d'écrire, relire les titres de `content/articles/` pour ne pas reprendre la forme des derniers. Pas de guillemets dans le titre arabe (ils s'affichent à l'envers sur la couverture).
 
-Article long (décryptage, enquête : 1 200 à 2 000 mots en arabe) :
+Enquête (section `enquete`, `kind` « Enquête » : 1 200 à 2 000 mots en arabe) :
 1. **Chapô** (sans gras, sans étiquette « قراءة تحليلية ») : 2 à 3 phrases qui posent le sujet, l'échelle (argent, nombre de personnes) et l'enjeu.
 2. **Ouverture** : le fait le plus parlant, chiffré et sourcé ; puis un paragraphe qui élargit (ce que ces chiffres disent du pays) ; puis une ou deux questions sur une ligne à part (« فمن يربح من هذا التحوّل؟ ومن يبقى على هامشه؟ »).
 3. Bloc `stats` après l'ouverture.
@@ -89,7 +102,7 @@ Article long (décryptage, enquête : 1 200 à 2 000 mots en arabe) :
 6. **Fin** : la section-question sur les enjeux (qui gagne, qui est exclu), la réserve sur la fiabilité des données, puis une phrase de conclusion en contraste (sans « بين » si l’article l’a déjà utilisé).
 7. `## المصادر`.
 
-Article court (brève, mise à jour : 400 à 700 mots en arabe) : titre d’enquête selon la même règle (jamais « بين … و… »), chapô, ouverture chiffrée, 2 ou 3 intertitres, fin en question ou en contraste, sources.
+Article court (nouvelle de la section `actualite` : 150 à 350 mots en arabe, voir « Les nouvelles économiques et tech : courtes et utiles ») : titre court qui donne l’information (jamais « بين … و… »), première phrase qui dit la nouvelle, un ou deux paragraphes de contexte, au plus un intertitre, fin en une phrase (réserve ou question), sources.
 
 Écriture en arabe :
 - Arabe standard soutenu, phrases longues reliées par « إذ »، « في ظلّ »، « في حين »، « غير أنّ » ; une phrase courte pour conclure un passage.
