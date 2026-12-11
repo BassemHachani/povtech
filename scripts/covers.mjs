@@ -70,6 +70,8 @@ const COVER_I18N = {
   'Enquête POV Tech · Tunisie': ['POV Tech investigation · Tunisia', 'تحقيق POV Tech · تونس', 'POV Tech araştırması · Tunus'],
   'Casablanca · Afrique francophone · Maghreb': ['Casablanca · French-speaking Africa · Maghreb', 'الدار البيضاء · إفريقيا الفرنكوفونية · المغرب العربي', 'Kazablanka · Frankofon Afrika · Mağrip'],
   'Nos règles : pas de fausses citations, pas de fausses images': ['Our rules: no fake quotes, no fake images', 'قواعدنا: لا اقتباسات مزيفة ولا صور مزيفة', 'Kurallarımız: sahte alıntı yok, sahte görsel yok'],
+  'SOLAIRE · 50 MW': ['SOLAR · 50 MW', 'طاقة شمسية · 50 ميغاواط', 'GÜNEŞ · 50 MW'], 'PUITS · 43 MDT DE DETTES': ['WELLS · TND 43M IN DEBT', 'الآبار · 43 م.د ديون', 'KUYULAR · 43 MİLYON TND BORÇ'],
+  '−12 %': ['−12%', '−12%', '−%12'], 'de dattes à Tozeur': ['dates in Tozeur', 'صابة التمور بتوزر', 'Tozeur’da hurma'],
   'MAROC · IA EN DARIJA': ['MOROCCO · AI IN DARIJA', 'المغرب · ذكاء اصطناعي بالدارجة', 'FAS · DARİCE YAPAY ZEKÂ'], 'JOHANNESBURG · DATA CENTER': ['JOHANNESBURG · DATA CENTRE', 'جوهانسبرغ · مركز بيانات', 'JOHANNESBURG · VERİ MERKEZİ'],
   '3,28 Md$': ['$3.28bn', '3.28 مليار $', '3,28 milyar $'], 'levés en 11 mois': ['raised in 11 months', 'تمويل في 11 شهرا', '11 ayda yatırım'],
   'FIBRE · NIGERIA': ['FIBRE · NIGERIA', 'الألياف · نيجيريا', 'FİBER · NİJERYA'], 'VTC ÉLECTRIQUES · AFRIQUE DU SUD': ['ELECTRIC RIDE-HAILING · SOUTH AFRICA', 'سيارات أجرة كهربائية · جنوب إفريقيا', 'ELEKTRİKLİ TAKSİ · GÜNEY AFRİKA'],
@@ -114,6 +116,10 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'jerid-43-millions-de-dettes-d-electricite-sur-les-puits-des-oasis': { t: 'split',
+    a: 'f:aerial-view-solar-power-plant_661209-40', labelA: 'SOLAIRE · 50 MW',
+    b: 'f:date-palms-oasis-sahara-desert_268835-1300', labelB: 'PUITS · 43 MDT DE DETTES',
+    badge: ['−12 %', 'de dattes à Tozeur'] },
   'la-semaine-tech-en-afrique-11-decembre-2026': { t: 'split',
     a: 'f:beautiful-shot-hassan-tower-rabat-morocco_181624-44514', labelA: 'MAROC · IA EN DARIJA',
     b: 'f:corridor-server-room-data-center_181624-61663', labelB: 'JOHANNESBURG · DATA CENTER',
