@@ -70,6 +70,8 @@ const COVER_I18N = {
   'Enquête POV Tech · Tunisie': ['POV Tech investigation · Tunisia', 'تحقيق POV Tech · تونس', 'POV Tech araştırması · Tunus'],
   'Casablanca · Afrique francophone · Maghreb': ['Casablanca · French-speaking Africa · Maghreb', 'الدار البيضاء · إفريقيا الفرنكوفونية · المغرب العربي', 'Kazablanka · Frankofon Afrika · Mağrip'],
   'Nos règles : pas de fausses citations, pas de fausses images': ['Our rules: no fake quotes, no fake images', 'قواعدنا: لا اقتباسات مزيفة ولا صور مزيفة', 'Kurallarımız: sahte alıntı yok, sahte görsel yok'],
+  'MAROC · IA EN DARIJA': ['MOROCCO · AI IN DARIJA', 'المغرب · ذكاء اصطناعي بالدارجة', 'FAS · DARİCE YAPAY ZEKÂ'], 'JOHANNESBURG · DATA CENTER': ['JOHANNESBURG · DATA CENTRE', 'جوهانسبرغ · مركز بيانات', 'JOHANNESBURG · VERİ MERKEZİ'],
+  '3,28 Md$': ['$3.28bn', '3.28 مليار $', '3,28 milyar $'], 'levés en 11 mois': ['raised in 11 months', 'تمويل في 11 شهرا', '11 ayda yatırım'],
   'FIBRE · NIGERIA': ['FIBRE · NIGERIA', 'الألياف · نيجيريا', 'FİBER · NİJERYA'], 'VTC ÉLECTRIQUES · AFRIQUE DU SUD': ['ELECTRIC RIDE-HAILING · SOUTH AFRICA', 'سيارات أجرة كهربائية · جنوب إفريقيا', 'ELEKTRİKLİ TAKSİ · GÜNEY AFRİKA'],
   'LE CAIRE · GPU': ['CAIRO · GPU', 'القاهرة · GPU', 'KAHİRE · GPU'], 'ZAMBIE · SATELLITES': ['ZAMBIA · SATELLITES', 'زامبيا · أقمار صناعية', 'ZAMBİYA · UYDULAR'],
   'Tunisie · bilan carbone · IA': ['Tunisia · carbon accounting · AI', 'تونس · البصمة الكربونية · ذكاء اصطناعي', 'Tunus · karbon muhasebesi · yapay zekâ'],
@@ -112,6 +114,10 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'la-semaine-tech-en-afrique-11-decembre-2026': { t: 'split',
+    a: 'f:beautiful-shot-hassan-tower-rabat-morocco_181624-44514', labelA: 'MAROC · IA EN DARIJA',
+    b: 'f:corridor-server-room-data-center_181624-61663', labelB: 'JOHANNESBURG · DATA CENTER',
+    badge: ['3,28 Md$', 'levés en 11 mois'] },
   'fwa-tunisie-orange-depasse-tunisie-telecom-456-000-abonnements': { t: 'diag',
     photo: 'f:5g-snap-cubes-near-wireless-router_23-2148295868',
     stats: [['456 224', 'box 5G · oct. 2026'], ['+183 %', 'en un an'], ['Orange 2e', 'devant Tunisie Telecom']], source: 'Tunisie · données INT' },
