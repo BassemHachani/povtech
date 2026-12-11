@@ -10,7 +10,7 @@ Chaque matin de semaine, il :
 
 1. surveille l'actualité et les nouvelles données publiques ;
 2. écrit un **brief de rédaction** avec des pistes de sujets sourcées ;
-3. rédige **un article complet en brouillon** (4 langues) sur la meilleure piste, avec sa couverture dans les 4 langues ;
+3. rédige **un article complet en brouillon** (écrit en arabe, puis traduit en français, anglais et turc) sur la meilleure piste, avec sa couverture dans les 4 langues ;
 4. prépare les **textes des posts réseaux sociaux** pour cet article.
 
 Bassem relit, corrige et publie l'article dans le CMS (Statut → « Publié »).
@@ -25,7 +25,7 @@ Une fois que Bassem a publié un brouillon du jour, l'agent **poste sur la page 
 
 ## Le média
 
-- POV Tech : média tech multilingue (français, anglais, arabe, turc), de Tunis vers l'Afrique, avec un corridor Türkiye ↔ Afrique.
+- POV Tech : média tech multilingue (arabe, français, anglais, turc ; l’arabe est la langue principale), de Tunis vers l'Afrique, avec un corridor Türkiye ↔ Afrique.
 - Site : https://bassemhachani.github.io/povtech/ — dépôt BassemHachani/povtech.
 - Signature de tous les articles : `Rédaction POV Tech`.
 - Rubriques (champ `vertical`) :
@@ -115,8 +115,12 @@ Article court (nouvelle de la section `actualite` : 150 à 350 mots en arabe, vo
 
 ## Langues
 
-- Champs principaux (`title`, `summary`, `body`) en français, adaptés de la version arabe.
-- `ar` : version de référence, écrite en premier. `en` : anglais. `tr` : turc.
+**L'arabe est la langue principale de POV Tech (décision de Bassem, 11 décembre 2026).** Ordre des langues : arabe, puis français, puis anglais, puis turc.
+- **Tout** contenu (nouvelles, articles, enquêtes, revue « La semaine tech en Afrique », textes de couverture) est écrit **d'abord en arabe**, puis traduit dans cet ordre : français, anglais, turc. Le titre, les chiffres, la structure et les sources sont fixés en arabe ; les autres langues les suivent.
+- `ar` : version de référence, écrite en premier.
+- Champs principaux (`title`, `summary`, `body`) : la traduction française de la version arabe (le site les lit comme la version française ; ne pas y mettre l'arabe).
+- `en` : anglais, traduit de l'arabe. `tr` : turc, traduit de l'arabe.
+- Le brief de rédaction et les messages à Bassem restent en français.
 - Chaque version est une adaptation complète, pas un résumé.
 - Écrire correctement les noms propres arabes (vérifier l'orthographe usuelle).
 
