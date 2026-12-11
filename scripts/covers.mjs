@@ -40,6 +40,9 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '456 224': ['456,224', '456,224', '456.224'], 'box 5G · oct. 2026': ['5G home boxes · Oct 2026', 'موزّع منزلي 5G · أكتوبر 2026', '5G ev modemi · Ekim 2026'],
+  '+183 %': ['+183%', '+183%', '+%183'], 'en un an': ['in one year', 'في سنة', 'bir yılda'],
+  'Orange 2e': ['Orange 2nd', 'أورنج ثانية', 'Orange 2.'], 'devant Tunisie Telecom': ['ahead of Tunisie Telecom', 'أمام اتصالات تونس', 'Tunisie Telecom’un önünde'],
   '12 M$': ['$12M', '12 مليون $', '12 milyon $'], 'PRÊT': ['LOAN', 'قرض', 'KREDİ'],
   'Kenya · Ghana': ['Kenya · Ghana', 'كينيا · غانا', 'Kenya · Gana'], 'motos électriques': ['electric motorcycles', 'درّاجات نارية كهربائية', 'elektrikli motosikletler'],
   '3,02 Md$': ['$3.02bn', '3.02 مليار $', '3,02 milyar $'], 'levés en Afrique': ['raised in Africa', 'تمويل في إفريقيا', 'Afrika’da yatırım'],
@@ -109,6 +112,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'fwa-tunisie-orange-depasse-tunisie-telecom-456-000-abonnements': { t: 'diag',
+    photo: 'f:5g-snap-cubes-near-wireless-router_23-2148295868',
+    stats: [['456 224', 'box 5G · oct. 2026'], ['+183 %', 'en un an'], ['Orange 2e', 'devant Tunisie Telecom']], source: 'Tunisie · données INT' },
   'greenwheels-12-millions-motos-electriques-kenya-ghana': { t: 'card',
     bg: 'f:high-angle-shot-buildings-cloudy-sky-captured-kenya-nairobi-samburu_181624-8111',
     portrait: 'f:motorcyclist-scooter-driving-open-road-scooter-with-storage-box-highway_169016-72183', stamp: ['12 M$', 'PRÊT'],
