@@ -196,3 +196,27 @@
   var go=function(){var s=document.createElement('script');s.src=window.POVI_BASE+'assets/povi.js';s.defer=true;document.body.appendChild(s);};
   if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);
 })();
+
+/* v15 — Tech du jour: a ticker headline opens its short story in a dialog (flash.html#id when dialogs are not supported) */
+(function(){
+  var dlg=document.getElementById('flash-dialog');
+  if(!dlg||typeof dlg.showModal!=='function')return;
+  var items=[].slice.call(dlg.querySelectorAll('[data-flash-item]'));
+  var open=function(id){
+    var found=false;
+    items.forEach(function(el){var on=el.getAttribute('data-flash-item')===id;el.hidden=!on;if(on)found=true;});
+    if(!found)return false;
+    dlg.setAttribute('dir',document.documentElement.dir||'ltr');
+    dlg.showModal();
+    var t=dlg.querySelector('[data-flash-item="'+id+'"] .fd-title');
+    if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true});}
+    return true;
+  };
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-flash]');
+    if(a&&open(a.getAttribute('data-flash')))e.preventDefault();
+  });
+  dlg.addEventListener('click',function(e){
+    if(e.target===dlg||(e.target.closest&&e.target.closest('[data-flash-close]')))dlg.close();
+  });
+})();

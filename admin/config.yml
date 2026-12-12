@@ -147,6 +147,87 @@ collections:
           - {label: "Özet", name: summary, widget: text, required: false}
           - {label: "Metin", name: body, widget: markdown, required: false}
 
+  # ------------------------------------------------------------------ TECH DU JOUR (bandeau défilant)
+  - name: flash
+    editor:
+      preview: false
+    label: Tech du jour
+    label_singular: Journée
+    description: "Nouvelles tech courtes du monde entier, une fiche par jour. La journée la plus récente remplit le bandeau défilant de l’accueil ; chaque titre s’ouvre en fenêtre avec son texte et sa source. Page : flash.html (7 derniers jours)."
+    folder: content/flash
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{date}}"
+    identifier_field: date
+    summary: "{{date}}"
+    sortable_fields: [date]
+    fields:
+      - {label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, default: "{{now}}"}
+      - label: Statut
+        name: status
+        widget: select
+        default: published
+        options:
+          - {label: "Publié", value: published}
+          - {label: "Brouillon (caché)", value: draft}
+      - label: Nouvelles
+        name: items
+        widget: list
+        summary: "{{fields.title}}"
+        fields:
+          - {label: "Identifiant (court, sans espaces)", name: id, widget: string}
+          - label: Région
+            name: region
+            widget: select
+            default: world
+            options:
+              - {label: Monde, value: world}
+              - {label: Afrique, value: africa}
+              - {label: MENA, value: mena}
+              - {label: Tunisie, value: tunisia}
+              - {label: Türkiye, value: turkiye}
+              - {label: Europe, value: europe}
+              - {label: Amériques, value: americas}
+              - {label: Asie, value: asia}
+          - label: Verticale
+            name: vertical
+            widget: select
+            default: other
+            options:
+              - {label: "AI & DeepTech", value: ai}
+              - {label: Fintech, value: fintech}
+              - {label: GreenTech, value: green}
+              - {label: "Mobilité intelligente", value: mobility}
+              - {label: "Auto / New Tech", value: auto}
+              - {label: "Télécoms & Connectivité", value: telecom}
+              - {label: "Smart Devices", value: devices}
+              - {label: "Türkiye ↔ Afrique", value: corridor}
+              - {label: Tech, value: other}
+          - {label: "Titre (français)", name: title, widget: string}
+          - {label: "Texte court (français, 2 à 3 phrases)", name: summary, widget: text}
+          - {label: "Nom de la source", name: source_name, widget: string}
+          - {label: "Lien de la source", name: source_url, widget: string}
+          - label: "العربية"
+            name: ar
+            widget: object
+            fields:
+              - {label: "العنوان", name: title, widget: string}
+              - {label: "النص القصير", name: summary, widget: text}
+          - label: English
+            name: en
+            widget: object
+            fields:
+              - {label: Title, name: title, widget: string}
+              - {label: "Short text", name: summary, widget: text}
+          - label: Türkçe
+            name: tr
+            widget: object
+            fields:
+              - {label: Başlık, name: title, widget: string}
+              - {label: "Kısa metin", name: summary, widget: text}
+
   # ------------------------------------------------------------------ EPISODES
   - name: episodes
     editor:

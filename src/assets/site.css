@@ -271,6 +271,38 @@ html[dir="rtl"] .ticker-run{animation-name:pt-ticker-rtl}
 .top-slider+.proof{margin-top:-34px}
 @media(max-width:760px){.ticker .wrap{height:46px;gap:10px}.ticker-label{font-size:10px;padding:5px 10px}.ticker+.top-slider{padding:24px 0 54px}}
 
+/* v15: Tech du jour — daily world tech news in the ticker, a dialog per story, flash.html */
+.ticker.is-flash .ticker-run{animation-duration:150s}
+a.ticker-label{text-decoration:none}
+a.ticker-label:hover,a.ticker-label:focus-visible{background:#fff}
+.ticker+.flash-dialog+.top-slider{padding:36px 0 66px}
+@media(max-width:760px){.ticker+.flash-dialog+.top-slider{padding:24px 0 54px}}
+.flash-dialog{border:0;padding:0;border-radius:20px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);background:#fff;color:var(--night);box-shadow:0 30px 80px rgba(7,13,29,.45)}
+.flash-dialog::backdrop{background:rgba(7,13,29,.62);backdrop-filter:blur(3px)}
+.flash-dialog[open]{animation:pt-fd-in .22s ease-out}
+@keyframes pt-fd-in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.fd-inner{position:relative;padding:28px 28px 24px;border-top:4px solid var(--lime)}
+.fd-close{position:absolute;inset-inline-end:12px;top:10px;width:38px;height:38px;border:0;border-radius:50%;background:#eef2f7;color:var(--night);font-size:24px;line-height:1;cursor:pointer}
+.fd-close:hover,.fd-close:focus-visible{background:var(--night);color:var(--lime)}
+.fd-title{font-size:clamp(20px,4.6vw,25px);line-height:1.3;margin:12px 0 12px;padding-inline-end:36px;outline:none}
+.flash-text{font-size:16px;line-height:1.75;margin:0 0 14px;color:#24314a}
+.flash-source{font-size:13px;color:var(--muted);margin:0}
+.flash-source a{color:var(--teal-ink);font-weight:750}
+.fd-all{display:inline-block;margin-top:18px;font-size:13px;font-weight:850;color:var(--teal-ink);text-decoration:none}
+.fd-all:hover{text-decoration:underline}
+.flash-dialog .news-meta,.flash-item .news-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.pill.flash-region{background:var(--night);color:var(--lime)}
+.flash-day+.flash-day{margin-top:44px}
+.flash-date{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-ink);margin:0 0 16px}
+html[dir="rtl"] .flash-date{letter-spacing:normal}
+.flash-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.flash-item{background:#fff;border:1px solid var(--line);border-top:3px solid var(--acc,var(--lime));border-radius:16px;padding:20px;scroll-margin-top:110px}
+.flash-item h3{font-size:18px;line-height:1.4;margin:12px 0 10px}
+.flash-item .flash-text{font-size:15px}
+.flash-dialog .flash-item{border:0;border-radius:0;padding:0;background:none;scroll-margin-top:0}
+.flash-item:target{box-shadow:0 0 0 3px var(--lime),0 18px 40px rgba(21,75,111,.14)}
+@media(prefers-reduced-motion:reduce){.flash-dialog[open]{animation:none}}
+
 /* hero map: moving routes, pulsing Tunis */
 .route{animation:pt-dash 7s linear infinite}
 @keyframes pt-dash{to{stroke-dashoffset:-90}}

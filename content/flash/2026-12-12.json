@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-12",
+  "status": "published",
+  "items": [
+    {
+      "id": "anthropic-releve-risque-ia",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Anthropic relève son évaluation du risque « catastrophique » de l’IA",
+      "summary": "Le créateur de Claude estime que le risque de désalignement de l’IA est passé de « très faible » à « faible » depuis août. Il s’appuie sur les capacités de ses derniers modèles internes, encore non publiés. Le risque lié à une recherche en IA automatisée est désormais classé « incertain ».",
+      "source_name": "Al Jazeera",
+      "source_url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment",
+      "en": {
+        "title": "Anthropic raises its assessment of “catastrophic” AI risk",
+        "summary": "The maker of Claude now rates the risk of AI misalignment as “low”, up from “very low” in August. It bases this on the capabilities of its latest internal models, which are not yet public. The risk from automated AI research is now classed as “uncertain”."
+      },
+      "ar": {
+        "title": "Anthropic ترفع تقييمها لخطر الذكاء الاصطناعي «الكارثي»",
+        "summary": "رفعت الشركة المطوّرة لـClaude تقييمها لخطر انحراف الذكاء الاصطناعي عن أهداف البشر من «منخفض جدًا» إلى «منخفض» منذ أوت. وتستند في ذلك إلى قدرات نماذجها الداخلية الأخيرة التي لم تُنشر بعد. أما خطر البحث الآلي في الذكاء الاصطناعي فصار مصنّفًا «غير مؤكد»."
+      },
+      "tr": {
+        "title": "Anthropic, yapay zekânın “felaket” riskine ilişkin değerlendirmesini yükseltti",
+        "summary": "Claude’un geliştiricisi, yapay zekânın insan hedeflerinden sapma riskini ağustostaki “çok düşük” seviyesinden “düşük” seviyesine çıkardı. Şirket bu kararı henüz yayımlanmamış son iç modellerinin yeteneklerine dayandırıyor. Otomatik yapay zekâ araştırmasından kaynaklanan risk ise artık “belirsiz” olarak sınıflandırılıyor."
+      }
+    },
+    {
+      "id": "cyberattaques-ia-chomage-etats-unis",
+      "region": "world",
+      "vertical": "other",
+      "title": "États-Unis : des cyberattaques assistées par l’IA visent l’assurance chômage de 17 États",
+      "summary": "Au moins 17 États américains ont vu leurs systèmes d’assurance chômage attaqués depuis le 4 décembre. Plusieurs portails, dont ceux du Maryland, du Texas et du New Jersey, ont été mis hors ligne pour protéger les données des usagers. Le ministère américain du Travail a ouvert une enquête pénale.",
+      "source_name": "The Daily Record",
+      "source_url": "https://thedailyrecord.com/2026/12/10/maryland-states-cyberattacks-unemployment-sites/",
+      "en": {
+        "title": "US: AI-assisted cyberattacks hit unemployment systems in 17 states",
+        "summary": "At least 17 US states have had their unemployment insurance systems attacked since 4 December. Several portals, including those of Maryland, Texas and New Jersey, were taken offline to protect users’ data. The US Department of Labor has opened a criminal investigation."
+      },
+      "ar": {
+        "title": "الولايات المتحدة: هجمات إلكترونية مدعومة بالذكاء الاصطناعي تضرب أنظمة التأمين على البطالة في 17 ولاية",
+        "summary": "تعرّضت أنظمة التأمين على البطالة في 17 ولاية أمريكية على الأقل لهجمات منذ 4 ديسمبر. وأُوقفت عدة بوابات، منها بوابات ماريلاند وتكساس ونيوجيرسي، لحماية بيانات المستخدمين. وفتحت وزارة العمل الأمريكية تحقيقًا جنائيًا."
+      },
+      "tr": {
+        "title": "ABD: Yapay zekâ destekli siber saldırılar 17 eyaletin işsizlik sigortası sistemlerini vurdu",
+        "summary": "En az 17 ABD eyaletinin işsizlik sigortası sistemi 4 Aralık’tan bu yana saldırıya uğradı. Maryland, Teksas ve New Jersey dahil birçok portal, kullanıcı verilerini korumak için kapatıldı. ABD Çalışma Bakanlığı cezai soruşturma başlattı."
+      }
+    },
+    {
+      "id": "mena-financement-startups-novembre",
+      "region": "mena",
+      "vertical": "fintech",
+      "title": "MENA : les startups lèvent 681,1 millions de dollars en novembre, la fintech en tête",
+      "summary": "Le financement des startups du Moyen-Orient et d’Afrique du Nord est reparti à la hausse en novembre. La fintech a capté 474,5 millions de dollars, répartis sur 11 startups. Les Émirats arabes unis suivent avec 110,8 millions, et l’Égypte revient à la troisième place avec 25,7 millions.",
+      "source_name": "Arab News",
+      "source_url": "https://www.arabnews.com/startups/startup-wrap-fintech-leads-regional-funding-as-startups-look-to-new-markets-3016010",
+      "en": {
+        "title": "MENA startups raise $681.1 million in November, led by fintech",
+        "summary": "Startup funding in the Middle East and North Africa rebounded in November. Fintech took $474.5 million across 11 startups. The UAE followed with $110.8 million, and Egypt returned to third place with $25.7 million."
+      },
+      "ar": {
+        "title": "الشرق الأوسط وشمال إفريقيا: الشركات الناشئة تجمع 681.1 مليون دولار في نوفمبر والتكنولوجيا المالية في الصدارة",
+        "summary": "عاد تمويل الشركات الناشئة في الشرق الأوسط وشمال إفريقيا إلى الارتفاع في نوفمبر. واستحوذت التكنولوجيا المالية على 474.5 مليون دولار موزّعة على 11 شركة. وتلتها الإمارات بـ110.8 مليون دولار، فيما عادت مصر إلى المركز الثالث بـ25.7 مليون دولار."
+      },
+      "tr": {
+        "title": "MENA girişimleri kasımda 681,1 milyon dolar topladı, fintek ilk sırada",
+        "summary": "Orta Doğu ve Kuzey Afrika’da girişim yatırımları kasımda yeniden yükseldi. Fintek, 11 girişimde 474,5 milyon dolar aldı. BAE 110,8 milyon dolarla ikinci sırada yer alırken Mısır 25,7 milyon dolarla yeniden üçüncü sıraya yükseldi."
+      }
+    },
+    {
+      "id": "afrique-startups-3-28-milliards",
+      "region": "africa",
+      "vertical": "other",
+      "title": "Afrique : 3,28 milliards de dollars levés par les startups en onze mois",
+      "summary": "Les startups africaines ont levé 3,28 milliards de dollars de janvier à novembre 2026, selon TechCabal Insights, sur 539 opérations. Parmi les levées récentes, la startup marocaine Journify a bouclé une série A de 12 millions de dollars.",
+      "source_name": "PM News (TechCabal Insights)",
+      "source_url": "https://pmnewsnigeria.com/2026/12/10/african-startups-raise-3-28bn-in-11-months-nigeria-leads-with-877m/",
+      "en": {
+        "title": "Africa: startups raised $3.28 billion in eleven months",
+        "summary": "African startups raised $3.28 billion from January to November 2026 across 539 deals, according to TechCabal Insights. Among recent rounds, Moroccan startup Journify closed a $12 million Series A."
+      },
+      "ar": {
+        "title": "إفريقيا: الشركات الناشئة تجمع 3.28 مليار دولار في أحد عشر شهرًا",
+        "summary": "جمعت الشركات الناشئة الإفريقية 3.28 مليار دولار من جانفي إلى نوفمبر 2026 عبر 539 صفقة، حسب TechCabal Insights. ومن أحدث الجولات، أغلقت الشركة المغربية الناشئة Journify جولة تمويل أولى (Series A) بقيمة 12 مليون دولار."
+      },
+      "tr": {
+        "title": "Afrika: Girişimler on bir ayda 3,28 milyar dolar topladı",
+        "summary": "TechCabal Insights’a göre Afrikalı girişimler Ocak–Kasım 2026 döneminde 539 anlaşmayla 3,28 milyar dolar topladı. Son turlar arasında Faslı girişim Journify, 12 milyon dolarlık A serisi yatırım aldı."
+      }
+    },
+    {
+      "id": "kenya-startups-fermees",
+      "region": "africa",
+      "vertical": "other",
+      "title": "Kenya : 13 startups fermées en cinq ans après avoir levé 717 millions de dollars",
+      "summary": "Une analyse de Business Daily recense 13 startups kényanes fermées, liquidées ou placées sous administration en cinq ans. Ensemble, elles avaient levé 717 millions de dollars. Un rappel des limites du boom de financement de 2021-2022 sur le continent.",
+      "source_name": "Wisevoter (Business Daily, BBC)",
+      "source_url": "https://wisevoter.com/world/2026/12/11/african-startups-shut-down-after-funding-boom",
+      "en": {
+        "title": "Kenya: 13 startups closed in five years after raising $717 million",
+        "summary": "A Business Daily analysis counts 13 Kenyan startups that closed, were wound up or entered administration in five years. Together they had raised $717 million. It is a reminder of the limits of the continent’s 2021–2022 funding boom."
+      },
+      "ar": {
+        "title": "كينيا: إغلاق 13 شركة ناشئة في خمس سنوات بعد أن جمعت 717 مليون دولار",
+        "summary": "رصد تحليل لصحيفة Business Daily إغلاق 13 شركة ناشئة كينية أو تصفيتها أو وضعها تحت الإدارة القضائية في خمس سنوات. وكانت هذه الشركات قد جمعت معًا 717 مليون دولار. وهو تذكير بحدود طفرة التمويل التي عرفتها القارة في 2021-2022."
+      },
+      "tr": {
+        "title": "Kenya: 717 milyon dolar toplayan 13 girişim beş yılda kapandı",
+        "summary": "Business Daily’nin analizine göre beş yılda 13 Kenyalı girişim kapandı, tasfiye edildi ya da kayyuma devredildi. Bu girişimler toplam 717 milyon dolar toplamıştı. Bu tablo, kıtanın 2021–2022 yatırım patlamasının sınırlarını hatırlatıyor."
+      }
+    },
+    {
+      "id": "midjourney-v9",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Midjourney lance V9, avec aperçu en direct et agrandissement en 4K",
+      "summary": "Le générateur d’images Midjourney a présenté la version 9 de son modèle. Elle affiche un aperçu de l’image pendant sa création et permet de l’agrandir jusqu’en 4K.",
+      "source_name": "The Neuron",
+      "source_url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-11-2026/",
+      "en": {
+        "title": "Midjourney launches V9 with live previews and 4K upscaling",
+        "summary": "Image generator Midjourney has introduced version 9 of its model. It shows a preview of the image while it is being made and can upscale it to 4K."
+      },
+      "ar": {
+        "title": "Midjourney تطلق V9 مع معاينة مباشرة وتكبير بدقة 4K",
+        "summary": "قدّمت منصة توليد الصور Midjourney الإصدار التاسع من نموذجها. ويعرض الإصدار الجديد معاينة للصورة أثناء إنشائها، ويتيح تكبيرها حتى دقة 4K."
+      },
+      "tr": {
+        "title": "Midjourney, canlı önizleme ve 4K büyütme sunan V9’u tanıttı",
+        "summary": "Görsel üretim aracı Midjourney, modelinin 9. sürümünü tanıttı. Yeni sürüm, görsel oluşturulurken önizleme gösteriyor ve görseli 4K’ya kadar büyütebiliyor."
+      }
+    },
+    {
+      "id": "radiologues-ia-tumeurs-cerveau",
+      "region": "europe",
+      "vertical": "ai",
+      "title": "Santé : radiologues et IA font mieux ensemble sur les tumeurs du cerveau",
+      "summary": "Une étude menée par l’University College London a comparé 11 radiologues travaillant avec et sans IA sur 564 IRM de tumeurs cérébrales. Les meilleurs résultats ont été obtenus quand les médecins et l’IA travaillaient ensemble.",
+      "source_name": "The Neuron",
+      "source_url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-11-2026/",
+      "en": {
+        "title": "Health: radiologists and AI do better together on brain tumours",
+        "summary": "A study led by University College London tested 11 radiologists with and without AI on 564 brain tumour MRI scans. The best results came when doctors and AI worked together."
+      },
+      "ar": {
+        "title": "الصحة: أطباء الأشعة والذكاء الاصطناعي أفضل معًا في تشخيص أورام الدماغ",
+        "summary": "قارنت دراسة قادتها جامعة University College London عمل 11 طبيب أشعة مع الذكاء الاصطناعي ومن دونه على 564 صورة رنين مغناطيسي لأورام الدماغ. وتحققت أفضل النتائج عندما عمل الأطباء والذكاء الاصطناعي معًا."
+      },
+      "tr": {
+        "title": "Sağlık: Radyologlar ve yapay zekâ beyin tümörlerinde birlikte daha başarılı",
+        "summary": "University College London öncülüğündeki bir çalışma, 11 radyoloğu 564 beyin tümörü MR görüntüsü üzerinde yapay zekâyla ve yapay zekâ olmadan test etti. En iyi sonuçlar, doktorlar ve yapay zekâ birlikte çalıştığında elde edildi."
+      }
+    }
+  ]
+}

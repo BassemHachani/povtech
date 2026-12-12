@@ -47,7 +47,17 @@ const site = readJSON(`${C}/settings/site.json`);
 const menu = readJSON(`${C}/settings/menu.json`).items || [];
 const articles = listJSON(`${C}/articles`).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 const episodes = listJSON(`${C}/episodes`).filter(e => e.status !== 'draft').sort((a, b) => String(b.date).localeCompare(String(a.date)));
-const RESERVED = new Set(['index', 'greentech', 'corridor', 'media', 'studio', 'gallery', 'actualites', 'episodes', 'mentions-legales', 'merci', 'admin', 'articles', 'assets']);
+// Daily tech news for the home ticker and flash.html: content/flash/<YYYY-MM-DD>.json, newest first
+const flashDays = listJSON(`${C}/flash`).filter(d => d.status !== 'draft' && Array.isArray(d.items) && d.items.length)
+  .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const FLASH_REGIONS = {
+  world: t3('Monde', 'World', 'العالم', 'Dünya'), africa: t3('Afrique', 'Africa', 'إفريقيا', 'Afrika'),
+  mena: t3('MENA', 'MENA', 'الشرق الأوسط وشمال إفريقيا', 'MENA'), tunisia: t3('Tunisie', 'Tunisia', 'تونس', 'Tunus'),
+  turkiye: t3('Türkiye', 'Türkiye', 'تركيا', 'Türkiye'), europe: t3('Europe', 'Europe', 'أوروبا', 'Avrupa'),
+  americas: t3('Amériques', 'Americas', 'الأمريكتان', 'Amerika'), asia: t3('Asie', 'Asia', 'آسيا', 'Asya'),
+};
+const flashId = (d, it) => `f-${d.date}-${it.id}`;
+const RESERVED = new Set(['index', 'flash', 'greentech', 'corridor', 'media', 'studio', 'gallery', 'actualites', 'episodes', 'mentions-legales', 'merci', 'admin', 'articles', 'assets']);
 const pages = listJSON(`${C}/pages`).filter(p => p.status !== 'draft').map(p => ({ ...p, file: (RESERVED.has(p.slug) ? p.slug + '-page' : p.slug) + '.html' }));
 const pageFileBySlug = Object.fromEntries(pages.map(p => [p.slug, p.file]));
 
@@ -195,6 +205,20 @@ const whatsappHTML = () => `<a class="whatsapp" href="https://wa.me/${esc(site.w
 const IDENTITY = '';
 
 const LANG_SWITCH = `<div class="lang" role="group" aria-label="Choisir la langue" data-fr-label="Choisir la langue" data-en-label="Choose language" data-ar-label="اختر اللغة" dir="ltr"><button type="button" class="active" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button><button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-set-lang="ar" lang="ar" aria-label="العربية" aria-pressed="false">العربية</button></div>`;
+
+/** One flash news item: region, title, short text, source link. */
+function flashStory(d, it, tag = 'article', attrs = '', inDialog = false) {
+  const region = FLASH_REGIONS[it.region] || FLASH_REGIONS.world;
+  const v = VERTICALS[it.vertical];
+  let host = '';
+  try { host = new URL(it.source_url).hostname.replace(/^www\./, ''); } catch { host = ''; }
+  return `<${tag} class="flash-item"${inDialog ? '' : ` id="${flashId(d, it)}"`}${attrs}>
+          <div class="news-meta">${T('span', region, 'class="pill flash-region"')}${v && it.vertical !== 'other' ? T('span', v, `class="pill" data-v="${esc(it.vertical)}"`) : ''}${T('span', fmtDate(d.date))}</div>
+          ${T(inDialog ? 'h2' : 'h3', tri(it, 'title'), inDialog ? 'class="fd-title"' : '')}
+          ${T('p', tri(it, 'summary'), 'class="flash-text"')}
+          ${it.source_url ? `<p class="flash-source">${T('span', t3('Source :', 'Source:', 'المصدر:', 'Kaynak:'))} <a href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(it.source_name || host)} ↗</a></p>` : ''}
+        </${tag}>`;
+}
 
 function layout({ file, base = '', title, desc, body, image, noindex = false, script = '', head = '' }) {
   const url = `${SITE_URL}/${file === 'index.html' ? '' : file}`;
@@ -463,13 +487,26 @@ const shownArticles = published.concat(upcoming);
       </div>
       ${slides.length > 1 ? `<div class="ts-dots">${slides.map((a, i) => `<button type="button" class="ts-dot${i === 0 ? ' is-active' : ''}" aria-label="${i + 1} / ${slides.length}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : ''}
     </div></section>` : '';
-  // headline ticker: the latest titles, scrolling (the list is doubled for a seamless loop)
-  const tick = published.slice(0, 8);
-  const tickItems = hidden => tick.map(a => `<a href="articles/${a.slug}.html"${hidden ? ' tabindex="-1"' : ''}>${T('span', tri(a, 'title'))}</a>`).join('');
-  const tickerHTML = tick.length ? `<section class="ticker" aria-label="Dernières infos" data-fr-label="Dernières infos" data-en-label="Latest headlines" data-ar-label="آخر الأخبار" data-tr-label="Son haberler"><div class="wrap">
-      ${T('span', t3('Dernières infos', 'Latest', 'آخر الأخبار', 'Son haberler'), 'class="ticker-label"')}
+  // headline ticker, scrolling (the list is doubled for a seamless loop).
+  // With daily flash news: each headline opens its short story in a dialog (flash.html#id without JavaScript).
+  // Without any: the latest article titles, as before.
+  const fDay = flashDays[0];
+  const fItems = fDay ? fDay.items.slice(0, 12) : [];
+  const tick = fItems.length ? [] : published.slice(0, 8);
+  const tickItems = hidden => fItems.length
+    ? fItems.map(it => `<a href="flash.html#${flashId(fDay, it)}" data-flash="${flashId(fDay, it)}"${hidden ? ' tabindex="-1"' : ''}>${T('span', tri(it, 'title'))}</a>`).join('')
+    : tick.map(a => `<a href="articles/${a.slug}.html"${hidden ? ' tabindex="-1"' : ''}>${T('span', tri(a, 'title'))}</a>`).join('');
+  const flashDialog = fItems.length ? `<dialog class="flash-dialog" id="flash-dialog">
+      <div class="fd-inner">
+        <button type="button" class="fd-close" data-flash-close aria-label="Fermer" data-fr-label="Fermer" data-en-label="Close" data-ar-label="إغلاق" data-tr-label="Kapat">×</button>
+        ${fItems.map(it => flashStory(fDay, it, 'div', ` hidden data-flash-item="${flashId(fDay, it)}"`, true)).join('\n        ')}
+        ${T('a', t3('Toutes les infos du jour →', 'All of today’s news →', 'كل أخبار اليوم ←', 'Günün tüm haberleri →'), 'class="fd-all" href="flash.html"')}
+      </div>
+    </dialog>` : '';
+  const tickerHTML = (fItems.length || tick.length) ? `<section class="ticker${fItems.length ? ' is-flash' : ''}" aria-label="Dernières infos" data-fr-label="Dernières infos" data-en-label="Latest headlines" data-ar-label="آخر الأخبار" data-tr-label="Son haberler"><div class="wrap">
+      ${fItems.length ? T('a', t3('Tech du jour', 'Tech today', 'أخبار التكنولوجيا', 'Bugün teknoloji'), 'class="ticker-label" href="flash.html"') : T('span', t3('Dernières infos', 'Latest', 'آخر الأخبار', 'Son haberler'), 'class="ticker-label"')}
       <div class="ticker-track"><div class="ticker-run"><div class="ticker-set">${tickItems(false)}</div><div class="ticker-set" aria-hidden="true">${tickItems(true)}</div></div></div>
-    </div></section>` : '';
+    </div></section>${flashDialog}` : '';
   // دقيقة Tech: vertical videos, silent preview on hover / when on screen
   const reels = episodes.filter(e => e.video).slice(0, 8);
   const reelsHTML = reels.length ? `<section class="section reels-section" id="videos"><div class="wrap">
@@ -536,6 +573,25 @@ const newsBody = pageHero(t3('POV Tech / Actualités', 'POV Tech / News', 'POV T
     </div></section>`;
 write('actualites.html', layout({ file: 'actualites.html', title: t3('Actualités — POV Tech', 'News — POV Tech', 'الأخبار — POV Tech'), desc: t3('Actualités tech quotidiennes et enquêtes tech sur la Tunisie et l’Afrique.', 'Daily tech news and tech investigations on Tunisia and Africa.', 'أخبار تكنولوجية يومية وتحقيقات تكنولوجية عن تونس وإفريقيا.', 'Tunus ve Afrika üzerine günlük teknoloji haberleri ve teknoloji araştırmaları.'), body: newsBody, script: FILTER_JS + SECTIONS_JS }));
 
+// flash.html: daily world tech news in brief, the last 7 days (each item opens from the home ticker)
+{
+  const days = flashDays.slice(0, 7);
+  const n = days.reduce((k, d) => k + d.items.length, 0);
+  const flashBody = pageHero(t3('POV Tech / Tech du jour', 'POV Tech / Tech today', 'POV Tech / أخبار التكنولوجيا'),
+    t3('L’essentiel de la tech, chaque jour.', 'The tech essentials, every day.', 'أهم أخبار التكنولوجيا، كل يوم.', 'Her gün teknolojinin özü.'),
+    t3('Des nouvelles courtes, du monde entier, chacune avec sa source.', 'Short news from around the world, each with its source.', 'أخبار قصيرة من كل أنحاء العالم، مع مصدر كل خبر.', 'Dünyanın dört bir yanından, her biri kaynağıyla kısa haberler.'),
+    n ? t3(`${n} nouvelles · 7 derniers jours`, `${n} news items · last 7 days`, `${n} خبرًا · آخر 7 أيام`, `${n} haber · son 7 gün`) : t3('Bientôt', 'Coming soon', 'قريبًا', 'Yakında'))
+    + `
+    <section class="section flash-section"><div class="wrap">
+      ${days.length ? days.map(d => `<div class="flash-day">${T('h2', fmtDate(d.date), 'class="flash-date"')}
+        <div class="flash-list">
+        ${d.items.map(it => flashStory(d, it)).join('\n        ')}
+        </div></div>`).join('\n      ') : T('p', t3('Les premières nouvelles arrivent bientôt.', 'The first news items are coming soon.', 'الأخبار الأولى قريبًا.', 'İlk haberler yakında.'))}
+    </div></section>`;
+  write('flash.html', layout({ file: 'flash.html', title: t3('Tech du jour — POV Tech', 'Tech today — POV Tech', 'أخبار التكنولوجيا اليوم — POV Tech', 'Bugün teknoloji — POV Tech'),
+    desc: t3('Les nouvelles tech du jour, du monde entier, en bref et avec leur source.', 'Today’s tech news from around the world, in brief and with sources.', 'أخبار التكنولوجيا اليوم من كل أنحاء العالم، باختصار ومع المصادر.', 'Dünyadan günün teknoloji haberleri, kısaca ve kaynaklarıyla.'), body: flashBody }));
+}
+
 // 3. episodes
 function episodeCard(e) {
   const show = SHOWS[e.show] || SHOWS.autre;
@@ -589,7 +645,7 @@ for (const p of pages) {
 }
 
 // 5. sitemap
-const urls = ['', 'partenaires.html', 'media.html', 'studio.html', 'actualites.html', 'episodes.html', 'gallery.html', 'mentions-legales.html']
+const urls = ['', 'partenaires.html', 'media.html', 'studio.html', 'actualites.html', 'flash.html', 'episodes.html', 'gallery.html', 'mentions-legales.html']
   .concat(published.map(a => `articles/${a.slug}.html`), pages.map(p => p.file));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE_URL}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 

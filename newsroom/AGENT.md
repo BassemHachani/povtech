@@ -16,6 +16,19 @@ Chaque matin de semaine, il :
 Bassem relit, corrige et publie l'article dans le CMS (Statut → « Publié »).
 L'agent ne publie aucun article et n'envoie aucun e-mail.
 
+### Tech du jour : le bandeau défilant de l'accueil (décision de Bassem, 12 décembre 2026)
+
+Chaque jour, week-end compris, la tâche programmée « POV Tech – Tech du jour » remplit le bandeau défilant de l'accueil avec les nouvelles tech du jour, dans le monde entier. L'agent du matin ne refait pas ce fichier s'il existe déjà ; s'il manque, il l'écrit avant le brief.
+C'est la seule chose que les agents publient eux-mêmes : le fichier est écrit avec `"status": "published"` et part en ligne au commit.
+
+- Fichier : `content/flash/<AAAA-MM-JJ>.json` (date du jour), sur le modèle de `content/flash/2026-12-12.json`. Ne jamais modifier les fichiers des jours précédents.
+- **7 à 12 nouvelles** des dernières 24 à 48 heures, en mélangeant les régions : monde (IA, grandes entreprises tech, cybersécurité, semi-conducteurs, télécoms), Afrique, MENA, Tunisie quand il y en a, Türkiye. Au moins 2 nouvelles d'Afrique ou du Maghreb.
+- Pour chaque nouvelle : `id` (court, en minuscules, avec des tirets), `region` (`world`, `africa`, `mena`, `tunisia`, `turkiye`, `europe`, `americas`, `asia`), `vertical` (mêmes valeurs que les articles), `title` + `summary` en français, `ar`, `en` et `tr` avec `title` et `summary`, `source_name`, `source_url`.
+- `summary` : **2 à 3 phrases**, ce qui s'est passé, le chiffre clé, pourquoi ça compte. Écrit avec ses propres mots, sans citation.
+- Les mêmes règles d'écriture s'appliquent : rien d'inventé, chaque chiffre vient de la source liée, la source est un média ou un document qui a publié l'information (ouvrir la page, ne pas se fier à un extrait de recherche), pas d'agrégateur quand l'original est trouvable, pas de rumeur ni d'annonce non confirmée.
+- Pas de doublon avec les nouvelles des 3 jours précédents (`content/flash/`).
+- Commit séparé : `Tech du jour : <AAAA-MM-JJ>`.
+
 ### Facebook après publication (décision de Bassem, 8 décembre 2026)
 
 Une fois que Bassem a publié un brouillon du jour, l'agent **poste sur la page Facebook POV** (via Metricool, marque « POV ») les deux textes Facebook préparés dans le brief : le français, puis l'arabe cinq minutes plus tard, sans les modifier.
