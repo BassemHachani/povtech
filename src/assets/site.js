@@ -38,7 +38,7 @@
         }
       }
       buttons.forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.setLang)));
-      let initial='fr';
+      let initial='ar'; // Arabic is the site's main language (decision of 11 December 2026)
       try{const saved=localStorage.getItem('povtech-language');if(languages.includes(saved))initial=saved}catch{}
       // ?lang=en|ar|tr in the address (used by search engines and shared links) wins over the saved choice
       const asked=new URLSearchParams(location.search).get('lang');if(languages.includes(asked))initial=asked;

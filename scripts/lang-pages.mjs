@@ -1,5 +1,6 @@
 // Run last (npm run build). Two jobs on the built site in _site/:
-// 1. One address per language for every article: articles/<slug>.html (FR), <slug>-en.html, <slug>-ar.html, <slug>-tr.html.
+// 1. One address per language for every article: <slug>-ar.html, <slug>-fr.html, <slug>-en.html, <slug>-tr.html.
+//    articles/<slug>.html opens in the reader's saved language, Arabic by default (decision of 11 December 2026).
 //    Each copy opens in its language and carries its own preview (title, summary, cover) for Facebook, WhatsApp
 //    and LinkedIn, which read the page without running its JavaScript. Share buttons and the address bar follow
 //    the language the reader picks, so a reader in Arabic shares the Arabic page.
@@ -9,6 +10,7 @@ import path from 'node:path';
 
 const OUT = process.argv[2] || '_site';
 const OTHER = ['en', 'ar', 'tr'];
+const COPIES = ['fr', ...OTHER]; // French gets its own address too, since the plain address opens in Arabic
 const LOCALE = { fr: 'fr_FR', en: 'en_US', ar: 'ar_AR', tr: 'tr_TR' };
 const unesc = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const attr = (tag, lang) => { const m = tag.match(new RegExp(`data-${lang}="([^"]*)"`)); return m ? m[1] : null; };
@@ -16,7 +18,7 @@ const metaContent = (s, re, value) => s.replace(re, m => m.replace(/content="[^"
 
 // ---------------------------------------------------------------- 1. language pages for articles
 const dir = path.join(OUT, 'articles');
-const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html') && !/-(en|ar|tr)\.html$/.test(f)) : [];
+const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html') && !/-(fr|en|ar|tr)\.html$/.test(f)) : [];
 let made = 0;
 for (const f of files) {
   const slug = f.replace(/\.html$/, '');
@@ -24,18 +26,19 @@ for (const f of files) {
   const canon = fr.match(/<link rel="canonical" href="([^"]+)">/);
   if (!canon) continue;
   const frUrl = canon[1];
-  const urlOf = l => (l === 'fr' ? frUrl : frUrl.replace(/\.html$/, `-${l}.html`));
-  const fileOf = l => (l === 'fr' ? `${slug}.html` : `${slug}-${l}.html`);
-  // hreflang: point to the language pages instead of ?lang=
+  const urlOf = l => frUrl.replace(/\.html$/, `-${l}.html`);
+  const fileOf = l => `${slug}-${l}.html`;
+  // hreflang: point to the language pages instead of ?lang=; the plain address stays x-default
   for (const l of OTHER) fr = fr.split(`href="${frUrl}?lang=${l}"`).join(`href="${urlOf(l)}"`);
+  fr = fr.replace(`hreflang="fr" href="${frUrl}"`, `hreflang="fr" href="${urlOf('fr')}"`);
   // tell site.js where each language lives (share buttons, address bar)
-  fr = fr.replace(/<html lang="fr" dir="ltr">/, `<html lang="fr" dir="ltr" data-lang-pages='${JSON.stringify(Object.fromEntries(['fr', ...OTHER].map(l => [l, fileOf(l)])))}'>`);
+  fr = fr.replace(/<html lang="fr" dir="ltr">/, `<html lang="fr" dir="ltr" data-lang-pages='${JSON.stringify(Object.fromEntries(COPIES.map(l => [l, fileOf(l)])))}'>`);
   fs.writeFileSync(path.join(dir, f), fr);
 
   const titleTag = fr.match(/<title [^>]*>/)?.[0] || '';
   const descTag = fr.match(/<meta name="description"[^>]*>/)?.[0] || '';
   const ogImage = fr.match(/<meta property="og:image" content="([^"]+)">/)?.[1] || '';
-  for (const l of OTHER) {
+  for (const l of COPIES) {
     const title = attr(titleTag, l), desc = attr(descTag, l);
     let s = fr.replace(/<html lang="fr" dir="ltr"/, `<html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}" data-page-lang="${l}"`);
     if (title != null) {
@@ -61,7 +64,7 @@ for (const f of files) {
 const sm = path.join(OUT, 'sitemap.xml');
 if (fs.existsSync(sm)) {
   let x = fs.readFileSync(sm, 'utf8');
-  x = x.replace(/  <url><loc>([^<]*\/articles\/[^<]+)\.html<\/loc><\/url>\n/g, (m, u) => m + OTHER.map(l => `  <url><loc>${u}-${l}.html</loc></url>\n`).join(''));
+  x = x.replace(/  <url><loc>([^<]*\/articles\/[^<]+)\.html<\/loc><\/url>\n/g, (m, u) => m + COPIES.map(l => `  <url><loc>${u}-${l}.html</loc></url>\n`).join(''));
   fs.writeFileSync(sm, x);
 }
 
@@ -89,4 +92,4 @@ for (const file of walk(OUT)) {
   fs.writeFileSync(file, s);
   marked++;
 }
-console.log(`Language pages: ${made} article copies (${files.length} articles × ${OTHER.length}). Beta marker: ${marked} pages.`);
+console.log(`Language pages: ${made} article copies (${files.length} articles × ${COPIES.length}). Beta marker: ${marked} pages.`);

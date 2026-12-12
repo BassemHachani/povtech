@@ -875,6 +875,13 @@ ${newsletterHTML('')}`;
       return `data-en${suf}="${en}"${ar} data-tr${suf}="${tr ?? en}"`;
     });
     if (!s.includes('data-set-lang="tr"')) s = s.replace(/(<button type="button" data-set-lang="ar"[^>]*>[^<]*<\/button>)/g, TR_BTN + '$1');
+    // language switch in the site's order: Arabic, French, English, Turkish (decision of 11 December 2026)
+    s = s.replace(/(<div class="lang"[^>]*>)((?:<button type="button"[^>]*data-set-lang="[a-z]+"[^>]*>[^<]*<\/button>)+)(<\/div>)/g, (m, open, btns, close) => {
+      const by = Object.fromEntries([...btns.matchAll(/<button type="button"[^>]*data-set-lang="([a-z]+)"[^>]*>[^<]*<\/button>/g)].map(b => [b[1], b[0]]));
+      // Arabic is shown active until site.js applies the reader's saved choice
+      const mark = (b, on) => b.replace(/ class="active"/, '').replace(/aria-pressed="(true|false)"/, `aria-pressed="${on}"`).replace('<button type="button"', on ? '<button type="button" class="active"' : '<button type="button"');
+      return open + ['ar', 'fr', 'en', 'tr'].filter(l => by[l]).map(l => mark(by[l], l === 'ar')).join('') + close;
+    });
     fs.writeFileSync(f, s);
   }
   if (missing.size) console.log(`Turkish: ${missing.size} strings fall back to English:`, [...missing].slice(0, 8).join(' | '));
