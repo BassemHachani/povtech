@@ -246,6 +246,62 @@
   if(!art)setTimeout(check,20500);
 })();
 
+/* v17 — interactive Africa map (home): hover or tap a country, see its name and the POV Tech stories about it */
+(function(){
+  var svg=document.querySelector('.map-svg');if(!svg||!svg.querySelector('[data-iso]'))return;
+  var art=svg.closest('.hero-art')||svg.parentNode,html=document.documentElement,data=null,loading=null,pinned=null;
+  var me=document.querySelector('script[src$="assets/site.js"]'),BASE=me?me.getAttribute('src').replace(/assets\/site\.js$/,''):'';
+  var TX={fr:{n0:'Pas encore d’article',n1:'1 article',nn:' articles',more:'Toutes les actualités →',hint:'Touchez un pays',close:'Fermer'},
+          en:{n0:'No story yet',n1:'1 story',nn:' stories',more:'All news →',hint:'Tap a country',close:'Close'},
+          ar:{n0:'لا مقالات بعد',n1:'مقال واحد',nn:' مقالات',more:'← كل الأخبار',hint:'المس أي بلد',close:'إغلاق'},
+          tr:{n0:'Henüz haber yok',n1:'1 haber',nn:' haber',more:'Tüm haberler →',hint:'Bir ülkeye dokunun',close:'Kapat'}};
+  var L=function(){return TX[html.lang]?html.lang:'fr'};
+  function load(){if(data)return Promise.resolve(data);if(!loading)loading=fetch(BASE+'assets/map-index.json').then(function(r){return r.json()}).then(function(d){data=d;mark();return d}).catch(function(){data={names:{},cov:{}};return data});return loading}
+  var tip=document.createElement('div');tip.className='map-tip';tip.hidden=true;tip.setAttribute('role','dialog');tip.setAttribute('aria-live','polite');document.body.appendChild(tip);
+  var hint=document.createElement('span');hint.className='map-hint';hint.setAttribute('aria-hidden','true');art.appendChild(hint);
+  function setHint(){hint.textContent=TX[L()].hint}setHint();
+  var countries=[].slice.call(svg.querySelectorAll('[data-iso]')).filter(function(p){return p.dataset.iso!=='EH'});
+  svg.setAttribute('role','group');
+  function name(iso){var n=data&&data.names[iso];return n?(n[L()]||n.fr):iso}
+  function mark(){countries.forEach(function(p){var c=data.cov[p.dataset.iso];p.classList.toggle('has-cov',!!c);
+    if(c){p.setAttribute('tabindex','0');p.setAttribute('role','button')}p.setAttribute('aria-label',name(p.dataset.iso)+(c?' — '+count(c.n):''))})}
+  function count(n){var t=TX[L()];return !n?t.n0:n===1?t.n1:n+t.nn}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function place(p,ev){
+    // fixed to the screen, so nothing in the hero can cover or cut it
+    var vw=innerWidth,vh=innerHeight,w=tip.offsetWidth,h=tip.offsetHeight,b=p.getBoundingClientRect(),x,y,left,top;
+    if(ev&&ev.clientX!=null&&ev.pointerType!=='touch'){x=ev.clientX;y=ev.clientY}else{x=b.left+b.width/2;y=b.top+b.height/2}
+    if(tip.classList.contains('is-full')){
+      if(vw<=680){tip.style.left='';tip.style.top='';return}
+      left=x+18+w<vw-8?x+18:x-18-w;top=Math.min(Math.max(8,y-h/2),vh-h-8)}
+    else{left=Math.min(Math.max(8,x-w/2),vw-w-8);top=y-h-16;if(top<8)top=y+20}
+    tip.style.left=Math.max(8,left)+'px';tip.style.top=top+'px'}
+  function render(p,full){var iso=p.dataset.iso,c=data.cov[iso],l=L(),h='<b class="mt-name">'+esc(name(iso))+'</b><span class="mt-count">'+count(c?c.n:0)+'</span>';
+    if(full&&c){h+='<ul>'+c.a.map(function(a){return '<li><a href="'+BASE+'articles/'+encodeURIComponent(a.s)+'.html">'+esc(a.t[l]||a.t.fr)+'</a></li>'}).join('')+'</ul>';
+      if(c.n>3)h+='<a class="mt-more" href="'+BASE+'actualites.html">'+TX[l].more+'</a>'}
+    if(full)h+='<button type="button" class="mt-close" aria-label="'+TX[l].close+'">×</button>';
+    tip.innerHTML=h;tip.classList.toggle('is-full',!!full)}
+  function show(p,ev,full){load().then(function(){countries.forEach(function(q){q.classList.toggle('is-on',q===p)});render(p,full);tip.hidden=false;place(p,ev);art.classList.add('map-used')})}
+  function hide(){if(pinned)return;tip.hidden=true;countries.forEach(function(q){q.classList.remove('is-on')})}
+  function unpin(){pinned=null;hide()}
+  countries.forEach(function(p){
+    p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!pinned)show(p,e,false)});
+    p.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&!pinned&&!tip.hidden)place(p,e)});
+    p.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide()});
+    p.addEventListener('click',function(e){e.stopPropagation();if(pinned===p){unpin();return}pinned=p;show(p,e,true)});
+    p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pinned=p;show(p,null,true);setTimeout(function(){var a=tip.querySelector('a');if(a)a.focus()},60)}});
+    p.addEventListener('focus',function(){if(!pinned)show(p,null,false)});
+    p.addEventListener('blur',function(){setTimeout(function(){if(!tip.contains(document.activeElement))hide()},0)});
+  });
+  tip.addEventListener('click',function(e){if(e.target.closest('.mt-close')){unpin();e.stopPropagation()}});
+  document.addEventListener('click',function(e){if(pinned&&!tip.contains(e.target))unpin()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pinned){var p=pinned;unpin();p.focus()}});
+  addEventListener('scroll',function(){if(innerWidth>680&&!tip.hidden){if(pinned)unpin();else hide()}},{passive:true});
+  ['pointerenter','touchstart','focusin'].forEach(function(t){svg.addEventListener(t,load,{once:true,passive:true})});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){load();o.disconnect()}}).observe(svg);
+  new MutationObserver(function(){setHint();if(data)mark();if(!tip.hidden){var p=pinned||svg.querySelector('.is-on');if(p){render(p,!!pinned);place(p,null)}}}).observe(html,{attributes:true,attributeFilter:['lang']});
+})();
+
 /* v14 — Povi, the assistant (loaded after the page, from the same folder as this file) */
 (function(){
   if (/\/admin\//.test(location.pathname)) return;

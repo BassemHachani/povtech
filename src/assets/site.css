@@ -709,3 +709,30 @@ html.scroll-lock,html.scroll-lock body{overflow:hidden}
 }
 @media(max-width:620px){html:has(.povi.is-open),html:has(.povi.is-open) body{overflow:hidden}.povi-panel{overscroll-behavior:contain}}
 @media(max-width:1010px){body.nav-open .povi,body.nav-open .whatsapp,body.nav-open .promo{visibility:hidden}}
+
+/* v17 — interactive Africa map */
+.map-countries .land{cursor:default;transition:fill .18s,stroke .18s}
+.map-countries .land.has-cov{fill:#17406a;cursor:pointer}
+.map-countries .land.tunisia{fill:var(--lime)}
+.map-countries .land:hover,.map-countries .land.is-on{fill:#22597f;stroke:var(--cyan);stroke-width:1.1}
+.map-countries .land.has-cov:hover,.map-countries .land.has-cov.is-on{fill:var(--cyan);stroke:#fff}
+.map-countries .land.tunisia:hover,.map-countries .land.tunisia.is-on{fill:#efff9e;stroke:#fff}
+.map-countries .land:focus{outline:none}
+.map-countries .land:focus-visible{stroke:#fff;stroke-width:1.6}
+.map-routes,.origin,.origin-halo,.tunis-label,.region-label{pointer-events:none}
+.map-tip{position:fixed;z-index:75;max-width:260px;min-width:150px;padding:11px 14px;border-radius:13px;background:rgba(11,19,43,.96);border:1px solid rgba(85,227,235,.35);box-shadow:0 18px 40px rgba(0,0,0,.4);color:#fff;font-size:12px;line-height:1.4;pointer-events:none;backdrop-filter:blur(8px)}
+.map-tip.is-full{pointer-events:auto;padding:13px 34px 13px 15px;max-width:290px}
+html[dir="rtl"] .map-tip.is-full{padding:13px 15px 13px 34px}
+.map-tip .mt-name{display:block;font-size:14px;letter-spacing:-.01em}
+.map-tip .mt-count{display:block;color:var(--cyan);font-weight:800;font-size:11px;margin-top:2px}
+.map-tip ul{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:7px}
+.map-tip li a{color:#e8eef8;text-decoration:none;display:block;border-inline-start:2px solid var(--lime);padding-inline-start:8px}
+.map-tip li a:hover{color:var(--lime)}
+.map-tip .mt-more{display:inline-block;margin-top:9px;color:var(--lime);font-weight:800;text-decoration:none}
+.map-tip .mt-close{position:absolute;top:6px;inset-inline-end:6px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.map-hint{position:absolute;z-index:3;left:50%;bottom:-4px;transform:translateX(-50%);padding:5px 11px;border-radius:99px;border:1px solid rgba(85,227,235,.3);background:rgba(11,19,43,.7);color:#a8f4f3;font-size:10px;font-weight:800;letter-spacing:.06em;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.map-used .map-hint{opacity:0}
+.hero-art{position:relative}
+@media(max-width:680px){.africa-shape{width:250px}.map-hint{bottom:-10px}}
+@media(prefers-reduced-motion:reduce){.map-countries .land,.map-hint{transition:none}}
+@media(max-width:680px){.map-tip.is-full{left:12px!important;right:12px;top:auto!important;bottom:12px;max-width:none}}
