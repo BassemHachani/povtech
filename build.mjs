@@ -202,6 +202,53 @@ const socialIcon = name => { const k = String(name).toLowerCase().replace(/[^a-z
 
 const whatsappHTML = () => `<a class="whatsapp" href="https://wa.me/${esc(site.whatsapp)}" target="_blank" rel="noopener noreferrer" aria-label="Contacter POV Tech sur WhatsApp (nouvel onglet)" data-fr-label="Contacter POV Tech sur WhatsApp (nouvel onglet)" data-en-label="Contact POV Tech on WhatsApp (new tab)" data-ar-label="تواصل مع POV Tech عبر واتساب (علامة تبويب جديدة)"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><path d="M27 15.5a11 11 0 0 1-16.5 9.6L5 27l1.8-5.4A11 11 0 1 1 27 15.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10.5c.4-.5 1.2-.4 1.4.2l.8 2c.1.4 0 .8-.3 1.1l-.7.7c.9 1.8 2.3 3.2 4.1 4.1l.7-.7c.3-.3.7-.4 1.1-.3l2 .8c.6.2.7 1 .2 1.4l-1.1 1c-.7.6-1.7.8-2.6.4-3.3-1.3-5.9-3.9-7.2-7.2-.4-.9-.2-1.9.4-2.6Z" fill="currentColor"/></svg><span>WhatsApp</span></a>`;
 
+// ---------------------------------------------------------------- marketing window
+// Share buttons: the script rewrites each link in the reader's language (title + ?lang=), with utm tags.
+const SHARE_ICONS = {
+  whatsapp: '<path d="M20 11.6a8 8 0 0 1-12 6.9L4 20l1.4-3.9A8 8 0 1 1 20 11.6Z"/><path d="M9.2 8.6c.3-.4.9-.3 1 .1l.6 1.5c.1.3 0 .6-.2.8l-.5.5a6.6 6.6 0 0 0 3 3l.5-.5c.2-.2.5-.3.8-.2l1.5.6c.4.1.5.7.1 1l-.8.8c-.5.4-1.2.6-1.9.3a9.4 9.4 0 0 1-5.2-5.2c-.3-.7-.1-1.4.3-1.9Z" fill="currentColor" stroke="none"/>',
+  facebook: SOCIAL_ICONS.facebook,
+  linkedin: SOCIAL_ICONS.linkedin,
+  x: '<path d="M4 4l6.6 8.6L4.3 20h1.6l5.4-6.3 4.6 6.3H20l-7-9.2L18.9 4h-1.6l-5 5.8L8.1 4z"/>',
+  telegram: '<path d="M21 4 3 11l6 2.2M21 4l-3 16-6.2-5M21 4 9 13.2m0 0V19l2.8-4"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/>',
+  native: '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/>',
+};
+const shareIcon = k => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SHARE_ICONS[k]}</svg>`;
+const SHARE_NETS = [['whatsapp', 'WhatsApp'], ['facebook', 'Facebook'], ['linkedin', 'LinkedIn'], ['x', 'X'], ['telegram', 'Telegram']];
+const shareHTML = (url, title, compact = false) => {
+  const enc = encodeURIComponent(url), txt = encodeURIComponent(title + ' — ' + url);
+  const href = { whatsapp: `https://wa.me/?text=${txt}`, facebook: `https://www.facebook.com/sharer/sharer.php?u=${enc}`, linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${enc}`, x: `https://twitter.com/intent/tweet?url=${enc}&text=${encodeURIComponent(title)}`, telegram: `https://t.me/share/url?url=${enc}&text=${encodeURIComponent(title)}` };
+  const via = t3('Partager sur', 'Share on', 'شارك على', 'Şurada paylaş:');
+  return `<div class="share${compact ? ' share-compact' : ''}" data-share-url="${esc(url)}">
+          ${compact ? '' : T('span', t3('Partager', 'Share', 'شارك', 'Paylaş'), 'class="share-label"')}
+          ${SHARE_NETS.map(([k, n]) => `<a class="sh-${k}" data-net="${k}" href="${esc(href[k])}" target="_blank" rel="noopener noreferrer" aria-label="${esc(via.fr + ' ' + n)}" data-fr-label="${esc(via.fr + ' ' + n)}" data-en-label="${esc(via.en + ' ' + n)}" data-ar-label="${esc(via.ar + ' ' + n)}" data-tr-label="${esc(n + ' ' + 'üzerinde paylaş')}">${shareIcon(k)}${compact ? '' : `<span>${n}</span>`}</a>`).join('')}
+          <button type="button" class="sh-copy" data-net="copy" aria-label="Copier le lien" data-fr-label="Copier le lien" data-en-label="Copy link" data-ar-label="نسخ الرابط" data-tr-label="Bağlantıyı kopyala">${shareIcon('copy')}${compact ? '' : T('span', t3('Copier le lien', 'Copy link', 'نسخ الرابط', 'Bağlantıyı kopyala'))}</button>
+          <button type="button" class="sh-native" data-net="native" hidden aria-label="Partager" data-fr-label="Partager" data-en-label="Share" data-ar-label="شارك" data-tr-label="Paylaş">${shareIcon('native')}${compact ? '' : T('span', t3('Plus…', 'More…', 'المزيد…', 'Diğer…'))}</button>
+          ${T('span', t3('Lien copié ✓', 'Link copied ✓', 'تم نسخ الرابط ✓', 'Bağlantı kopyalandı ✓'), 'class="share-done" role="status" hidden')}
+        </div>`;
+};
+const fbURL = () => (site.socials || []).find(s => /facebook/i.test(s.name || ''))?.url || '';
+
+/** The marketing window: a small panel that slides in once per week (subscribe, follow, invite a friend). */
+const promoHTML = (base = '') => `<aside class="promo" id="promo" hidden aria-labelledby="promo-title">
+    <button type="button" class="promo-close" aria-label="Fermer" data-fr-label="Fermer" data-en-label="Close" data-ar-label="إغلاق" data-tr-label="Kapat">×</button>
+    ${T('div', t3('Rejoignez POV Tech', 'Join POV Tech', 'انضمّ إلى POV Tech', 'POV Tech’e katılın'), 'class="kicker"')}
+    ${T('p', t3('La tech de Tunis vers l’Afrique, chaque semaine. Gratuit.', 'Tech from Tunis to Africa, every week. Free.', 'التكنولوجيا من تونس نحو إفريقيا، كل أسبوع. مجانًا.', 'Tunus’tan Afrika’ya teknoloji, her hafta. Ücretsiz.'), 'class="promo-title" id="promo-title"')}
+    <div class="promo-actions">
+      <a class="btn btn-primary" data-promo="subscribe" href="${base}index.html#newsletter">${T('span', t3('Recevoir la newsletter', 'Get the newsletter', 'اشترك في النشرة', 'Bültene abone ol'))}</a>
+      ${fbURL() ? `<a class="promo-link" data-promo="follow" href="${esc(fbURL())}" target="_blank" rel="noopener noreferrer">${socialIcon('facebook')}${T('span', t3('Suivre sur Facebook', 'Follow on Facebook', 'تابعنا على فيسبوك', 'Facebook’ta takip et'))}</a>` : ''}
+      <a class="promo-link" data-promo="invite" data-net="invite" href="https://wa.me/?text=${encodeURIComponent('POV Tech — ' + SITE_URL + '/')}" target="_blank" rel="noopener noreferrer">${shareIcon('whatsapp')}${T('span', t3('Inviter un ami', 'Invite a friend', 'ادعُ صديقًا', 'Bir arkadaşını davet et'))}</a>
+    </div>
+  </aside>`;
+
+/** "Your brand here": the sponsor slot at the end of each article, linked to the partners page. */
+const adSlotHTML = base => `<aside class="ad-slot" aria-label="Espace partenaire" data-fr-label="Espace partenaire" data-en-label="Partner space" data-ar-label="فضاء الشركاء" data-tr-label="İş ortağı alanı">
+          ${T('span', t3('Espace partenaire', 'Partner space', 'فضاء الشركاء', 'İş ortağı alanı'), 'class="ad-kicker"')}
+          <div>${T('b', t3('Votre marque ici, devant les lecteurs tech de Tunis à l’Afrique.', 'Your brand here, in front of tech readers from Tunis to Africa.', 'علامتك التجارية هنا، أمام قرّاء التكنولوجيا من تونس إلى إفريقيا.', 'Markanız burada, Tunus’tan Afrika’ya teknoloji okurlarının önünde.'))}
+          ${T('p', t3('Série sponsorisée, rubrique en partenariat, data story ou vidéo : 4 langues, une charte claire.', 'Sponsored series, partner section, data story or video: 4 languages, clear editorial rules.', 'سلسلة برعاية، قسم بالشراكة، قصة بيانات أو فيديو: 4 لغات وميثاق واضح.', 'Sponsorlu seri, ortak bölüm, veri hikâyesi ya da video: 4 dil, net kurallar.'))}</div>
+          <a class="btn btn-dark" href="${base}partenaires.html">${T('span', t3('Devenir partenaire', 'Become a partner', 'كن شريكًا', 'İş ortağı olun'))}<span aria-hidden="true">→</span></a>
+        </aside>`;
+
 const IDENTITY = '';
 
 const LANG_SWITCH = `<div class="lang" role="group" aria-label="Choisir la langue" data-fr-label="Choisir la langue" data-en-label="Choose language" data-ar-label="اختر اللغة" dir="ltr"><button type="button" class="active" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button><button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-set-lang="ar" lang="ar" aria-label="العربية" aria-pressed="false">العربية</button></div>`;
@@ -254,6 +301,7 @@ ${body}
   </main>
   ${footerHTML(base, false)}
   ${whatsappHTML()}
+  ${promoHTML(base)}
   <script src="${base}assets/site.js" defer></script>${script}
 </body>
 </html>
@@ -294,7 +342,7 @@ for (const f of fs.readdirSync(OUT).filter(f => f.endsWith('.html'))) {
   let s = fs.readFileSync(path.join(OUT, f), 'utf8');
   s = s.replace('<!--NAV-->', navHTML(onIndex ? '' : f, '', onIndex))
        .replace('<!--FOOTER-->', footerHTML('', onIndex))
-       .replace('<!--WHATSAPP-->', whatsappHTML())
+       .replace('<!--WHATSAPP-->', whatsappHTML() + (f === 'merci.html' ? '' : '\n  ' + promoHTML('')))
        .replace('<!--IDENTITY-->', IDENTITY)
        .split(OLD_URL).join(SITE_URL);
   fs.writeFileSync(path.join(OUT, f), s);
@@ -377,7 +425,10 @@ function articleCard(a, base = '') {
 const newsletterHTML = (base = '') => `<section class="section newsletter" id="newsletter"><div class="wrap"><div class="nl-box">
       <div>${T('div', t3('Newsletter', 'Newsletter', 'النشرة البريدية', 'Bülten'), 'class="kicker"')}
         ${T('h2', t3('La semaine tech en Afrique, dans votre boîte mail.', 'This week in African tech, in your inbox.', 'أسبوع التكنولوجيا في إفريقيا، في بريدك الإلكتروني.', 'Afrika’da teknoloji haftası, e-posta kutunuzda.'))}
-        ${T('p', t3('Chaque semaine : les levées de fonds, les lancements et les idées qui comptent, de Tunis au reste du continent. Gratuit, sans spam.', 'Every week: the funding rounds, launches and ideas that matter, from Tunis to the rest of the continent. Free, no spam.', 'كل أسبوع: جولات التمويل والإطلاقات والأفكار المهمة، من تونس إلى بقية القارة. مجانًا ودون رسائل مزعجة.', 'Her hafta: Tunus’tan kıtanın geri kalanına önemli yatırım turları, lansmanlar ve fikirler. Ücretsiz, spam yok.'))}</div>
+        ${T('p', t3('Chaque semaine : les levées de fonds, les lancements et les idées qui comptent, de Tunis au reste du continent. Gratuit, sans spam.', 'Every week: the funding rounds, launches and ideas that matter, from Tunis to the rest of the continent. Free, no spam.', 'كل أسبوع: جولات التمويل والإطلاقات والأفكار المهمة، من تونس إلى بقية القارة. مجانًا ودون رسائل مزعجة.', 'Her hafta: Tunus’tan kıtanın geri kalanına önemli yatırım turları, lansmanlar ve fikirler. Ücretsiz, spam yok.'))}
+        <div class="nl-follow">${T('span', t3('Ou suivez-nous :', 'Or follow us:', 'أو تابعنا:', 'Ya da bizi takip edin:'))}
+          ${fbURL() ? `<a href="${esc(fbURL())}" target="_blank" rel="noopener noreferrer">${socialIcon('facebook')}<span>Facebook</span></a>` : ''}
+          <a data-net="invite" href="https://wa.me/?text=${encodeURIComponent('POV Tech — ' + SITE_URL + '/')}" target="_blank" rel="noopener noreferrer">${shareIcon('whatsapp')}${T('span', t3('Inviter un ami', 'Invite a friend', 'ادعُ صديقًا', 'Arkadaşını davet et'))}</a></div></div>
       ${site.newsletter_url
         ? `<div class="nl-form"><a class="btn btn-primary" href="${esc(site.newsletter_url)}" target="_blank" rel="noopener noreferrer">${T('span', t3('Je m’abonne', 'Subscribe', 'اشترك', 'Abone ol'))}<span aria-hidden="true">↗</span></a></div>`
         : `<form class="nl-form" data-newsletter="${esc(site.email)}">
@@ -437,11 +488,13 @@ for (const [idx, a] of published.entries()) {
         ${T('p', tri(a, 'summary'), 'class="article-standfirst"')}
         <div class="byline"><span class="about-avatar small" aria-hidden="true">${esc((a.author || 'POV').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span><span>${(a.author || '') === 'Rédaction POV Tech' ? T('span', t3('Rédaction POV Tech', 'POV Tech newsroom', 'هيئة تحرير POV Tech', 'POV Tech yazı ekibi')) : esc(a.author || 'POV Tech')} · ${T('time', fmtDate(a.date), `datetime="${esc(String(a.date).slice(0, 10))}"`)}</span></div>
         ${listenHTML}
+        ${shareHTML(url, title.fr, true)}
       </div></header>
       <div class="wrap article-wrap article-body">
         ${cover}${vid}
         ${blocks(bodies, 'prose')}
-        <div class="share">${T('span', t3('Partager', 'Share', 'شارك'))}<a href="https://wa.me/?text=${enc}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${enc}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener noreferrer">Facebook</a></div>
+        ${shareHTML(url, title.fr)}
+        ${adSlotHTML(base)}
         <p class="back">${sectionOf(a) === 'enquete'
           ? T('a', t3('← Toutes les enquêtes tech', '← All tech investigations', 'كل التحقيقات التكنولوجية →', '← Tüm teknoloji araştırmaları'), `href="${sectionHref('enquete', base)}"`)
           : T('a', t3('← Toutes les actualités tech', '← All tech news', 'كل الأخبار التكنولوجية →', '← Tüm teknoloji haberleri'), `href="${sectionHref('actualite', base)}"`)}</p>

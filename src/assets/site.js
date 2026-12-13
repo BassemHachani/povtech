@@ -188,6 +188,60 @@
   swap(document.documentElement.lang);
 })();
 
+/* v15 — marketing window: share links in the reader's language, copy link, native share,
+   and the "Join POV Tech" panel (once a week, after the reader has really read) */
+(function(){
+  var html=document.documentElement;
+  var SITE=(document.querySelector('link[rel="canonical"]')||{}).href||location.href;
+  var INVITE={fr:'Je lis POV Tech, la tech de Tunis vers l’Afrique, en 4 langues :',en:'I read POV Tech, tech news from Tunis to Africa, in 4 languages:',ar:'أتابع POV Tech، أخبار التكنولوجيا من تونس نحو إفريقيا بأربع لغات:',tr:'POV Tech’i okuyorum: Tunus’tan Afrika’ya teknoloji haberleri, 4 dilde:'};
+  function home(){try{return new URL('./',SITE).href.replace(/articles\/$/,'')}catch(e){return SITE}}
+  function tag(u,src){try{var x=new URL(u);var l=html.lang||'fr';if(l!=='fr')x.searchParams.set('lang',l);x.searchParams.set('utm_source',src);x.searchParams.set('utm_medium','share');return x.href}catch(e){return u}}
+  function title(){return (document.querySelector('.article-hero h1')||{}).textContent||document.title.replace(/\s*\|\s*POV Tech\s*$/,'')}
+  function href(net,u,t){var e=encodeURIComponent;switch(net){
+    case 'whatsapp':return 'https://wa.me/?text='+e(t+' — '+u);
+    case 'facebook':return 'https://www.facebook.com/sharer/sharer.php?u='+e(u);
+    case 'linkedin':return 'https://www.linkedin.com/sharing/share-offsite/?url='+e(u);
+    case 'x':return 'https://twitter.com/intent/tweet?url='+e(u)+'&text='+e(t);
+    case 'telegram':return 'https://t.me/share/url?url='+e(u)+'&text='+e(t);}}
+  function refresh(){
+    document.querySelectorAll('.share[data-share-url]').forEach(function(box){
+      box.querySelectorAll('a[data-net]').forEach(function(a){a.href=href(a.dataset.net,tag(box.dataset.shareUrl,a.dataset.net),title())});
+    });
+    document.querySelectorAll('a[data-net="invite"]').forEach(function(a){a.href='https://wa.me/?text='+encodeURIComponent((INVITE[html.lang]||INVITE.fr)+' '+tag(home(),'whatsapp_invite'))});
+  }
+  refresh();new MutationObserver(refresh).observe(html,{attributes:true,attributeFilter:['lang']});
+  var canNative=!!navigator.share;
+  document.querySelectorAll('.share').forEach(function(box){
+    var done=box.querySelector('.share-done'),copy=box.querySelector('[data-net="copy"]'),nat=box.querySelector('[data-net="native"]');
+    if(nat&&canNative)nat.hidden=false;
+    if(copy)copy.addEventListener('click',function(){var u=tag(box.dataset.shareUrl,'copy');
+      var ok=function(){if(done){done.hidden=false;clearTimeout(done._t);done._t=setTimeout(function(){done.hidden=true},2200)}};
+      if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('',u)});else prompt('',u)});
+    if(nat)nat.addEventListener('click',function(){navigator.share({title:title(),url:tag(box.dataset.shareUrl,'native')}).catch(function(){})});
+  });
+
+  // the panel
+  var p=document.getElementById('promo');if(!p)return;
+  var KEY='povtech-promo',WEEK=7*864e5,shown=false;
+  try{if(Date.now()-(+localStorage.getItem(KEY)||0)<WEEK)return}catch(e){}
+  if(/\/(merci|mentions-legales|partenaires|media-kit)/.test(location.pathname)||/\/admin\//.test(location.pathname))return;
+  var sub=p.querySelector('[data-promo="subscribe"]');if(sub&&document.getElementById('newsletter'))sub.setAttribute('href','#newsletter');
+  function remember(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}}
+  function close(){p.classList.remove('is-in');remember();setTimeout(function(){p.hidden=true},350);removeEventListener('keydown',esc)}
+  function esc(e){if(e.key==='Escape')close()}
+  function show(){if(shown)return;shown=true;
+    var nl=document.getElementById('newsletter');if(nl){var r=nl.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){shown=false;return}}
+    p.hidden=false;requestAnimationFrame(function(){p.classList.add('is-in')});addEventListener('keydown',esc)}
+  p.querySelector('.promo-close').addEventListener('click',close);
+  p.querySelectorAll('[data-promo]').forEach(function(a){a.addEventListener('click',function(){remember();setTimeout(close,50)})});
+  var art=document.querySelector('.article'),t0=Date.now(),raf=0;
+  function check(){raf=0;if(shown)return;
+    if(art){var r=art.getBoundingClientRect(),tot=r.height-innerHeight;if(tot>0&&-r.top/tot>.55)show()}
+    else if(Date.now()-t0>20000&&scrollY>innerHeight*.8)show()}
+  addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(check)},{passive:true});
+  if(!art)setTimeout(check,20500);
+})();
+
 /* v14 — Povi, the assistant (loaded after the page, from the same folder as this file) */
 (function(){
   if (/\/admin\//.test(location.pathname)) return;

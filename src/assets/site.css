@@ -668,3 +668,35 @@ html[dir="rtl"] .beta-tag{letter-spacing:normal;font-size:11px}
 .beta-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#d8ff48}
 @media(max-width:680px){.beta-tag{position:absolute;inset-inline-end:-4px;bottom:-11px;font-size:8px;padding:1px 6px}html[dir="rtl"] .beta-tag{font-size:9px}}
 .prose a{overflow-wrap:anywhere}
+/* v15 — marketing window: share bar, partner slot, follow row, "Join POV Tech" panel */
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:36px;font-size:13px;font-weight:800}
+.share .share-label{margin-inline-end:4px}
+.share a,.share button{display:inline-flex;align-items:center;gap:7px;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:0 14px;text-decoration:none;background:#fff;color:var(--ink);font-size:13px;font-weight:750;cursor:pointer;transition:transform .15s,border-color .15s,color .15s}
+.share a:hover,.share button:hover{transform:translateY(-2px);border-color:var(--teal-ink);color:var(--teal-ink)}
+.share .sh-whatsapp:hover{color:#128c4b;border-color:#25d366}
+.share .share-done{font-size:12px;color:var(--teal-ink);font-weight:800}
+.share-compact{margin-top:22px;gap:6px}
+.share-compact a,.share-compact button{width:40px;padding:0;justify-content:center;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#d3dbe8}
+.share-compact a:hover,.share-compact button:hover{background:var(--lime);border-color:var(--lime);color:var(--night)}
+.share-compact .share-done{color:var(--lime)}
+.ad-slot{display:grid;grid-template-columns:1fr auto;gap:8px 22px;align-items:center;margin-top:34px;padding:22px 24px;border:1px dashed #9fb3c8;border-radius:18px;background:linear-gradient(120deg,#fff,#eef8f9)}
+.ad-slot .ad-kicker{grid-column:1/-1;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--teal-ink)}
+.ad-slot b{display:block;font-size:16px;line-height:1.3;letter-spacing:-.02em}
+.ad-slot p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.ad-slot .btn{min-height:44px}
+@media(max-width:620px){.ad-slot{grid-template-columns:1fr}.ad-slot .btn{justify-self:start}}
+.nl-follow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:20px;font-size:13px;color:var(--mist)}
+.nl-follow a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:99px;border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:750}
+.nl-follow a:hover{border-color:var(--lime);color:var(--lime)}
+.promo{position:fixed;z-index:70;inset-inline-start:24px;bottom:24px;width:min(360px,calc(100vw - 24px));padding:22px 22px 20px;border-radius:20px;color:#fff;background:radial-gradient(ellipse at 100% 0%,rgba(85,227,235,.25),transparent 55%),linear-gradient(135deg,var(--night),#15305a);box-shadow:0 24px 60px -12px rgba(11,19,43,.55),0 0 0 1px rgba(85,227,235,.25);opacity:0;transform:translateY(24px);transition:opacity .35s,transform .35s}
+.promo.is-in{opacity:1;transform:none}
+.promo .kicker{color:var(--lime)}
+.promo-title{margin:8px 0 16px;font-size:18px;line-height:1.3;font-weight:800;letter-spacing:-.02em;padding-inline-end:20px}
+.promo-actions{display:grid;gap:8px}
+.promo-actions .btn{width:100%}
+.promo-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;font-size:13px;font-weight:800}
+.promo-link:hover{border-color:var(--lime);color:var(--lime)}
+.promo-close{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.promo-close:hover{background:rgba(255,255,255,.18)}
+@media(max-width:620px){.promo{inset-inline:12px;bottom:12px;width:auto}}
+@media(prefers-reduced-motion:reduce){.promo,.share a,.share button{transition:none}}
