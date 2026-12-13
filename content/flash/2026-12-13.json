@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-13",
+  "status": "published",
+  "items": [
+    {
+      "id": "tunisie-jica-startups-africaines",
+      "region": "tunisia",
+      "vertical": "other",
+      "title": "Startups : la Tunisie forme des représentants de sept pays africains",
+      "summary": "Quinze représentants de l’Algérie, de la Côte d’Ivoire, de l’Égypte, de l’Éthiopie, du Ghana, du Nigeria et du Sénégal ont suivi en Tunisie, du 7 au 11 décembre, une semaine de formation sur l’écosystème des startups. C’est la première session d’un programme de trois ans mené par l’agence japonaise JICA et Smart Tunisian Technoparks (S2T), avec l’appui du ministère des Technologies de la communication. Les participants ont visité notamment Smart Capital, la CDC et Novation City à Sousse.",
+      "source_name": "La Presse de Tunisie",
+      "source_url": "https://www.lapresse.tn/2026/12/12/startups-la-tunisie-partage-son-modele-avec-sept-pays-africains/",
+      "ar": {
+        "title": "الشركات الناشئة: تونس تكوّن ممثلين عن سبعة بلدان إفريقية",
+        "summary": "شارك خمسة عشر ممثلًا عن الجزائر وكوت ديفوار ومصر وإثيوبيا وغانا ونيجيريا والسنغال في أسبوع تكويني حول منظومة الشركات الناشئة احتضنته تونس من 7 إلى 11 ديسمبر. وهي الدورة الأولى من برنامج يمتد ثلاث سنوات تنفّذه الوكالة اليابانية للتعاون الدولي (JICA) والأقطاب التكنولوجية الذكية التونسية (S2T)، بدعم من وزارة تكنولوجيات الاتصال. وزار المشاركون خصوصًا Smart Capital وصندوق الودائع والأمانات وNovation City بسوسة."
+      },
+      "en": {
+        "title": "Startups: Tunisia trains representatives from seven African countries",
+        "summary": "Fifteen representatives from Algeria, Côte d’Ivoire, Egypt, Ethiopia, Ghana, Nigeria and Senegal spent a week of training on startup ecosystems in Tunisia, from 7 to 11 December. It is the first session of a three-year programme run by Japan’s JICA agency and Smart Tunisian Technoparks (S2T), backed by the Ministry of Communication Technologies. Participants visited Smart Capital, the CDC and Novation City in Sousse, among others."
+      },
+      "tr": {
+        "title": "Girişimler: Tunus, yedi Afrika ülkesinden temsilcilere eğitim verdi",
+        "summary": "Cezayir, Fildişi Sahili, Mısır, Etiyopya, Gana, Nijerya ve Senegal’den on beş temsilci, 7-11 Aralık tarihleri arasında Tunus’ta girişim ekosistemi üzerine bir haftalık eğitime katıldı. Bu, Japonya’nın JICA ajansı ile Smart Tunisian Technoparks (S2T) tarafından İletişim Teknolojileri Bakanlığı’nın desteğiyle yürütülen üç yıllık programın ilk oturumu. Katılımcılar, aralarında Smart Capital, CDC ve Sousse’daki Novation City’nin de bulunduğu kurumları ziyaret etti."
+      }
+    },
+    {
+      "id": "algerie-dorsale-transsaharienne-six-pays",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "L’Algérie propose d’ouvrir la dorsale transsaharienne à fibre optique à six nouveaux pays",
+      "summary": "Réuni à Alger le 10 décembre, le comité de liaison de la dorsale transsaharienne (DTS) a reçu une proposition algérienne d’y faire entrer le Bénin, le Sénégal, le Cameroun, le Burkina Faso, le Soudan et la Centrafrique. Le projet réunit aujourd’hui six pays, dont le Mali, le Niger et le Tchad, privés d’accès direct aux câbles sous-marins. Les conditions de participation des nouveaux pays restent à préciser.",
+      "source_name": "Managers",
+      "source_url": "https://managers.tn/2026/12/11/internet-en-afrique-lalgerie-veut-elargir-sa-dorsale-numerique-a-six-nouveaux-pays/",
+      "ar": {
+        "title": "الجزائر تقترح فتح الألياف البصرية العابرة للصحراء أمام ستة بلدان جديدة",
+        "summary": "تلقّت لجنة الربط الخاصة بالألياف البصرية العابرة للصحراء، خلال اجتماعها في الجزائر العاصمة يوم 10 ديسمبر، مقترحًا جزائريًا بانضمام البنين والسنغال والكاميرون وبوركينا فاسو والسودان وإفريقيا الوسطى. ويضمّ المشروع حاليًا ستة بلدان، من بينها مالي والنيجر وتشاد التي لا تملك منفذًا مباشرًا إلى الكوابل البحرية. ولم تُحدَّد بعدُ شروط مشاركة البلدان الجديدة."
+      },
+      "en": {
+        "title": "Algeria proposes opening the Trans-Saharan fibre backbone to six new countries",
+        "summary": "Meeting in Algiers on 10 December, the liaison committee of the Trans-Saharan backbone (DTS) received an Algerian proposal to bring in Benin, Senegal, Cameroon, Burkina Faso, Sudan and the Central African Republic. The project currently links six countries, including Mali, Niger and Chad, which have no direct access to subsea cables. The terms for the new countries have yet to be set."
+      },
+      "tr": {
+        "title": "Cezayir, Sahra Ötesi fiber omurgayı altı yeni ülkeye açmayı önerdi",
+        "summary": "Sahra Ötesi fiber optik omurganın (DTS) irtibat komitesi, 10 Aralık’ta Cezayir’de yaptığı toplantıda Benin, Senegal, Kamerun, Burkina Faso, Sudan ve Orta Afrika Cumhuriyeti’nin projeye katılması yönünde bir Cezayir önerisi aldı. Proje şu anda, denizaltı kablolarına doğrudan erişimi olmayan Mali, Nijer ve Çad dahil altı ülkeyi kapsıyor. Yeni ülkelerin katılım koşulları henüz belirlenmedi."
+      }
+    },
+    {
+      "id": "cote-divoire-mtn-5g",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Côte d’Ivoire : MTN lance officiellement la 5G dans 19 villes",
+      "summary": "MTN Côte d’Ivoire a lancé officiellement son réseau 5G, disponible dès maintenant dans 19 villes, dont Abidjan, Bouaké, Yamoussoukro, San-Pédro et Korhogo. L’opérateur se présente comme le premier du pays à franchir ce pas et annonce des débits jusqu’à dix fois supérieurs à la 4G, selon ses propres chiffres. L’extension à d’autres localités est prévue dans les prochaines semaines, sans nombre de sites précisé.",
+      "source_name": "APA News",
+      "source_url": "https://fr.apanews.net/technologies/cote-divoire-mtn-lance-officiellement-la-5g/",
+      "ar": {
+        "title": "كوت ديفوار: MTN تطلق رسميًا شبكة الجيل الخامس في 19 مدينة",
+        "summary": "أطلقت MTN كوت ديفوار رسميًا شبكتها للجيل الخامس، المتاحة حاليًا في 19 مدينة من بينها أبيدجان وبواكي وياموسوكرو وسان بيدرو وكورهوغو. ويقدّم المشغّل نفسه على أنه الأول في البلاد الذي يخطو هذه الخطوة، ويَعِد بسرعات تصل إلى عشرة أضعاف الجيل الرابع وفق أرقامه الخاصة. ومن المنتظر توسيع الشبكة إلى مناطق أخرى خلال الأسابيع المقبلة، دون تحديد عدد المواقع."
+      },
+      "en": {
+        "title": "Côte d’Ivoire: MTN officially launches 5G in 19 cities",
+        "summary": "MTN Côte d’Ivoire has officially launched its 5G network, available now in 19 cities including Abidjan, Bouaké, Yamoussoukro, San-Pédro and Korhogo. The operator says it is the first in the country to do so and promises speeds up to ten times faster than 4G, by its own figures. It plans to extend coverage to more localities in the coming weeks, without giving a number of sites."
+      },
+      "tr": {
+        "title": "Fildişi Sahili: MTN, 5G’yi 19 şehirde resmen başlattı",
+        "summary": "MTN Fildişi Sahili, Abidjan, Bouaké, Yamoussoukro, San-Pédro ve Korhogo dahil 19 şehirde şimdiden kullanılabilen 5G ağını resmen başlattı. Operatör, ülkede bu adımı atan ilk şirket olduğunu belirtiyor ve kendi verilerine göre 4G’nin on katına kadar hız vaat ediyor. Kapsamın önümüzdeki haftalarda başka yerleşimlere genişletilmesi planlanıyor; site sayısı açıklanmadı."
+      }
+    },
+    {
+      "id": "maroc-capital-risque-startups",
+      "region": "africa",
+      "vertical": "other",
+      "title": "Maroc : le dispositif de capital-risque pour les startups passe en revue",
+      "summary": "Ahmed Rahhou, ministre chargé de l’Intelligence artificielle et de la Transformation numérique, a réuni le 11 décembre à Rabat les partenaires du financement des startups prévu par Maroc Digital 2030, dont l’objectif est de mobiliser 2,5 milliards de dirhams en capital-risque. Sur neuf sociétés de gestion présélectionnées, deux ont déjà des fonds opérationnels. Côté venture building, cinq structures sur six ont démarré avec une première cohorte d’une centaine de startups.",
+      "source_name": "Médias24",
+      "source_url": "https://medias24.com/2026/12/12/le-maroc-developpe-ses-offres-de-venture-building-et-de-venture-capital-pour-le-financement-des-startups-1801992",
+      "ar": {
+        "title": "المغرب: مراجعة آلية رأس المال المخاطر لتمويل الشركات الناشئة",
+        "summary": "جمع أحمد رحو، الوزير المكلّف بالذكاء الاصطناعي والتحوّل الرقمي، يوم 11 ديسمبر في الرباط شركاء تمويل الشركات الناشئة ضمن استراتيجية «المغرب الرقمي 2030»، التي تستهدف تعبئة 2.5 مليار درهم عبر رأس المال المخاطر. ومن بين تسع شركات تسيير وقع عليها الاختيار الأولي، باتت لدى اثنتين صناديق عاملة. أما في مجال بناء المشاريع، فقد انطلقت خمس هياكل من أصل ستة بدفعة أولى تضمّ نحو مئة شركة ناشئة."
+      },
+      "en": {
+        "title": "Morocco reviews its venture capital scheme for startups",
+        "summary": "Ahmed Rahhou, minister for Artificial Intelligence and Digital Transformation, met the partners of the Maroc Digital 2030 startup financing scheme in Rabat on 11 December; the goal is to mobilise 2.5 billion dirhams in venture capital. Of nine pre-selected fund managers, two already have operational funds. On venture building, five of six selected structures have started, with a first cohort of about a hundred startups."
+      },
+      "tr": {
+        "title": "Fas, girişimler için risk sermayesi programını gözden geçirdi",
+        "summary": "Yapay Zekâ ve Dijital Dönüşümden sorumlu bakan Ahmed Rahhou, 11 Aralık’ta Rabat’ta Maroc Digital 2030 kapsamındaki girişim finansmanı ortaklarını bir araya getirdi; hedef, risk sermayesiyle 2,5 milyar dirhem toplamak. Ön seçimden geçen dokuz fon yöneticisinden ikisinin faaliyette olan fonları bulunuyor. Girişim inşası tarafında ise seçilen altı yapıdan beşi, yaklaşık yüz girişimden oluşan ilk grupla çalışmaya başladı."
+      }
+    },
+    {
+      "id": "turkiye-bilge-modeles-ouverts",
+      "region": "turkiye",
+      "vertical": "ai",
+      "title": "Türkiye : le TÜBİTAK publie BİLGE, une famille de modèles de langue turcs ouverts",
+      "summary": "Le centre de recherche TÜBİTAK BİLGEM a mis à disposition depuis le 11 décembre BİLGE, une famille de grands modèles de langue en turc téléchargeables, et non une application de conversation. Entraînée sur environ 1 000 milliards de mots turcs, elle comprend des modèles de 1, 9 et 27 milliards de paramètres. Le gouvernement met en avant la possibilité de traiter des données sensibles de l’État, de la défense ou de la santé sans les envoyer à l’étranger.",
+      "source_name": "NTV",
+      "source_url": "https://www.ntv.com.tr/teknoloji/turk-yapay-zekasi-bilge-kullanima-sunuldu-chatgpt-ve-claudedan-farki-ne-1755010",
+      "ar": {
+        "title": "تركيا: «توبيتاك» تطرح BİLGE، عائلة نماذج لغوية تركية مفتوحة",
+        "summary": "أتاح مركز البحث TÜBİTAK BİLGEM منذ 11 ديسمبر عائلة BİLGE، وهي نماذج لغوية كبيرة باللغة التركية قابلة للتنزيل، لا تطبيقًا للمحادثة. ودُرّبت هذه العائلة على نحو 1,000 مليار كلمة تركية، وتضمّ نماذج بحجم 1 و9 و27 مليار معامل. وتُبرز الحكومة إمكانية معالجة البيانات الحساسة للدولة والدفاع والصحة دون إرسالها إلى الخارج."
+      },
+      "en": {
+        "title": "Türkiye: TÜBİTAK releases BİLGE, a family of open Turkish language models",
+        "summary": "Research centre TÜBİTAK BİLGEM has made BİLGE available since 11 December: a family of downloadable Turkish large language models rather than a chat app. Trained on about 1 trillion Turkish words, it includes models with 1, 9 and 27 billion parameters. The government highlights the ability to process sensitive state, defence and health data without sending it abroad."
+      },
+      "tr": {
+        "title": "Türkiye: TÜBİTAK, açık Türkçe dil modelleri ailesi BİLGE’yi yayımladı",
+        "summary": "TÜBİTAK BİLGEM, 11 Aralık’tan itibaren bir sohbet uygulaması değil, indirilebilir Türkçe büyük dil modellerinden oluşan BİLGE ailesini kullanıma sundu. Yaklaşık 1 trilyon Türkçe kelimeyle eğitilen aile, 1, 9 ve 27 milyar parametreli modeller içeriyor. Hükümet, kamu, savunma ve sağlık alanındaki hassas verilerin yurt dışına gönderilmeden işlenebilmesini öne çıkarıyor."
+      }
+    },
+    {
+      "id": "idc-puces-ia-sur-mesure-2027",
+      "region": "world",
+      "vertical": "other",
+      "title": "Semi-conducteurs : IDC prévoit un marché record de 2 900 milliards de dollars en 2027",
+      "summary": "Le cabinet IDC prévoit une hausse de 65 % des revenus mondiaux des semi-conducteurs en 2027, à 2 900 milliards de dollars, portée surtout par la mémoire. Les accélérateurs d’IA conçus sur mesure devraient doubler à 14,4 millions d’unités et dépasser pour la première fois les GPU en volume, même si ces derniers garderaient plus de la moitié des revenus. IDC évoque un possible ralentissement dès le second semestre 2027.",
+      "source_name": "Newsbytes.PH",
+      "source_url": "https://newsbytes.ph/2026/12/11/idc-sees-custom-ai-chips-overtaking-gpus-in-shipments-in-2027",
+      "ar": {
+        "title": "أشباه الموصلات: IDC تتوقع سوقًا قياسية بقيمة 2,900 مليار دولار في 2027",
+        "summary": "تتوقع مؤسسة IDC أن ترتفع إيرادات أشباه الموصلات في العالم بنسبة 65% سنة 2027 لتبلغ 2,900 مليار دولار، مدفوعة أساسًا برقائق الذاكرة. ومن المنتظر أن تتضاعف شحنات مسرّعات الذكاء الاصطناعي المصمّمة حسب الطلب إلى 14.4 مليون وحدة، لتتجاوز لأول مرة معالجات الرسوميات من حيث الحجم، وإن ظلّت هذه الأخيرة تستأثر بأكثر من نصف الإيرادات. وتشير IDC إلى تباطؤ محتمل بدءًا من النصف الثاني من 2027."
+      },
+      "en": {
+        "title": "Semiconductors: IDC forecasts a record $2.9 trillion market in 2027",
+        "summary": "IDC expects global semiconductor revenue to rise 65% in 2027 to $2.9 trillion, driven mainly by memory. Custom AI accelerators should double to 14.4 million units and overtake GPUs in shipments for the first time, although GPUs would still bring in more than half of accelerator revenue. IDC sees a possible slowdown as early as the second half of 2027."
+      },
+      "tr": {
+        "title": "Yarı iletkenler: IDC, 2027’de 2,9 trilyon dolarlık rekor pazar öngörüyor",
+        "summary": "IDC, küresel yarı iletken gelirlerinin 2027’de, büyük ölçüde bellek çiplerinin etkisiyle yüzde 65 artarak 2,9 trilyon dolara ulaşmasını bekliyor. Özel tasarım yapay zekâ hızlandırıcılarının sevkiyatının ikiye katlanarak 14,4 milyon adede çıkması ve hacimde ilk kez GPU’ları geçmesi öngörülüyor; ancak hızlandırıcı gelirlerinin yarısından fazlası yine GPU’lardan gelecek. IDC, 2027’nin ikinci yarısından itibaren olası bir yavaşlamaya da dikkat çekiyor."
+      }
+    },
+    {
+      "id": "openai-filiale-chine-shanghai",
+      "region": "asia",
+      "vertical": "ai",
+      "title": "OpenAI crée sa première filiale en Chine continentale, tournée vers le matériel",
+      "summary": "OpenAI a immatriculé le 12 octobre à Shanghai sa première filiale à 100 % en Chine continentale, Aolian (Shanghai) Supply Chain Management, au capital de 500 000 yuans, selon le média chinois Caijing. Son objet couvre la gestion de la chaîne d’approvisionnement, le développement de logiciels et la vente de matériel. ChatGPT reste inaccessible en Chine continentale.",
+      "source_name": "TechNode",
+      "source_url": "https://technode.com/2026/12/11/openai-establishes-first-china-subsidiary-in-shanghai-for-supply-chain-and-hardware-business/",
+      "ar": {
+        "title": "OpenAI تؤسس أول فرع لها في الصين القارية موجّه نحو العتاد",
+        "summary": "سجّلت OpenAI في 12 أكتوبر بشنغهاي أول فرع مملوك لها بالكامل في الصين القارية، باسم Aolian (Shanghai) Supply Chain Management وبرأس مال قدره 500,000 يوان، وفق وسيلة الإعلام الصينية Caijing. ويشمل نشاطه إدارة سلاسل التوريد وتطوير البرمجيات وبيع العتاد. ويظلّ ChatGPT غير متاح في الصين القارية."
+      },
+      "en": {
+        "title": "OpenAI sets up its first mainland China subsidiary, focused on hardware",
+        "summary": "OpenAI registered its first wholly owned mainland China subsidiary in Shanghai on 12 October, Aolian (Shanghai) Supply Chain Management, with registered capital of 500,000 yuan, according to Chinese outlet Caijing. Its scope covers supply chain management, software development and hardware sales. ChatGPT remains unavailable in mainland China."
+      },
+      "tr": {
+        "title": "OpenAI, donanıma odaklı ilk Çin anakarası şirketini kurdu",
+        "summary": "Çin medyası Caijing’e göre OpenAI, Çin anakarasındaki ilk tamamen kendisine ait şirketi Aolian (Shanghai) Supply Chain Management’ı 12 Ekim’de Şanghay’da 500 bin yuan sermayeyle tescil ettirdi. Şirketin faaliyet alanı tedarik zinciri yönetimi, yazılım geliştirme ve donanım satışını kapsıyor. ChatGPT, Çin anakarasında hâlâ kullanılamıyor."
+      }
+    },
+    {
+      "id": "karman-refroidissement-centres-donnees",
+      "region": "americas",
+      "vertical": "other",
+      "title": "Refroidissement des centres de données : Karman Industries lève 320 millions de dollars",
+      "summary": "La startup américaine Karman Industries a levé 320 millions de dollars pour une valorisation de 1,6 milliard, avec la participation de Google et Microsoft. Elle fabrique des pompes à chaleur qui refroidissent les centres de données sans eau, en utilisant du CO2, et affirme qu’une unité remplace cinq refroidisseurs classiques, des chiffres donnés par l’entreprise. Les fonds serviront à construire une usine près de Los Angeles, dont les premières unités commerciales sont attendues à l’été 2027.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+      "ar": {
+        "title": "تبريد مراكز البيانات: Karman Industries تجمع 320 مليون دولار",
+        "summary": "جمعت الشركة الناشئة الأمريكية Karman Industries مبلغ 320 مليون دولار بتقييم قدره 1.6 مليار دولار، بمشاركة Google وMicrosoft. وتصنع الشركة مضخات حرارية تبرّد مراكز البيانات دون استعمال الماء، بالاعتماد على ثاني أكسيد الكربون، وتؤكد أنّ وحدة واحدة تعوّض خمسة مبرّدات تقليدية، وهي أرقام صادرة عن الشركة نفسها. وستُخصَّص الأموال لبناء مصنع قرب لوس أنجلس يُنتظر أن يُنتج أولى وحداته التجارية في صيف 2027."
+      },
+      "en": {
+        "title": "Data centre cooling: Karman Industries raises $320 million",
+        "summary": "US startup Karman Industries has raised $320 million at a $1.6 billion valuation, with Google and Microsoft taking part. It makes heat pumps that cool data centres without water, using CO2, and says one unit replaces five conventional chillers, according to the company’s own figures. The money will fund a factory near Los Angeles, with first commercial units expected in summer 2027."
+      },
+      "tr": {
+        "title": "Veri merkezi soğutma: Karman Industries 320 milyon dolar topladı",
+        "summary": "ABD’li girişim Karman Industries, Google ve Microsoft’un da katıldığı turda 1,6 milyar dolar değerleme üzerinden 320 milyon dolar topladı. Şirket, veri merkezlerini su kullanmadan, CO2 ile soğutan ısı pompaları üretiyor ve kendi verilerine göre tek bir ünitenin beş klasik soğutucunun yerini aldığını söylüyor. Fon, Los Angeles yakınında kurulacak ve ilk ticari ünitelerini 2027 yazında üretmesi beklenen bir fabrikaya aktarılacak."
+      }
+    }
+  ]
+}
