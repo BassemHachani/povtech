@@ -17,3 +17,5 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-10 | startups-tunisie-410-000-dollars-sur-3-milliards | Facebook | AR | 20:33 |
 | 2026-12-10 | greenwheels-12-millions-motos-electriques-kenya-ghana | Facebook | FR | 21:28 |
 | 2026-12-10 | greenwheels-12-millions-motos-electriques-kenya-ghana | Facebook | AR | 21:33 |
+| 2026-12-14 | fwa-tunisie-orange-depasse-tunisie-telecom-456-000-abonnements | Facebook | FR | 08:11 |
+| 2026-12-14 | fwa-tunisie-orange-depasse-tunisie-telecom-456-000-abonnements | Facebook | AR | 08:16 |
