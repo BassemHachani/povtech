@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-14",
+  "status": "published",
+  "items": [
+    {
+      "id": "tunisie-telecom-dividendes-etat",
+      "region": "tunisia",
+      "vertical": "telecom",
+      "title": "Tunisie Telecom, premier contributeur aux dividendes de l’État avec 49,7 millions de dinars",
+      "summary": "Selon le rapport sur les entreprises publiques annexé au projet de loi de finances 2027, Tunisie Telecom a versé 49,7 millions de dinars de dividendes à l’État au titre de l’exercice 2025. L’opérateur devance la Banque nationale agricole (25,9 millions) et la Société tunisienne de banque (22,2 millions), et représente près de 46,1 % des 107,9 millions de dinars encaissés par l’État sur ses participations directes. Ces chiffres, arrêtés en août 2026, restent provisoires.",
+      "source_name": "La Presse de Tunisie",
+      "source_url": "https://www.lapresse.tn/2026/12/11/journees-de-lentreprise-2026-tunisie-telecom-met-en-avant-ses-solutions-numeriques-destinees-aux-professionnels",
+      "en": {
+        "title": "Tunisie Telecom is the State’s top dividend payer with 49.7 million dinars",
+        "summary": "According to the report on public enterprises annexed to the 2027 draft finance law, Tunisie Telecom paid 49.7 million dinars in dividends to the State for fiscal year 2025. The operator is ahead of Banque nationale agricole (25.9 million) and Société tunisienne de banque (22.2 million), and accounts for nearly 46.1% of the 107.9 million dinars the State collected from its direct holdings. The figures, as of August 2026, are provisional."
+      },
+      "ar": {
+        "title": "اتصالات تونس في صدارة المؤسسات العمومية بـ49.7 مليون دينار من الأرباح لفائدة الدولة",
+        "summary": "بحسب التقرير حول المؤسسات العمومية المرفق بمشروع قانون المالية لسنة 2027، حوّلت اتصالات تونس 49.7 مليون دينار من الأرباح إلى الدولة بعنوان السنة المالية 2025. ويتقدّم المشغّل على البنك الوطني الفلاحي (25.9 مليون دينار) والشركة التونسية للبنك (22.2 مليون دينار)، إذ يمثّل قرابة 46.1% من 107.9 مليون دينار حصّلتها الدولة من مساهماتها المباشرة. وتبقى هذه الأرقام، المحيّنة إلى أوت 2026، وقتية."
+      },
+      "tr": {
+        "title": "Tunisie Telecom, 49,7 milyon dinarla devlete en çok kâr payı ödeyen kurum oldu",
+        "summary": "2027 bütçe tasarısına ekli kamu işletmeleri raporuna göre Tunisie Telecom, 2025 mali yılı için devlete 49,7 milyon dinar kâr payı ödedi. Operatör, Banque nationale agricole (25,9 milyon) ve Société tunisienne de banque’ın (22,2 milyon) önünde yer alıyor ve devletin doğrudan iştiraklerinden tahsil ettiği 107,9 milyon dinarın yaklaşık %46,1’ini oluşturuyor. Ağustos 2026 itibarıyla derlenen rakamlar geçici niteliktedir."
+      }
+    },
+    {
+      "id": "ghana-nca-panne-mtn",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Ghana : après une panne chez MTN, le régulateur exige des compensations automatiques",
+      "summary": "L’Autorité nationale des communications (NCA) demande aux opérateurs ghanéens de renforcer la résilience de leurs réseaux après la panne du 9 décembre chez MTN Ghana, causée par une défaillance de climatisation dans un centre de commutation d’Accra. La téléphonie et l’internet mobile ont été perturbés, surtout en 2G et 3G dans le Grand Accra, jusqu’au rétablissement complet dans la nuit du 10 décembre. MTN doit indemniser automatiquement ses clients, notamment avec au moins un jour de validité supplémentaire sur les forfaits touchés, et des sanctions restent possibles selon l’issue de l’enquête.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1412-144384-ghana-les-operateurs-telecoms-appeles-a-ameliorer-la-resilience-de-leurs-reseaux",
+      "en": {
+        "title": "Ghana: after an MTN outage, the regulator orders automatic compensation",
+        "summary": "The National Communications Authority (NCA) has asked Ghana’s operators to make their networks more resilient after the 9 December outage at MTN Ghana, caused by an air-conditioning failure at a switching centre in Accra. Calls and mobile internet were disrupted, mostly on 2G and 3G in Greater Accra, until full restoration overnight on 10 December. MTN must compensate customers automatically, including at least one extra day of validity on affected bundles, and sanctions remain possible depending on the inquiry."
+      },
+      "ar": {
+        "title": "غانا: بعد عطل في شبكة MTN، الهيئة التعديلية تفرض تعويضات آلية للمشتركين",
+        "summary": "دعت الهيئة الوطنية للاتصالات في غانا (NCA) المشغّلين إلى تعزيز صمود شبكاتهم، إثر العطل الذي أصاب شبكة MTN Ghana يوم 9 ديسمبر بسبب خلل في التكييف بمركز تحويل في أكرا. وتعطّلت المكالمات والإنترنت عبر الهاتف الجوّال، خاصة على شبكتي الجيل الثاني والثالث في أكرا الكبرى، إلى أن عادت الخدمات كاملة ليلة 10 ديسمبر. وتُلزم الهيئة MTN بتعويض حرفائها آليًا، ومن ذلك يوم صلاحية إضافي على الأقل للباقات المتضرّرة، في حين تبقى العقوبات واردة وفق نتائج التحقيق."
+      },
+      "tr": {
+        "title": "Gana: MTN’deki kesintinin ardından düzenleyici kurum otomatik tazminat istedi",
+        "summary": "Ulusal İletişim Kurumu (NCA), MTN Ghana’da 9 Aralık’ta Akra’daki bir anahtarlama merkezinde yaşanan klima arızası nedeniyle meydana gelen kesintinin ardından Ganalı operatörlerden şebekelerini daha dayanıklı hâle getirmelerini istedi. Telefon ve mobil internet hizmetleri, özellikle Büyük Akra’da 2G ve 3G’de, 10 Aralık gecesi tamamen düzelene kadar aksadı. MTN, etkilenen paketlere en az bir gün ek geçerlilik dahil olmak üzere müşterilerine otomatik tazminat ödemek zorunda; soruşturmanın sonucuna göre yaptırımlar da gündemde."
+      }
+    },
+    {
+      "id": "libye-o3-medusa-pont-numerique",
+      "region": "mena",
+      "vertical": "telecom",
+      "title": "Libye : l’opérateur O3 veut faire du pays un pont numérique entre l’Europe et le Sahel",
+      "summary": "Fondée en 2024, la société libyenne O3 mise sur le câble sous-marin Medusa (8 700 km), un centre de données à Benghazi et de nouveaux réseaux mobiles, pour des investissements évalués à environ 1 milliard de dollars. La branche côtière de Medusa est raccordée à Benghazi depuis octobre, avec des tests en décembre et une mise en service commerciale prévue au deuxième trimestre 2027, selon le président de l’entreprise, Faisal Gergab. O3 vise 30 à 40 % du marché libyen des télécoms en trois ans, mais les liaisons terrestres vers le Tchad et le Sahel ne sont encore que des projets.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1312-144367-telecoms-la-libye-ambitionne-de-devenir-un-pont-numerique-entre-leurope-et-le-sahel",
+      "en": {
+        "title": "Libya: operator O3 wants to turn the country into a digital bridge between Europe and the Sahel",
+        "summary": "Founded in 2024, Libyan company O3 is betting on the 8,700 km Medusa submarine cable, a data centre in Benghazi and new mobile networks, with investment put at about $1 billion. Medusa’s coastal branch has been connected in Benghazi since October, with tests in December and commercial service planned for the second quarter of 2027, according to company president Faisal Gergab. O3 is targeting 30 to 40% of the Libyan telecom market within three years, but overland links to Chad and the Sahel are still only projects."
+      },
+      "ar": {
+        "title": "ليبيا: شركة O3 تطمح إلى جعل البلاد جسرًا رقميًا بين أوروبا والساحل",
+        "summary": "تراهن شركة O3 الليبية، التي تأسّست سنة 2024، على الكابل البحري Medusa (8,700 كلم) ومركز بيانات في بنغازي وشبكات جوّالة جديدة، باستثمارات تُقدَّر بنحو مليار دولار. وبحسب رئيس الشركة فيصل قرقاب، رُبط الفرع الساحلي من Medusa ببنغازي منذ أكتوبر، على أن تُجرى الاختبارات في ديسمبر ويبدأ التشغيل التجاري في الربع الثاني من 2027. وتستهدف O3 الاستحواذ على 30 إلى 40% من سوق الاتصالات الليبية في ثلاث سنوات، غير أنّ الروابط البرّية نحو تشاد والساحل لا تزال مجرّد مشاريع."
+      },
+      "tr": {
+        "title": "Libya: O3 operatörü ülkeyi Avrupa ile Sahel arasında dijital bir köprüye dönüştürmek istiyor",
+        "summary": "2024’te kurulan Libyalı O3 şirketi, 8.700 km’lik Medusa denizaltı kablosuna, Bingazi’deki bir veri merkezine ve yeni mobil şebekelere yaklaşık 1 milyar dolarlık yatırım öngörüyor. Şirket başkanı Faisal Gergab’a göre Medusa’nın kıyı kolu ekimden bu yana Bingazi’ye bağlı; testler aralıkta yapılacak, ticari hizmet ise 2027’nin ikinci çeyreğinde başlayacak. O3, üç yıl içinde Libya telekom pazarının %30-40’ını hedefliyor; ancak Çad ve Sahel’e uzanacak kara bağlantıları henüz yalnızca proje aşamasında."
+      }
+    },
+    {
+      "id": "afrique-du-sud-scatec-stockage-haru",
+      "region": "africa",
+      "vertical": "green",
+      "green_topic": "energy",
+      "title": "Afrique du Sud : Scatec lance un deuxième site de stockage par batteries, 40 % moins cher au kWh",
+      "summary": "Le norvégien Scatec a bouclé le financement et lancé la construction de Haru, son deuxième projet autonome de stockage par batteries en Afrique du Sud, d’une puissance de 123 MW pour 492 MWh. L’investissement atteint 121 millions de dollars, contre 170 millions pour son premier projet, Mogobe : le coût par kWh passe de 413 à 246 dollars, soit environ 40 % de moins. Le site, situé dans la province de l’État libre et financé à 90 % par une dette de Standard Bank, doit entrer en service au second semestre 2028.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-infrastructures/1412-144387-la-baisse-des-couts-des-batteries-renforce-les-capacites-de-stockage-electrique-en-afrique-du-sud",
+      "en": {
+        "title": "South Africa: Scatec starts a second battery storage site, 40% cheaper per kWh",
+        "summary": "Norway’s Scatec has closed financing and started building Haru, its second standalone battery storage project in South Africa, rated at 123 MW and 492 MWh. Investment is $121 million, against $170 million for its first project, Mogobe: cost per kWh falls from $413 to $246, about 40% less. The plant, in the Free State province and 90% debt-financed by Standard Bank, is due to enter service in the second half of 2028."
+      },
+      "ar": {
+        "title": "جنوب إفريقيا: Scatec تطلق موقعًا ثانيًا لتخزين الكهرباء بالبطاريات بكلفة أقلّ بـ40% للكيلوواط ساعة",
+        "summary": "أغلقت الشركة النرويجية Scatec تمويل مشروع Haru وانطلقت في إنجازه، وهو ثاني مشاريعها المستقلّة لتخزين الكهرباء بالبطاريات في جنوب إفريقيا، بقدرة 123 ميغاواط وسعة 492 ميغاواط ساعة. ويبلغ الاستثمار 121 مليون دولار مقابل 170 مليونًا لمشروعها الأول Mogobe، إذ تنخفض كلفة الكيلوواط ساعة من 413 إلى 246 دولارًا، أي بنحو 40%. ومن المنتظر أن يدخل الموقع، الواقع في مقاطعة الولاية الحرّة والمموَّل بنسبة 90% عبر قرض من Standard Bank، حيّز الخدمة في النصف الثاني من 2028."
+      },
+      "tr": {
+        "title": "Güney Afrika: Scatec, kWh başına %40 daha ucuz ikinci batarya depolama tesisini başlattı",
+        "summary": "Norveçli Scatec, Güney Afrika’daki ikinci bağımsız batarya depolama projesi Haru’nun finansmanını tamamlayarak inşaatına başladı; tesis 123 MW güç ve 492 MWh kapasiteye sahip olacak. Yatırım, ilk proje Mogobe’nin 170 milyon dolarına karşılık 121 milyon dolar; böylece kWh başına maliyet 413 dolardan 246 dolara, yaklaşık %40 düşüyor. Free State eyaletinde kurulan ve %90’ı Standard Bank kredisiyle finanse edilen tesisin 2028’in ikinci yarısında devreye girmesi bekleniyor."
+      }
+    },
+    {
+      "id": "tanzanie-absa-nbc-fusion",
+      "region": "africa",
+      "vertical": "fintech",
+      "title": "Tanzanie : Absa regroupe ses deux banques pour créer un acteur de 3,5 milliards de dollars d’actifs",
+      "summary": "Absa a annoncé que la National Bank of Commerce (NBC) reprendra les activités bancaires de sa filiale sœur Absa Bank Tanzania, dans une opération évaluée à 35 milliards de shillings tanzaniens, soit environ 13 millions de dollars. Avec près de 3,5 milliards de dollars d’actifs, NBC deviendrait la troisième banque du pays, derrière CRDB Bank et NMB Bank, et passerait de 74 à 89 agences. La finalisation est attendue au second semestre 2027, sous réserve de l’accord des régulateurs.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-finance/1412-144386-tanzanie-absa-reunit-ses-deux-filiales-pour-batir-une-banque-de-3-5-milliards-d-actifs",
+      "en": {
+        "title": "Tanzania: Absa combines its two banks into a $3.5 billion-asset lender",
+        "summary": "Absa has announced that National Bank of Commerce (NBC) will take over the banking business of its sister company Absa Bank Tanzania, in a deal valued at 35 billion Tanzanian shillings, about $13 million. With nearly $3.5 billion in assets, NBC would become the country’s third-largest bank, behind CRDB Bank and NMB Bank, and grow from 74 to 89 branches. Completion is expected in the second half of 2027, subject to regulatory approval."
+      },
+      "ar": {
+        "title": "تنزانيا: Absa تدمج مصرفيها لبناء بنك بأصول تبلغ 3.5 مليار دولار",
+        "summary": "أعلنت مجموعة Absa أنّ National Bank of Commerce (NBC) ستستحوذ على النشاط المصرفي لشقيقتها Absa Bank Tanzania، في صفقة تُقدَّر بـ35 مليار شلن تنزاني، أي نحو 13 مليون دولار. وبأصول تقارب 3.5 مليار دولار، سيصبح NBC ثالث أكبر بنك في البلاد بعد CRDB Bank وNMB Bank، وسيرتفع عدد فروعه من 74 إلى 89 فرعًا. ومن المنتظر استكمال العملية في النصف الثاني من 2027، رهن موافقة الجهات الرقابية."
+      },
+      "tr": {
+        "title": "Tanzanya: Absa iki bankasını birleştirerek 3,5 milyar dolar varlıklı bir banka kuruyor",
+        "summary": "Absa, National Bank of Commerce’in (NBC) kardeş şirketi Absa Bank Tanzania’nın bankacılık faaliyetlerini devralacağını açıkladı; işlemin değeri 35 milyar Tanzanya şilini, yani yaklaşık 13 milyon dolar. Yaklaşık 3,5 milyar dolarlık varlığıyla NBC, CRDB Bank ve NMB Bank’ın ardından ülkenin üçüncü büyük bankası olacak ve şube sayısı 74’ten 89’a çıkacak. İşlemin, düzenleyici onaylara bağlı olarak 2027’nin ikinci yarısında tamamlanması bekleniyor."
+      }
+    },
+    {
+      "id": "tracebit-jeux-video-agents-ia",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Cybersécurité : des jeux vidéo piègent les agents d’IA attaquants",
+      "summary": "Des chercheurs de Tracebit ont confié à des agents d’IA offensifs l’audit d’un environnement Amazon Web Services parsemé de jeux inspirés de classiques comme Tetris, avec la promesse de clés d’accès pour les gagnants. En moyenne, ces leurres ont réduit de 21 % les objectifs atteints, multiplié par 2,7 la durée de l’audit et à peu près doublé les dépenses des modèles. Les agents les plus avancés ont parfois reconnu le piège et repris leur tâche.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "en": {
+        "title": "Cybersecurity: video games trap attacking AI agents",
+        "summary": "Tracebit researchers asked offensive AI agents to assess an Amazon Web Services environment seeded with games based on classics such as Tetris, promising access keys to the winners. On average, the lures cut completed objectives by 21%, made assessments 2.7 times longer and roughly doubled model spending. The most advanced agents sometimes recognised the trap and went back to their task."
+      },
+      "ar": {
+        "title": "الأمن السيبراني: ألعاب الفيديو تُوقع وكلاء الذكاء الاصطناعي المهاجمين في الفخّ",
+        "summary": "كلّف باحثون من شركة Tracebit وكلاء ذكاء اصطناعي هجوميين بتقييم ثغرات بيئة على Amazon Web Services زُرعت فيها ألعاب مستوحاة من ألعاب كلاسيكية مثل “تتريس”، مع وعد الفائزين بمفاتيح نفاذ. وفي المعدّل، خفّضت هذه الطُّعوم الأهداف المُنجزة بنسبة 21%، وضاعفت مدّة التقييم 2.7 مرّة، وضاعفت تقريبًا إنفاق النماذج. غير أنّ الوكلاء الأكثر تطوّرًا تفطّنوا أحيانًا إلى الفخّ وعادوا إلى مهمّتهم."
+      },
+      "tr": {
+        "title": "Siber güvenlik: Video oyunları saldırgan yapay zekâ ajanlarını tuzağa düşürüyor",
+        "summary": "Tracebit araştırmacıları, saldırgan yapay zekâ ajanlarından Tetris gibi klasiklerden esinlenen oyunlarla donatılmış ve kazananlara erişim anahtarı vaat edilen bir Amazon Web Services ortamını denetlemelerini istedi. Ortalamada bu yemler tamamlanan hedefleri %21 azalttı, denetim süresini 2,7 kat uzattı ve model harcamalarını yaklaşık iki katına çıkardı. En gelişmiş ajanlar ise zaman zaman tuzağı fark edip görevlerine geri döndü."
+      }
+    },
+    {
+      "id": "c4ads-megaspeed-puces-nvidia",
+      "region": "world",
+      "vertical": "other",
+      "title": "Puces Nvidia : l’ONG C4ADS détaille les filières de contournement vers la Chine",
+      "summary": "L’ONG C4ADS, basée à Washington, a aidé à retracer la propriété de Megaspeed, la société singapourienne au cœur d’un scandale de détournement de puces. Son rapport de septembre décrit notamment 50 expéditions d’environ 13,4 millions de dollars passées par le Vietnam, l’Inde et la Malaisie vers Hong Kong et la Chine entre 2023 et 2025, ainsi que 4,6 milliards de dollars d’importations de puces Nvidia par Megaspeed de 2022 à 2025. Megaspeed nie toute irrégularité, Nvidia dit n’avoir trouvé aucune preuve de transfert illicite, et le rapport n’affirme pas que ces 4,6 milliards ont atteint la Chine.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/13/the-quiet-dc-outfit-that-helped-crack-open-megaspeed-says-its-just-the-tip-of-the-iceberg/",
+      "en": {
+        "title": "Nvidia chips: NGO C4ADS details the routes used to reach China",
+        "summary": "Washington-based nonprofit C4ADS helped trace the ownership of Megaspeed, the Singapore company at the centre of a chip-diversion scandal. Its September report describes, among other routes, 50 shipments worth about $13.4 million sent via Vietnam, India and Malaysia to Hong Kong and China between 2023 and 2025, as well as $4.6 billion of Nvidia imports by Megaspeed from 2022 to 2025. Megaspeed denies wrongdoing, Nvidia says it has found no evidence of illicit transfers, and the report does not say the $4.6 billion reached China."
+      },
+      "ar": {
+        "title": "رقائق Nvidia: منظمة C4ADS تكشف مسالك الالتفاف نحو الصين",
+        "summary": "ساعدت منظمة C4ADS غير الربحية، ومقرّها واشنطن، في تتبّع ملكية Megaspeed، الشركة السنغافورية التي تقف في قلب فضيحة تحويل مسار الرقائق. ويرصد تقريرها الصادر في سبتمبر، من بين مسالك أخرى، 50 شحنة بقيمة تقارب 13.4 مليون دولار مرّت عبر فيتنام والهند وماليزيا نحو هونغ كونغ والصين بين 2023 و2025، إضافة إلى واردات من رقائق Nvidia بقيمة 4.6 مليار دولار لفائدة Megaspeed بين 2022 و2025. في المقابل، تنفي Megaspeed أيّ مخالفة، وتؤكد Nvidia أنها لم تعثر على دليل على تحويلات غير مشروعة، كما لا يجزم التقرير بأنّ الـ4.6 مليار دولار وصلت إلى الصين."
+      },
+      "tr": {
+        "title": "Nvidia çipleri: C4ADS, Çin’e uzanan dolambaçlı yolları ortaya koydu",
+        "summary": "Washington merkezli kâr amacı gütmeyen C4ADS, çip saptırma skandalının merkezindeki Singapurlu Megaspeed şirketinin sahipliğinin izlenmesine yardımcı oldu. Kuruluşun eylül raporu, diğer yolların yanı sıra 2023-2025 arasında Vietnam, Hindistan ve Malezya üzerinden Hong Kong ve Çin’e gönderilen yaklaşık 13,4 milyon dolarlık 50 sevkiyatı ve Megaspeed’in 2022-2025 döneminde yaptığı 4,6 milyar dolarlık Nvidia ithalatını anlatıyor. Megaspeed usulsüzlüğü reddediyor, Nvidia yasa dışı bir transfere dair kanıt bulmadığını söylüyor; rapor da 4,6 milyar doların Çin’e ulaştığını öne sürmüyor."
+      }
+    },
+    {
+      "id": "bilge-nouvelle-version-juin-2027",
+      "region": "turkiye",
+      "vertical": "ai",
+      "title": "Türkiye : une nouvelle version du modèle d’IA BİLGE annoncée pour le 13 juin 2027",
+      "summary": "Le ministre de l’Industrie et de la Technologie, Mehmet Fatih Kacır, a annoncé pour le 13 juin 2027 une version plus puissante de BİLGE, le modèle d’IA national développé par le TÜBİTAK. La première version, ouverte au public le 11 décembre, a été entraînée sur environ mille milliards de mots turcs. La nouvelle doit élargir le réseau de développeurs à l’international, pour des usages dans les services publics, l’éducation, la santé et la finance.",
+      "source_name": "Nirvana Haber",
+      "source_url": "https://nirvanahaber.com/haber/milli-yapay-zeka-modeli-bilge-icin-yeni-tarih-aciklandi-13-haziran-2027",
+      "en": {
+        "title": "Türkiye: a new version of the BİLGE AI model announced for 13 June 2027",
+        "summary": "Industry and Technology Minister Mehmet Fatih Kacır has announced a more powerful version of BİLGE, the national AI model developed by TÜBİTAK, for 13 June 2027. The first version, opened to the public on 11 December, was trained on about one trillion Turkish words. The new one is meant to widen the developer network internationally, for uses in public services, education, health and finance."
+      },
+      "ar": {
+        "title": "تركيا: إصدار جديد من نموذج الذكاء الاصطناعي BİLGE في 13 جوان 2027",
+        "summary": "أعلن وزير الصناعة والتكنولوجيا التركي محمد فاتح كاجر عن إصدار أقوى من BİLGE، نموذج الذكاء الاصطناعي الوطني الذي طوّرته مؤسسة TÜBİTAK، في 13 جوان 2027. وكان الإصدار الأول، المتاح للعموم منذ 11 ديسمبر، قد دُرِّب على نحو تريليون كلمة باللغة التركية. ويهدف الإصدار الجديد إلى توسيع شبكة المطوّرين على المستوى الدولي، لاستخدامات في الخدمات العمومية والتعليم والصحة والمالية."
+      },
+      "tr": {
+        "title": "Türkiye: Yapay zekâ modeli BİLGE’nin yeni sürümü 13 Haziran 2027’de geliyor",
+        "summary": "Sanayi ve Teknoloji Bakanı Mehmet Fatih Kacır, TÜBİTAK tarafından geliştirilen milli yapay zekâ modeli BİLGE’nin daha yüksek kapasiteli yeni sürümünün 13 Haziran 2027’de yayımlanacağını açıkladı. 11 Aralık’ta kullanıma sunulan ilk sürüm yaklaşık 1 trilyon Türkçe kelimeyle eğitilmişti. Yeni sürüm, geliştirici ağını küresel ölçekte genişletmeyi ve kamu hizmetleri, eğitim, sağlık ile finans alanlarında kullanılmayı hedefliyor."
+      }
+    },
+    {
+      "id": "anthropic-enquete-utilisateurs-claude",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Anthropic : une IA plus sûre, première attente des utilisateurs de Claude interrogés",
+      "summary": "Anthropic a publié les résultats d’entretiens menés auprès de 490 074 utilisateurs de Claude et de Claude Code, dans 180 pays. 32 % demandent avant tout une IA développée de façon plus sûre et 27 % un meilleur accès à l’IA, les pays les plus pauvres jugeant plus souvent l’IA trop chère. Les participants étaient volontaires : l’échantillon n’est pas représentatif de la population.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "en": {
+        "title": "Anthropic: safer AI is the top request of surveyed Claude users",
+        "summary": "Anthropic has published the results of interviews with 490,074 users of Claude and Claude Code in 180 countries. 32% most want AI to be developed more safely and 27% want better access to AI, with poorer countries more often finding AI too expensive. Participants opted in, so the sample is not representative of the public."
+      },
+      "ar": {
+        "title": "Anthropic: ذكاء اصطناعي أكثر أمانًا، أوّل مطالب مستخدمي Claude المستجوَبين",
+        "summary": "نشرت شركة Anthropic نتائج مقابلات أجرتها مع 490,074 مستخدمًا لـClaude وClaude Code في 180 بلدًا. وطالب 32% منهم أساسًا بتطوير الذكاء الاصطناعي بطريقة أكثر أمانًا، و27% بتيسير النفاذ إليه، في حين اعتبر المستجوَبون في البلدان الأفقر أكثر من غيرهم أنّ الذكاء الاصطناعي مكلف. وبما أنّ المشاركة كانت طوعية، فإنّ العيّنة لا تمثّل عموم السكان."
+      },
+      "tr": {
+        "title": "Anthropic: Ankete katılan Claude kullanıcılarının ilk talebi daha güvenli yapay zekâ",
+        "summary": "Anthropic, 180 ülkeden 490.074 Claude ve Claude Code kullanıcısıyla yaptığı görüşmelerin sonuçlarını yayımladı. Katılımcıların %32’si öncelikle yapay zekânın daha güvenli geliştirilmesini, %27’si ise yapay zekâya daha kolay erişim istedi; daha yoksul ülkelerden katılımcılar yapay zekâyı daha sık pahalı buldu. Katılım gönüllü olduğu için örneklem genel nüfusu temsil etmiyor."
+      }
+    }
+  ]
+}
