@@ -37,7 +37,13 @@
           });
         }
       }
-      buttons.forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.setLang)));
+      // on a language page (one address per language), another language is another page: open it
+      buttons.forEach(button=>button.addEventListener('click',()=>{
+        const lang=button.dataset.setLang,own=document.documentElement.dataset.pageLang;
+        let pages=null;try{pages=JSON.parse(document.documentElement.dataset.langPages||'null')}catch{}
+        if(own&&lang!==own&&pages&&pages[lang]){try{localStorage.setItem('povtech-language',lang)}catch{}location.href=new URL(pages[lang],location.href).href;return}
+        setLanguage(lang);
+      }));
       let initial='ar'; // Arabic is the site's main language (decision of 11 December 2026)
       try{const saved=localStorage.getItem('povtech-language');if(languages.includes(saved))initial=saved}catch{}
       // ?lang=en|ar|tr in the address (used by search engines and shared links) wins over the saved choice

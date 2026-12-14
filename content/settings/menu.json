@@ -4,7 +4,8 @@
       "label_fr": "Accueil",
       "label_en": "Home",
       "label_ar": "الرئيسية",
-      "link": "index.html"
+      "link": "index.html",
+      "label_tr": "Ana sayfa"
     },
     {
       "label_fr": "Actualités",
@@ -144,6 +145,13 @@
           "link": "#contact"
         }
       ]
+    },
+    {
+      "label_fr": "Recherche",
+      "label_en": "Search",
+      "label_ar": "بحث",
+      "label_tr": "Ara",
+      "link": "recherche.html"
     }
   ]
 }

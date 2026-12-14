@@ -26,6 +26,9 @@ Les pages conçues à la main (accueil, Médias, Studio, Galerie, mentions léga
 - `src/` : pages et fichiers fixes (CSS, images, script)
 - `admin/` : le panneau (Sveltia CMS, compatible Decap) et sa configuration `config.yml`
 - `build.mjs` : fabrique le site dans `_site/` (`npm run build`)
+- `scripts/lang-sections.mjs` : pages par langue `/ar/`, `/fr/`, `/en/`, `/tr/`, recherche, page 404, flux RSS (`/ar/feed.xml`…)
+- `scripts/check.mjs` : vérifie le contenu et les liens (`npm run check`) ; le site n'est pas publié si une erreur est trouvée
+- `docs/AUDIT-PHASE-1.md` : audit technique et plan POV Tech 1.0
 
 ## Mise en service (une seule fois)
 
