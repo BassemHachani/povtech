@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  'déficit projeté en 2030': ['projected shortfall in 2030', 'عجز متوقَّع في 2030', '2030 için öngörülen açık'],
+  'solaire d’urgence': ['emergency solar', 'برنامج شمسي طارئ', 'acil güneş programı'],
+  'fin 2027': ['end of 2027', 'نهاية 2027', '2027 sonu'], 'premiers MW visés': ['first MW targeted', 'أولى الميغاواطات', 'ilk MW hedefi'],
+  'Cameroun · ministère de l’Eau et de l’Énergie': ['Cameroon · Ministry of Water and Energy', 'الكاميرون · وزارة المياه والطاقة', 'Kamerun · Su ve Enerji Bakanlığı'],
   '456 224': ['456,224', '456,224', '456.224'], 'box 5G · oct. 2026': ['5G home boxes · Oct 2026', 'موزّع منزلي 5G · أكتوبر 2026', '5G ev modemi · Ekim 2026'],
   '+183 %': ['+183%', '+183%', '+%183'], 'en un an': ['in one year', 'في سنة', 'bir yılda'],
   'Orange 2e': ['Orange 2nd', 'أورنج ثانية', 'Orange 2.'], 'devant Tunisie Telecom': ['ahead of Tunisie Telecom', 'أمام اتصالات تونس', 'Tunisie Telecom’un önünde'],
@@ -116,6 +120,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'cameroun-deficit-800-mw-programme-solaire-d-urgence': { t: 'diag',
+    photo: 'f:solar-power-plant-field-aerial-view-solar-panels_661209-26',
+    stats: [['800 MW', 'déficit projeté en 2030'], ['480 MW', 'solaire d’urgence'], ['fin 2027', 'premiers MW visés']], source: 'Cameroun · ministère de l’Eau et de l’Énergie' },
   'jerid-43-millions-de-dettes-d-electricite-sur-les-puits-des-oasis': { t: 'split',
     a: 'f:aerial-view-solar-power-plant_661209-40', labelA: 'SOLAIRE · 50 MW',
     b: 'f:date-palms-oasis-sahara-desert_268835-1300', labelB: 'PUITS · 43 MDT DE DETTES',
