@@ -7,6 +7,7 @@
 // 2. Marks the site as experimental: a « BÊTA » tag beside the logo and a note in the footer, in 4 languages.
 import fs from 'node:fs';
 import path from 'node:path';
+import { prerender, keepLanguageBlocks } from './i18n.mjs';
 
 const OUT = process.argv[2] || '_site';
 const OTHER = ['en', 'ar', 'tr'];
@@ -17,6 +18,32 @@ const attr = (tag, lang) => { const m = tag.match(new RegExp(`data-${lang}="([^"
 const metaContent = (s, re, value) => s.replace(re, m => m.replace(/content="[^"]*"/, `content="${value}"`));
 
 // ---------------------------------------------------------------- 1. language pages for articles
+// search index (Pagefind, run at the end of npm run build): only the language pages of articles are indexed,
+// one index per language, with the section and the story type as filters and the date for sorting
+const VERT = {
+  ai: ['AI & DeepTech', 'AI & DeepTech', 'الذكاء الاصطناعي', 'Yapay Zekâ & DeepTech'], fintech: ['Fintech', 'Fintech', 'التكنولوجيا المالية', 'Fintek'],
+  green: ['GreenTech', 'GreenTech', 'التكنولوجيا الخضراء', 'Yeşil Teknoloji'], mobility: ['Mobilité intelligente', 'Smart Mobility', 'التنقل الذكي', 'Akıllı Ulaşım'],
+  auto: ['Auto / New Tech', 'Auto / New Tech', 'السيارات والتقنيات الحديثة', 'Otomotiv / Yeni Teknoloji'], telecom: ['Télécoms & Connectivité', 'Telecoms & Connectivity', 'الاتصالات والربط', 'Telekom & Bağlantı'],
+  devices: ['Smart Devices', 'Smart Devices', 'الأجهزة الذكية', 'Akıllı Cihazlar'], corridor: ['Türkiye ↔ Afrique', 'Türkiye ↔ Africa', 'تركيا ↔ إفريقيا', 'Türkiye ↔ Afrika'],
+  other: ['Tech', 'Tech', 'تكنولوجيا', 'Teknoloji'],
+};
+const TYPE = { enquete: ['Enquêtes', 'Investigations', 'تحقيقات', 'Araştırmalar'], actualite: ['Actualités', 'News', 'أخبار', 'Haberler'] };
+const FILTER_NAME = { fr: ['rubrique', 'type'], en: ['section', 'type'], ar: ['القسم', 'النوع'], tr: ['bölüm', 'tür'] };
+const LI = { fr: 0, en: 1, ar: 2, tr: 3 };
+const attrEsc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+function searchable(s, slug, l) {
+  let a = {};
+  try { a = JSON.parse(fs.readFileSync(path.join('content', 'articles', `${slug}.json`), 'utf8')); } catch {}
+  const f = [];
+  if (VERT[a.vertical]) f.push(`${FILTER_NAME[l][0]}:${VERT[a.vertical][LI[l]]}`);
+  if (TYPE[a.section]) f.push(`${FILTER_NAME[l][1]}:${TYPE[a.section][LI[l]]}`);
+  const date = /^\d{4}-\d{2}-\d{2}/.test(a.date || '') ? ` data-pagefind-sort="date:${String(a.date).slice(0, 10)}"` : '';
+  // result picture: the page's own cover, as a full address (Pagefind would otherwise drop the /povtech/ folder)
+  const img = s.match(/<meta property="og:image" content="([^"]+)">/)?.[1];
+  const meta = img ? ` data-pagefind-meta="image:${attrEsc(img)}"` : '';
+  return s.replace(/<main\b/, `<main data-pagefind-body${f.length ? ` data-pagefind-filter="${attrEsc(f.join(', '))}"` : ''}${date}${meta}`);
+}
+
 const dir = path.join(OUT, 'articles');
 const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html') && !/-(fr|en|ar|tr)\.html$/.test(f)) : [];
 let made = 0;
@@ -55,6 +82,8 @@ for (const f of files) {
     // cover drawn in the reader's language, when it exists (scripts/covers.mjs)
     const m = ogImage.match(/\/(assets\/uploads\/covers\/[^/]+)\.jpg$/);
     if (m && fs.existsSync(path.join(OUT, `${m[1]}-${l}.jpg`))) s = metaContent(s, /<meta property="og:image"[^>]*>/, ogImage.replace(/\.jpg$/, `-${l}.jpg`));
+    // the page's text is written in its language, not only switched by JavaScript (scripts/i18n.mjs)
+    s = searchable(keepLanguageBlocks(prerender(s, l), l), slug, l);
     fs.writeFileSync(path.join(dir, fileOf(l)), s);
     made++;
   }

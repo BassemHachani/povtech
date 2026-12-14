@@ -24,6 +24,8 @@ jobs:
       - run: npm run build
         env:
           SITE_URL: https://bassemhachani.github.io/povtech
+      # content and link checks (scripts/check.mjs): a broken article stops the publication, the live site stays as it was
+      - run: npm run check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
