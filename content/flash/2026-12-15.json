@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-15",
+  "status": "published",
+  "items": [
+    {
+      "id": "tunisie-cour-des-comptes-ia-sanad",
+      "region": "tunisia",
+      "vertical": "ai",
+      "title": "Tunisie : la Cour des comptes lance « Sanad », sa plateforme d’intelligence artificielle",
+      "summary": "La Cour des comptes tunisienne a annoncé lundi la mise en service de la plateforme d’IA « Sanad ». L’outil repose sur « Diwan Bot », développé par la Cour des comptes libyenne, dont une équipe technique est venue l’installer et l’adapter à Tunis. Le lancement s’inscrit dans un accord de coopération entre les deux institutions sur l’IA appliquée au contrôle.",
+      "source_name": "Webmanagercenter",
+      "source_url": "https://www.webmanagercenter.com/2026/12/15/579330/cour-des-comptes-la-tunisie-lance-sa-plateforme-dia-sanad/",
+      "en": {
+        "title": "Tunisia: the Court of Audit launches “Sanad”, its artificial intelligence platform",
+        "summary": "Tunisia’s Court of Audit announced on Monday that its AI platform “Sanad” is now in service. The tool is built on “Diwan Bot”, developed by Libya’s Court of Audit, whose technical team came to Tunis to install it and adapt it. The launch is part of a cooperation agreement between the two institutions on AI in auditing."
+      },
+      "ar": {
+        "title": "تونس: محكمة المحاسبات تطلق منصّة الذكاء الاصطناعي «سند»",
+        "summary": "أعلنت محكمة المحاسبات التونسية يوم الإثنين دخول منصّة الذكاء الاصطناعي «سند» حيّز الاستغلال. وتقوم المنصّة على «ديوان بوت» الذي طوّره ديوان المحاسبة الليبي، إذ تولّى فريق فنّي ليبي تركيبها وتكييفها في تونس. ويندرج الإطلاق ضمن مذكّرة تعاون بين المؤسستين في مجال الذكاء الاصطناعي المطبّق على الرقابة."
+      },
+      "tr": {
+        "title": "Tunus: Sayıştay yapay zekâ platformu “Sanad”ı devreye aldı",
+        "summary": "Tunus Sayıştayı, yapay zekâ platformu “Sanad”ın pazartesi günü hizmete girdiğini duyurdu. Araç, Libya Sayıştayı’nın geliştirdiği “Diwan Bot” üzerine kuruldu; Libyalı bir teknik ekip platformu Tunus’ta kurup uyarladı. Bu adım, iki kurum arasında denetimde yapay zekâ kullanımına ilişkin iş birliği anlaşmasının parçası."
+      }
+    },
+    {
+      "id": "algerie-cable-medusa-europe-2027",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Algérie : le câble sous-marin Medusa doit relier le pays à l’Europe d’ici mi-2027",
+      "summary": "Le ministère algérien de la Poste et des Télécommunications a confirmé le 13 décembre le raccordement au câble Medusa, attendu à la fin du premier semestre 2027, avec deux stations d’atterrissement à Alger et à Collo. Les études maritimes sont terminées et la fabrication du câble doit s’achever en janvier. La bande passante consommée dans le pays est passée de 5 390 à 7 030 Gbit/s en un an, selon l’ARPCE.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1412-144407-internet-l-algerie-prepare-une-nouvelle-porte-d-acces-aux-reseaux-europeens",
+      "en": {
+        "title": "Algeria: the Medusa subsea cable is due to link the country to Europe by mid-2027",
+        "summary": "Algeria’s Ministry of Post and Telecommunications confirmed on 13 December the connection to the Medusa cable, expected by the end of the first half of 2027, with two landing stations in Algiers and Collo. Marine surveys are complete and cable manufacturing should finish in January. Bandwidth used in the country rose from 5,390 to 7,030 Gbit/s in one year, according to the regulator ARPCE."
+      },
+      "ar": {
+        "title": "الجزائر: كابل «ميدوزا» البحري يربط البلاد بأوروبا بحلول منتصف 2027",
+        "summary": "أكّدت وزارة البريد والمواصلات السلكية واللاسلكية الجزائرية في 13 ديسمبر الربط بكابل «ميدوزا» البحري، المنتظر مع نهاية السداسي الأول من 2027، عبر محطّتي إنزال في الجزائر العاصمة والقل. وقد انتهت الدراسات البحرية، على أن يكتمل تصنيع الكابل في جانفي. وارتفع استهلاك سعة الإنترنت في البلاد من 5,390 إلى 7,030 جيغابت في الثانية خلال عام، بحسب سلطة ضبط البريد والاتصالات الإلكترونية."
+      },
+      "tr": {
+        "title": "Cezayir: Medusa denizaltı kablosu ülkeyi 2027 ortasına kadar Avrupa’ya bağlayacak",
+        "summary": "Cezayir Posta ve Telekomünikasyon Bakanlığı, 13 Aralık’ta Medusa kablosuna bağlantıyı doğruladı; bağlantının 2027’nin ilk yarısının sonunda, Cezayir ve Collo’daki iki karaya çıkış istasyonuyla devreye girmesi bekleniyor. Deniz etütleri tamamlandı, kablonun üretimi ocak ayında bitecek. Düzenleyici kurum ARPCE’ye göre ülkede kullanılan bant genişliği bir yılda 5.390’dan 7.030 Gbit/sn’ye çıktı."
+      }
+    },
+    {
+      "id": "soudan-bugbounty-hackers-ethiques",
+      "region": "africa",
+      "vertical": "other",
+      "title": "Soudan : une plateforme nationale invite les hackers éthiques à signaler les failles",
+      "summary": "Le ministère soudanais de la Transformation numérique a lancé le 11 décembre BugBounty.sd, une plateforme qui centralise les signalements de vulnérabilités informatiques. Les hackers éthiques peuvent y déclarer des failles dans les systèmes des organisations participantes ; les primes financières sont prévues dans une phase ultérieure. L’Agence soudanaise de cybersécurité suivra le traitement des signalements.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1412-144393-soudan-les-hackers-ethiques-mobilises-pour-mieux-proteger-les-donnees-des-citoyens",
+      "en": {
+        "title": "Sudan: a national platform invites ethical hackers to report security flaws",
+        "summary": "Sudan’s Ministry of Digital Transformation launched BugBounty.sd on 11 December, a platform that centralises reports of IT vulnerabilities. Ethical hackers can report flaws in the systems of participating organisations; cash rewards are planned for a later phase. The Sudanese Cybersecurity Agency will monitor how reports are handled."
+      },
+      "ar": {
+        "title": "السودان: منصّة وطنية تدعو القراصنة الأخلاقيين إلى الإبلاغ عن الثغرات",
+        "summary": "أطلقت وزارة التحوّل الرقمي السودانية في 11 ديسمبر منصّة BugBounty.sd التي تجمع البلاغات عن الثغرات المعلوماتية في مكان واحد. ويمكن للقراصنة الأخلاقيين الإبلاغ عبرها عن ثغرات في أنظمة المؤسسات المشاركة، في حين تُرجأ المكافآت المالية إلى مرحلة لاحقة. وستتولّى الوكالة السودانية للأمن السيبراني متابعة معالجة البلاغات."
+      },
+      "tr": {
+        "title": "Sudan: Ulusal bir platform etik hackerları güvenlik açıklarını bildirmeye çağırıyor",
+        "summary": "Sudan Dijital Dönüşüm Bakanlığı, 11 Aralık’ta bilişim açıklarına ilişkin bildirimleri tek çatı altında toplayan BugBounty.sd platformunu başlattı. Etik hackerlar, katılımcı kurumların sistemlerindeki açıkları buradan bildirebiliyor; para ödülleri sonraki bir aşamada verilecek. Bildirimlerin nasıl ele alındığını Sudan Siber Güvenlik Ajansı izleyecek."
+      }
+    },
+    {
+      "id": "egypte-hub-centres-de-donnees",
+      "region": "mena",
+      "vertical": "telecom",
+      "title": "Égypte : le gouvernement veut faire du pays un pôle régional des centres de données",
+      "summary": "Une analyse du centre d’information du Conseil des ministres égyptien (IDSC) rappelle qu’environ 90 % du trafic internet entre l’Europe et l’Asie transite par l’Égypte via les câbles sous-marins. Les exportations numériques du pays sont passées de 6,9 à 7,4 milliards de dollars entre 2024 et 2025. Une stratégie nationale des centres de données est attendue au premier trimestre 2027.",
+      "source_name": "Daily News Egypt",
+      "source_url": "https://dailynewsegypt.com/2026/12/14/egypt-seeks-to-attract-data-centre-investments-as-global-spending-exceeds-270bn/",
+      "en": {
+        "title": "Egypt: the government wants to make the country a regional data centre hub",
+        "summary": "An analysis by the Egyptian Cabinet’s information centre (IDSC) notes that around 90% of Europe–Asia internet traffic passes through Egypt via subsea cables. The country’s digital exports rose from $6.9 billion in 2024 to $7.4 billion in 2025. A national data centre strategy is expected in the first quarter of 2027."
+      },
+      "ar": {
+        "title": "مصر: الحكومة تسعى إلى جعل البلاد مركزًا إقليميًا لمراكز البيانات",
+        "summary": "يذكّر تحليل لمركز المعلومات ودعم اتخاذ القرار التابع لمجلس الوزراء المصري بأنّ نحو 90% من حركة الإنترنت بين أوروبا وآسيا تمرّ عبر مصر من خلال الكابلات البحرية. وارتفعت الصادرات الرقمية المصرية من 6.9 إلى 7.4 مليار دولار بين 2024 و2025. ومن المنتظر صدور استراتيجية وطنية لمراكز البيانات في الربع الأول من 2027."
+      },
+      "tr": {
+        "title": "Mısır: Hükümet ülkeyi bölgesel bir veri merkezi üssüne dönüştürmek istiyor",
+        "summary": "Mısır Bakanlar Kurulu’na bağlı bilgi merkezi IDSC’nin analizine göre Avrupa ile Asya arasındaki internet trafiğinin yaklaşık %90’ı denizaltı kabloları üzerinden Mısır’dan geçiyor. Ülkenin dijital ihracatı 2024’te 6,9 milyar dolardan 2025’te 7,4 milyar dolara yükseldi. Ulusal veri merkezi stratejisinin 2027’nin ilk çeyreğinde açıklanması bekleniyor."
+      }
+    },
+    {
+      "id": "turkiye-smartalpha-echographie-ia",
+      "region": "turkiye",
+      "vertical": "ai",
+      "title": "Türkiye : un logiciel d’IA turc pour guider les échographies utilisé dans 40 pays",
+      "summary": "Développé en cinq ans à l’ODTÜ Teknokent d’Ankara par la société SmartAlpha, ce logiciel guide en temps réel les soignants pendant une échographie. Selon son cofondateur, il a obtenu une autorisation d’usage et de mise sur le marché dans 40 pays, dont les États-Unis. L’entreprise prévoit d’ajouter une fonction d’aide au diagnostic d’ici un an, d’abord pour les blessures sportives.",
+      "source_name": "Merhaba Haber (Anadolu Ajansı)",
+      "source_url": "https://merhabahaber.com/yerli-yapay-zeka-40-ulkede-kullaniliyor-1955591h.htm",
+      "en": {
+        "title": "Türkiye: Turkish AI software that guides ultrasound scans is used in 40 countries",
+        "summary": "Developed over five years at ODTÜ Teknokent in Ankara by the company SmartAlpha, the software guides health workers in real time during an ultrasound scan. According to its co-founder, it has received use and market approval in 40 countries, including the United States. The company plans to add a diagnostic support feature within a year, starting with sports injuries."
+      },
+      "ar": {
+        "title": "تركيا: برنامج ذكاء اصطناعي تركي لتوجيه الفحص بالموجات فوق الصوتية يُستخدم في 40 بلدًا",
+        "summary": "طوّرت شركة SmartAlpha هذا البرنامج على مدى خمس سنوات في حاضنة ODTÜ Teknokent بأنقرة، وهو يوجّه العاملين في الصحة لحظة بلحظة أثناء الفحص بالموجات فوق الصوتية. وبحسب أحد مؤسّسي الشركة، حصل البرنامج على ترخيص الاستخدام والتسويق في 40 بلدًا، من بينها الولايات المتحدة. وتعتزم الشركة إضافة وظيفة للمساعدة على التشخيص في غضون عام، بدءًا بالإصابات الرياضية."
+      },
+      "tr": {
+        "title": "Türkiye: Ultrason taramalarına rehberlik eden yerli yapay zekâ yazılımı 40 ülkede kullanılıyor",
+        "summary": "SmartAlpha tarafından Ankara’daki ODTÜ Teknokent’te yaklaşık beş yılda geliştirilen yazılım, ultrason taraması sırasında sağlık çalışanlarına gerçek zamanlı rehberlik ediyor. Şirketin kurucu ortağına göre ürün, ABD dahil 40 ülkede kullanım ve pazar onayı aldı. Şirket, yaklaşık bir yıl içinde önce spor yaralanmalarına yönelik bir tanı destek özelliği eklemeyi planlıyor."
+      }
+    },
+    {
+      "id": "perplexity-valorisation-35-milliards",
+      "region": "world",
+      "vertical": "ai",
+      "title": "IA : Perplexity valorisée 35 milliards de dollars, avec le soutien de Nvidia",
+      "summary": "Le moteur de recherche à base d’IA a bouclé une levée de fonds à une valorisation de 35 milliards de dollars, avec une participation importante de Nvidia, selon son patron Aravind Srinivas. Le montant levé n’a pas été communiqué. En septembre 2025, Perplexity était valorisée 20 milliards de dollars ; les entreprises représentent désormais 48 % de son chiffre d’affaires, selon la société.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
+      "en": {
+        "title": "AI: Perplexity valued at $35 billion, with backing from Nvidia",
+        "summary": "The AI search company has closed a funding round at a $35 billion valuation, with substantial participation from Nvidia, according to its CEO Aravind Srinivas. The amount raised was not disclosed. In September 2025, Perplexity was valued at $20 billion; businesses now account for 48% of its revenue, according to the company."
+      },
+      "ar": {
+        "title": "الذكاء الاصطناعي: تقييم Perplexity يبلغ 35 مليار دولار بدعم من Nvidia",
+        "summary": "أنهى محرّك البحث القائم على الذكاء الاصطناعي جولة تمويل بتقييم قدره 35 مليار دولار، بمساهمة كبيرة من Nvidia، وفق رئيسه التنفيذي أرافيند سرينيفاس. ولم يُكشف عن قيمة المبلغ المجمَّع. وكان تقييم Perplexity في سبتمبر 2025 يبلغ 20 مليار دولار، فيما صارت المؤسسات تمثّل 48% من إيراداتها بحسب الشركة."
+      },
+      "tr": {
+        "title": "Yapay zekâ: Perplexity, Nvidia desteğiyle 35 milyar dolar değerlemeye ulaştı",
+        "summary": "Yapay zekâ tabanlı arama şirketi, CEO’su Aravind Srinivas’a göre Nvidia’nın önemli katkısıyla 35 milyar dolar değerleme üzerinden bir yatırım turunu tamamladı. Toplanan tutar açıklanmadı. Perplexity’nin değerlemesi Eylül 2025’te 20 milyar dolardı; şirkete göre gelirlerinin %48’i artık kurumsal müşterilerden geliyor."
+      }
+    },
+    {
+      "id": "oracle-resultats-ia-financement-2030",
+      "region": "americas",
+      "vertical": "ai",
+      "title": "Oracle se dit financé jusqu’en 2030 pour ses infrastructures d’IA",
+      "summary": "Oracle affirme avoir sécurisé le financement de ses investissements jusqu’à l’exercice 2030, hors refinancement de sa dette. Son chiffre d’affaires trimestriel a progressé de 38 %, à 22,1 milliards de dollars, mais le flux de trésorerie disponible est négatif de 24,4 milliards. Le groupe dit aussi avoir revendu en 6,5 heures, 12 % plus cher, le cluster de GPU que Microsoft n’a pas renouvelé.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out",
+      "en": {
+        "title": "Oracle says it is funded through 2030 for its AI infrastructure",
+        "summary": "Oracle says it has secured funding for its investments through fiscal 2030, excluding debt refinancing. Quarterly revenue rose 38% to $22.1 billion, but free cash flow was negative at $24.4 billion. The company also says it resold the GPU cluster Microsoft did not renew within 6.5 hours, at a 12% premium."
+      },
+      "ar": {
+        "title": "Oracle تؤكّد أنّ تمويل بنيتها التحتية للذكاء الاصطناعي مضمون حتى 2030",
+        "summary": "تقول Oracle إنها أمّنت تمويل استثماراتها حتى السنة المالية 2030، دون احتساب إعادة تمويل ديونها. وارتفعت إيراداتها الفصلية بنسبة 38% لتبلغ 22.1 مليار دولار، غير أنّ تدفّقها النقدي الحرّ جاء سلبيًا بقيمة 24.4 مليار دولار. كما تقول الشركة إنها أعادت بيع مجموعة وحدات معالجة الرسوميات التي لم تجدّدها Microsoft في غضون 6.5 ساعات وبسعر أعلى بنسبة 12%."
+      },
+      "tr": {
+        "title": "Oracle, yapay zekâ altyapısı için 2030’a kadar finansmanının hazır olduğunu söylüyor",
+        "summary": "Oracle, borç yeniden finansmanı hariç, yatırımlarının 2030 mali yılına kadar finansmanını güvence altına aldığını açıkladı. Çeyreklik geliri %38 artışla 22,1 milyar dolara ulaştı, ancak serbest nakit akışı 24,4 milyar dolar negatif oldu. Şirket ayrıca Microsoft’un yenilemediği GPU kümesini 6,5 saat içinde %12 daha yüksek fiyata yeniden sattığını belirtti."
+      }
+    },
+    {
+      "id": "nemesiis-serveurs-gouvernement-americain",
+      "region": "americas",
+      "vertical": "other",
+      "title": "Cybersécurité : la faille NemesIIS exploitée contre 81 serveurs du gouvernement américain",
+      "summary": "Une faille critique du .NET Framework, baptisée NemesIIS et corrigée par Microsoft le 8 décembre, a été exploitée quelques heures après la publication du correctif. Selon la société Infrawatch, 81 serveurs du gouvernement américain ont été compromis en moins de 13 heures, probablement à l’aide d’un outil d’IA automatisant les attaques. Huntress compte au moins 3 395 serveurs touchés dans 3 066 organisations au 12 décembre.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
+      "en": {
+        "title": "Cybersecurity: NemesIIS flaw exploited against 81 US government servers",
+        "summary": "A critical .NET Framework flaw dubbed NemesIIS, patched by Microsoft on 8 December, was exploited within hours of the fix being released. According to Infrawatch, 81 US government servers were compromised in under 13 hours, probably with an AI tool that automates attacks. Huntress counted at least 3,395 affected servers across 3,066 organisations as of 12 December."
+      },
+      "ar": {
+        "title": "الأمن السيبراني: استغلال ثغرة NemesIIS ضدّ 81 خادمًا للحكومة الأمريكية",
+        "summary": "استُغلّت ثغرة حرجة في إطار .NET Framework تُعرف باسم NemesIIS، أصلحتها Microsoft في 8 ديسمبر، بعد ساعات قليلة من نشر التحديث. وبحسب شركة Infrawatch، اختُرق 81 خادمًا تابعًا للحكومة الأمريكية في أقلّ من 13 ساعة، على الأرجح بواسطة أداة ذكاء اصطناعي تؤتمت الهجمات. وأحصت شركة Huntress ما لا يقلّ عن 3,395 خادمًا متضرّرًا في 3,066 مؤسسة إلى غاية 12 ديسمبر."
+      },
+      "tr": {
+        "title": "Siber güvenlik: NemesIIS açığı 81 ABD hükümet sunucusuna karşı kullanıldı",
+        "summary": "Microsoft’un 8 Aralık’ta yamaladığı, NemesIIS adı verilen kritik .NET Framework açığı, yamanın yayımlanmasından saatler sonra istismar edilmeye başlandı. Infrawatch’a göre 81 ABD hükümet sunucusu, büyük olasılıkla saldırıları otomatikleştiren bir yapay zekâ aracıyla, 13 saatten kısa sürede ele geçirildi. Huntress, 12 Aralık itibarıyla 3.066 kurumda en az 3.395 sunucunun etkilendiğini tespit etti."
+      }
+    }
+  ]
+}
