@@ -145,13 +145,6 @@
           "link": "#contact"
         }
       ]
-    },
-    {
-      "label_fr": "Recherche",
-      "label_en": "Search",
-      "label_ar": "بحث",
-      "label_tr": "Ara",
-      "link": "recherche.html"
     }
   ]
 }
