@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '13,7 M': ['13.7M', '13.7 مليون', '13,7 milyon'], 'smartphones · T3 2026': ['smartphones · Q3 2026', 'هاتف ذكي · الربع الثالث 2026', 'akıllı telefon · 2026 3. çeyrek'],
+  '−40 %': ['−40%', '−40%', '−%40'], 'sur un an': ['year on year', 'في سنة', 'bir yılda'],
+  '222 $': ['$222', '222 دولارًا', '222 $'], 'prix moyen record': ['record average price', 'متوسّط سعر قياسي', 'rekor ortalama fiyat'],
+  'Afrique · données Omdia': ['Africa · Omdia data', 'إفريقيا · بيانات Omdia', 'Afrika · Omdia verileri'],
   '8,5 M€': ['€8.5M', '8.5 مليون يورو', '8,5 M€'], 'don italien': ['Italian grant', 'هبة إيطالية', 'İtalyan hibesi'],
   '+1 000': ['1,000+', 'أكثر من 1,000', '1.000+'], 'bâtiments municipaux': ['municipal buildings', 'مبنى بلدي', 'belediye binası'],
   'début des travaux': ['work starts', 'انطلاق التنفيذ', 'uygulama başlıyor'], 'Tunisie · ANME': ['Tunisia · ANME', 'تونس · وكالة التحكم في الطاقة', 'Tunus · ANME'],
@@ -123,6 +127,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'afrique-smartphones-moins-40-pourcent-prix-record': { t: 'diag',
+    photo: 'f:tablet-smartphones-watches_23-2147791601',
+    stats: [['13,7 M', 'smartphones · T3 2026'], ['−40 %', 'sur un an'], ['222 $', 'prix moyen record']], source: 'Afrique · données Omdia' },
   'solaire-1000-batiments-municipaux-don-italien-8-5-millions': { t: 'diag',
     photo: 'f:solar-panels-roof-solar-cell_335224-1312',
     stats: [['8,5 M€', 'don italien'], ['+1 000', 'bâtiments municipaux'], ['2027', 'début des travaux']], source: 'Tunisie · ANME' },
