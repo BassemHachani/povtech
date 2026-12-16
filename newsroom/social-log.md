@@ -27,3 +27,4 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-16 | afrique-smartphones-moins-40-pourcent-prix-record | Facebook | AR | 08:16 |
 | 2026-12-16 | atb-tappy-smartphone-terminal-de-paiement-45-900-tpe | Facebook | FR | 10:32 |
 | 2026-12-16 | atb-tappy-smartphone-terminal-de-paiement-45-900-tpe | Facebook | AR | 10:37 |
+| 2026-12-16 | daqiqa-tech-atb-tappy (Reel vidéo) | Facebook | AR | 20:00 |
