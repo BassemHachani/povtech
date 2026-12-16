@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-16",
+  "status": "published",
+  "items": [
+    {
+      "id": "tunisie-telecoms-chiffre-affaires-octobre",
+      "region": "tunisia",
+      "vertical": "telecom",
+      "title": "Tunisie : le chiffre d’affaires des télécoms atteint 334,1 millions de dinars en octobre",
+      "summary": "Selon l’Instance nationale des télécommunications (INT), les revenus du secteur ont progressé de 19,7 millions de dinars sur un an en octobre 2026. Les abonnements à l’internet fixe sans fil (FWA) atteignent 456 224, contre 9 425 au lancement de la 5G en février 2025. L’INT précise que les chiffres d’affaires restent provisoires en attendant leur certification.",
+      "source_name": "La Presse de Tunisie",
+      "source_url": "https://www.lapresse.tn/2026/12/15/telecommunications-le-chiffre-daffaires-atteint-3341-md-en-octobre-2026/",
+      "en": {
+        "title": "Tunisia: telecom revenue reaches 334.1 million dinars in October",
+        "summary": "According to the national telecom authority (INT), sector revenue rose by 19.7 million dinars year on year in October 2026. Fixed wireless access (FWA) subscriptions reached 456,224, up from 9,425 at the 5G launch in February 2025. The INT says the revenue figures are provisional pending certification."
+      },
+      "ar": {
+        "title": "رقم معاملات قطاع الاتصالات في تونس يبلغ 334.1 مليون دينار في أكتوبر",
+        "summary": "بحسب الهيئة الوطنية للاتصالات، ارتفعت إيرادات القطاع بـ19.7 مليون دينار على أساس سنوي في أكتوبر 2026. وبلغ عدد اشتراكات الإنترنت القار اللاسلكي (FWA) ‏456,224 اشتراكًا، مقابل 9,425 عند إطلاق الجيل الخامس في فيفري 2025. وتنبّه الهيئة إلى أنّ أرقام المعاملات تبقى وقتية في انتظار المصادقة عليها."
+      },
+      "tr": {
+        "title": "Tunus: Telekom sektörünün cirosu ekimde 334,1 milyon dinara ulaştı",
+        "summary": "Tunus Ulusal Telekomünikasyon Kurumu’na (INT) göre sektör gelirleri Ekim 2026’da yıllık bazda 19,7 milyon dinar arttı. Sabit kablosuz erişim (FWA) abonelikleri, Şubat 2025’teki 5G lansmanındaki 9.425’ten 456.224’e yükseldi. INT, ciro rakamlarının onaylanana kadar geçici olduğunu belirtiyor."
+      }
+    },
+    {
+      "id": "madagascar-loi-communications-electroniques",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Madagascar : les députés adoptent une nouvelle loi sur les télécoms et l’hébergement des données",
+      "summary": "L’Assemblée nationale a adopté le 10 décembre un projet de loi sur les communications électroniques qui doit remplacer le texte de 2005. Il crée cinq catégories de licences, encadre le partage d’infrastructures et impose d’héberger localement les données produites dans le pays, avec des exemptions pour les petites structures. Le texte n’est pas encore entré en vigueur.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1512-144430-telecoms-satellites-donnees-ce-que-le-nouveau-projet-de-loi-va-changer-a-madagascar",
+      "en": {
+        "title": "Madagascar: lawmakers pass a new telecom and data hosting law",
+        "summary": "On 10 December the National Assembly adopted a bill on electronic communications meant to replace the 2005 law. It creates five licence categories, regulates infrastructure sharing and requires data generated in the country to be hosted locally, with exemptions for small entities. The law is not yet in force."
+      },
+      "ar": {
+        "title": "مدغشقر: البرلمان يصادق على قانون جديد للاتصالات وإيواء البيانات",
+        "summary": "صادقت الجمعية الوطنية في 10 ديسمبر على مشروع قانون للاتصالات الإلكترونية يُفترض أن يعوّض قانون 2005. ويُحدث النص خمسة أصناف من التراخيص، وينظّم تقاسم البنية التحتية، ويفرض إيواء البيانات المنتَجة في البلاد محليًا، مع استثناءات للهياكل الصغيرة. غير أنّ القانون لم يدخل بعدُ حيّز التنفيذ."
+      },
+      "tr": {
+        "title": "Madagaskar: Milletvekilleri telekom ve veri barındırma konusunda yeni bir yasayı kabul etti",
+        "summary": "Ulusal Meclis 10 Aralık’ta 2005 tarihli yasanın yerini alacak elektronik haberleşme tasarısını kabul etti. Tasarı beş lisans kategorisi oluşturuyor, altyapı paylaşımını düzenliyor ve ülkede üretilen verilerin yerel olarak barındırılmasını zorunlu kılıyor; küçük kuruluşlar için muafiyetler var. Yasa henüz yürürlüğe girmedi."
+      }
+    },
+    {
+      "id": "liberia-lta-evaluation-reseaux",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Liberia : le régulateur évalue les réseaux mobiles pour fixer ses priorités de 2027",
+      "summary": "L’autorité des télécoms (LTA) a lancé une campagne nationale de mesure de la qualité des réseaux des opérateurs. Selon son rapport du premier semestre 2025, 98 % de la population est couverte par le mobile et 93 % par la 4G, mais des lacunes subsistent dans 73 districts de 11 comtés. D’après l’UIT, près de 70 % des Libériens n’utilisaient pas internet en 2024.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1512-144435-liberia-le-regulateur-evalue-les-reseaux-telecoms-pour-definir-ses-priorites-en-2027",
+      "en": {
+        "title": "Liberia: regulator assesses mobile networks to set 2027 priorities",
+        "summary": "The Liberia Telecommunications Authority (LTA) has launched a nationwide campaign to measure operators’ network quality. Its report for the first half of 2025 says 98% of the population is covered by mobile networks and 93% by 4G, but gaps remain in 73 districts across 11 counties. According to the ITU, nearly 70% of Liberians did not use the internet in 2024."
+      },
+      "ar": {
+        "title": "ليبيريا: هيئة التعديل تقيّم شبكات الهاتف المحمول لتحديد أولويات 2027",
+        "summary": "أطلقت هيئة الاتصالات الليبيرية حملة وطنية لقياس جودة شبكات المشغّلين. وبحسب تقريرها عن النصف الأول من 2025، تغطّي شبكات الهاتف المحمول 98% من السكان والجيل الرابع 93%، غير أنّ النقائص ما تزال قائمة في 73 مقاطعة موزّعة على 11 محافظة. ووفق الاتحاد الدولي للاتصالات، لم يستخدم قرابة 70% من الليبيريين الإنترنت في 2024."
+      },
+      "tr": {
+        "title": "Liberya: Düzenleyici kurum, 2027 önceliklerini belirlemek için mobil ağları değerlendiriyor",
+        "summary": "Liberya Telekomünikasyon Kurumu (LTA), operatörlerin ağ kalitesini ölçmek için ulusal bir kampanya başlattı. Kurumun 2025’in ilk yarısına ait raporuna göre nüfusun %98’i mobil ağlarla, %93’ü 4G ile kapsanıyor; ancak 11 ilçedeki 73 bölgede eksiklikler sürüyor. ITU’ya göre Liberyalıların yaklaşık %70’i 2024’te interneti kullanmadı."
+      }
+    },
+    {
+      "id": "gabon-portail-unifie-services-publics",
+      "region": "africa",
+      "vertical": "other",
+      "title": "Gabon : un portail unique pour les démarches administratives en préparation",
+      "summary": "Des discussions techniques se tiennent du 14 au 17 décembre entre les administrations gabonaises et le consortium émirien Tahaluf – National Pulse Group. Le portail doit regrouper l’état civil, la fiscalité, la sécurité sociale, la santé, l’éducation ou la justice en reliant les systèmes d’information des administrations. Selon l’ARCEP, environ 40 % de la population utilisait l’internet mobile en 2026, pour une couverture 4G de 95 %.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1512-144448-gabon-vers-une-plateforme-unifiee-pour-simplifier-les-demarches-administratives",
+      "en": {
+        "title": "Gabon: a single portal for public services is in preparation",
+        "summary": "Technical talks are being held from 14 to 17 December between Gabonese administrations and the Emirati consortium Tahaluf – National Pulse Group. The portal is meant to bring together civil status, taxation, social security, health, education and justice by connecting the administrations’ information systems. According to the regulator ARCEP, about 40% of the population used mobile internet in 2026, against 95% 4G coverage."
+      },
+      "ar": {
+        "title": "الغابون: بوابة موحّدة للخدمات الإدارية قيد الإعداد",
+        "summary": "تُعقد من 14 إلى 17 ديسمبر محادثات فنية بين الإدارات الغابونية والتحالف الإماراتي «تحالف – ناشيونال بالس غروب». ويُفترض أن تجمع البوابة خدمات الحالة المدنية والجباية والضمان الاجتماعي والصحة والتعليم والعدالة عبر ربط الأنظمة المعلوماتية للإدارات. وبحسب هيئة التعديل ARCEP، استخدم نحو 40% من السكان الإنترنت عبر الهاتف المحمول في 2026، في حين تبلغ تغطية الجيل الرابع 95%."
+      },
+      "tr": {
+        "title": "Gabon: Kamu hizmetleri için tek bir portal hazırlanıyor",
+        "summary": "Gabon idareleri ile BAE merkezli Tahaluf – National Pulse Group konsorsiyumu arasında 14-17 Aralık tarihlerinde teknik görüşmeler yapılıyor. Portalın, idarelerin bilgi sistemlerini birbirine bağlayarak nüfus, vergi, sosyal güvenlik, sağlık, eğitim ve adalet hizmetlerini bir araya getirmesi planlanıyor. Düzenleyici ARCEP’e göre nüfusun yaklaşık %40’ı 2026’da mobil internet kullandı; 4G kapsaması ise %95."
+      }
+    },
+    {
+      "id": "egypte-fonds-startups-ni-capital",
+      "region": "mena",
+      "vertical": "fintech",
+      "title": "Égypte : un fonds d’investissement dédié aux startups en préparation avec NI Capital",
+      "summary": "Le ministre du Plan, Ahmed Rostom, a annoncé que l’Égypte travaillait avec NI Capital à un fonds consacré aux startups. Ce projet s’inscrit dans la Charte des startups, qui vise à mobiliser 1 milliard de dollars sur cinq ans et à soutenir 5 000 jeunes pousses. Le programme Qimam ambitionne par ailleurs au moins cinq licornes égyptiennes d’ici 2031.",
+      "source_name": "Daily News Egypt",
+      "source_url": "https://dailynewsegypt.com/2026/12/14/egypt-ni-capital-develop-investment-fund-to-support-start-ups/",
+      "en": {
+        "title": "Egypt: a start-up investment fund in preparation with NI Capital",
+        "summary": "Planning Minister Ahmed Rostom said Egypt is working with NI Capital on a fund dedicated to start-ups. The project is part of the Start-up Charter, which aims to mobilise $1 billion over five years and support 5,000 start-ups. The Qimam programme also aims for at least five Egyptian unicorns by 2031."
+      },
+      "ar": {
+        "title": "مصر: صندوق استثمار مخصّص للشركات الناشئة قيد الإعداد مع «إن آي كابيتال»",
+        "summary": "أعلن وزير التخطيط أحمد رستم أنّ مصر تعمل مع «إن آي كابيتال» على صندوق مخصّص للشركات الناشئة. ويندرج المشروع ضمن ميثاق الشركات الناشئة الذي يستهدف تعبئة مليار دولار على خمس سنوات ودعم 5,000 شركة ناشئة. كما يطمح برنامج «قمم» إلى دعم خمس شركات مصرية على الأقل لتبلغ مرتبة “اليونيكورن” بحلول 2031."
+      },
+      "tr": {
+        "title": "Mısır: NI Capital ile girişimlere özel bir yatırım fonu hazırlanıyor",
+        "summary": "Planlama Bakanı Ahmed Rostom, Mısır’ın NI Capital ile girişimlere ayrılmış bir fon üzerinde çalıştığını açıkladı. Proje, beş yılda 1 milyar dolar seferber etmeyi ve 5.000 girişimi desteklemeyi hedefleyen Girişim Şartı’nın parçası. Qimam programı ise 2031’e kadar en az beş Mısırlı unicorn hedefliyor."
+      }
+    },
+    {
+      "id": "deutz-serdia-attaque-chaine-approvisionnement",
+      "region": "europe",
+      "vertical": "other",
+      "title": "Cybersécurité : des mises à jour piégées d’un logiciel du motoriste Deutz touchent des centaines d’entreprises",
+      "summary": "Des pirates ont compromis le domaine qui distribuait les mises à jour du logiciel de diagnostic SerDia de l’allemand Deutz pour y glisser un programme voleur d’identifiants. Microsoft estime que plus d’un millier d’appareils dans des centaines d’entreprises ont été infectés depuis le 2 décembre. Selon Microsoft, l’attaque a probablement été automatisée par un outil offensif fondé sur des agents d’IA.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/",
+      "en": {
+        "title": "Cybersecurity: tampered updates of Deutz engine software hit hundreds of companies",
+        "summary": "Hackers compromised the domain serving updates for German engine maker Deutz’s SerDia diagnostic software and used it to push credential-stealing code. Microsoft estimates that more than a thousand devices across hundreds of enterprises have been infected since 2 December. According to Microsoft, the attack was likely automated with an agentic AI offensive framework."
+      },
+      "ar": {
+        "title": "الأمن السيبراني: تحديثات ملغومة لبرنامج من شركة المحرّكات Deutz تصيب مئات المؤسسات",
+        "summary": "اخترق قراصنة النطاق الذي يوزّع تحديثات برنامج التشخيص SerDia التابع لشركة Deutz الألمانية، ودسّوا فيه برمجية لسرقة بيانات الدخول. وتقدّر Microsoft أنّ أكثر من ألف جهاز في مئات المؤسسات أُصيبت منذ 2 ديسمبر. ووفق Microsoft، يُرجّح أن يكون الهجوم قد أُدير آليًا بأداة هجومية قائمة على وكلاء الذكاء الاصطناعي."
+      },
+      "tr": {
+        "title": "Siber güvenlik: Motor üreticisi Deutz’un yazılımına ait tuzaklı güncellemeler yüzlerce şirketi etkiledi",
+        "summary": "Saldırganlar, Alman motor üreticisi Deutz’un SerDia teşhis yazılımının güncellemelerini dağıtan alan adını ele geçirerek kimlik bilgisi çalan kod yaydı. Microsoft, 2 Aralık’tan bu yana yüzlerce şirkette binden fazla cihazın etkilendiğini tahmin ediyor. Microsoft’a göre saldırı büyük olasılıkla yapay zekâ ajanlarına dayalı bir saldırı aracıyla otomatikleştirildi."
+      }
+    },
+    {
+      "id": "nvidia-nemotron-decision-modele-ouvert",
+      "region": "world",
+      "vertical": "ai",
+      "title": "IA : Nvidia publie Nemotron 3.5 Decision, un petit modèle ouvert pour les tâches répétitives",
+      "summary": "Nvidia a mis en ligne un modèle à poids ouverts de 8 milliards de paramètres, conçu pour remplacer les grands modèles de langage sur des tâches simples, souvent au sein d’agents d’IA. Cette catégorie des « modèles de décision » représentait en novembre un quart des requêtes sur la passerelle IA de Vercel. Selon Nvidia, des entreprises comme SAP, ServiceNow ou CrowdStrike l’utilisent déjà.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+      "en": {
+        "title": "AI: Nvidia releases Nemotron 3.5 Decision, a small open model for repetitive tasks",
+        "summary": "Nvidia has released an 8-billion-parameter open-weight model designed to replace large language models on simple tasks, often inside AI agents. This category of “decision models” accounted for a quarter of requests on Vercel’s AI gateway in November. According to Nvidia, companies such as SAP, ServiceNow and CrowdStrike already use it."
+      },
+      "ar": {
+        "title": "الذكاء الاصطناعي: Nvidia تطلق Nemotron 3.5 Decision، نموذجًا مفتوحًا صغيرًا للمهام المتكرّرة",
+        "summary": "نشرت Nvidia نموذجًا مفتوح الأوزان بـ8 مليارات مُعامل، صُمّم ليحلّ محلّ النماذج اللغوية الكبيرة في المهام البسيطة، غالبًا داخل وكلاء الذكاء الاصطناعي. ومثّلت فئة “نماذج القرار” هذه ربع الطلبات على بوابة الذكاء الاصطناعي لـVercel في نوفمبر. وبحسب Nvidia، تستخدمه شركات مثل SAP وServiceNow وCrowdStrike."
+      },
+      "tr": {
+        "title": "Yapay zekâ: Nvidia, tekrarlayan görevler için küçük ve açık bir model olan Nemotron 3.5 Decision’ı yayımladı",
+        "summary": "Nvidia, basit görevlerde, çoğunlukla yapay zekâ ajanlarının içinde büyük dil modellerinin yerini alması için tasarlanan 8 milyar parametreli açık ağırlıklı bir model yayımladı. “Karar modelleri” adı verilen bu kategori, kasımda Vercel’in yapay zekâ ağ geçidindeki isteklerin dörtte birini oluşturdu. Nvidia’ya göre SAP, ServiceNow ve CrowdStrike gibi şirketler modeli şimdiden kullanıyor."
+      }
+    },
+    {
+      "id": "goodfire-levee-200-millions",
+      "region": "americas",
+      "vertical": "ai",
+      "title": "Sécurité de l’IA : Goodfire, auditeur d’OpenAI, lève 200 millions de dollars",
+      "summary": "La startup américaine, qui aide les laboratoires à comprendre le fonctionnement interne des modèles d’IA, a bouclé une série C menée par NEA, selon l’entreprise. D’après Semafor, la société est désormais valorisée 2,1 milliards de dollars. Fondée en juin 2024, Goodfire compte parmi les auditeurs externes engagés par OpenAI.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+      "en": {
+        "title": "AI safety: Goodfire, an OpenAI auditor, raises $200 million",
+        "summary": "The US startup, which helps labs understand the inner workings of AI models, closed a Series C round led by NEA, according to the company. Semafor reports that it is now valued at $2.1 billion. Founded in June 2024, Goodfire is one of the outside auditors hired by OpenAI."
+      },
+      "ar": {
+        "title": "أمان الذكاء الاصطناعي: Goodfire، إحدى جهات تدقيق OpenAI، تجمع 200 مليون دولار",
+        "summary": "أنهت الشركة الأمريكية الناشئة، التي تساعد المختبرات على فهم الآليات الداخلية لنماذج الذكاء الاصطناعي، جولة تمويل من الفئة C قادتها NEA، بحسب الشركة. ووفق Semafor، باتت قيمتها 2.1 مليار دولار. وتُعدّ Goodfire، التي تأسّست في جوان 2024، من جهات التدقيق الخارجية التي استعانت بها OpenAI."
+      },
+      "tr": {
+        "title": "Yapay zekâ güvenliği: OpenAI’ın denetçilerinden Goodfire 200 milyon dolar topladı",
+        "summary": "Laboratuvarların yapay zekâ modellerinin iç işleyişini anlamasına yardımcı olan ABD’li girişim, şirketin açıklamasına göre NEA liderliğinde bir C serisi turu tamamladı. Semafor’a göre şirketin değeri artık 2,1 milyar dolar. Haziran 2024’te kurulan Goodfire, OpenAI’ın çalıştığı dış denetçilerden biri."
+      }
+    },
+    {
+      "id": "apple-app-store-abonnements-groupe",
+      "region": "world",
+      "vertical": "devices",
+      "title": "Apple autorise les abonnements de groupe sur l’App Store",
+      "summary": "Les développeurs peuvent désormais vendre plusieurs places d’un abonnement en un seul achat intégré, réattribuables quand une équipe change. Un groupe peut compter jusqu’à 100 personnes, selon la documentation d’Apple. Le groupe annonce aussi une fonction permettant à une application d’en remplacer une autre sur l’écran d’accueil sans perte de données.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/15/apple-expands-the-app-stores-business-model-by-letting-devs-offer-group-subscriptions/",
+      "en": {
+        "title": "Apple allows group subscriptions on the App Store",
+        "summary": "Developers can now sell several seats of a subscription in a single in-app purchase, with seats reassignable as a team changes. A group can include up to 100 people, according to Apple’s documentation. Apple also announced a feature that lets one app replace another on the Home Screen without losing data."
+      },
+      "ar": {
+        "title": "Apple تتيح الاشتراكات الجماعية على متجر App Store",
+        "summary": "بات بإمكان المطوّرين بيع عدّة مقاعد في اشتراك واحد عبر عملية شراء واحدة داخل التطبيق، مع إمكانية إعادة توزيعها عند تغيّر أعضاء الفريق. ويمكن أن تضمّ المجموعة ما يصل إلى 100 شخص، بحسب وثائق Apple. كما أعلنت الشركة عن خاصية تسمح لتطبيق بأن يحلّ محلّ آخر على الشاشة الرئيسية دون فقدان البيانات."
+      },
+      "tr": {
+        "title": "Apple, App Store’da grup aboneliklerine izin veriyor",
+        "summary": "Geliştiriciler artık bir aboneliğin birden fazla koltuğunu tek bir uygulama içi satın alımla satabiliyor; koltuklar ekip değiştikçe yeniden atanabiliyor. Apple’ın belgelerine göre bir grup en fazla 100 kişiden oluşabiliyor. Şirket ayrıca bir uygulamanın veri kaybı olmadan ana ekranda başka bir uygulamanın yerini almasını sağlayan bir özellik duyurdu."
+      }
+    },
+    {
+      "id": "sequoia-fonds-stripe",
+      "region": "americas",
+      "vertical": "fintech",
+      "title": "Fintech : Sequoia lève un fonds consacré à ses seules actions Stripe",
+      "summary": "Le fonds de capital-risque réunit plusieurs milliards de dollars pour permettre à ses investisseurs de céder leurs parts et à la firme d’acheter davantage d’actions Stripe, selon Axios. L’opération valoriserait Stripe à 159 milliards de dollars, son niveau de février. Stripe, fondée en 2010, ne montre toujours aucun signe d’entrée en Bourse.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/15/as-stripe-shows-no-signs-of-an-ipo-sequoia-raises-massive-new-stripe-only-fund/",
+      "en": {
+        "title": "Fintech: Sequoia raises a fund dedicated solely to its Stripe shares",
+        "summary": "The venture firm is raising billions of dollars so its investors can sell their stakes and the firm can buy more Stripe shares, according to Axios. The deal would value Stripe at $159 billion, its February level. Stripe, founded in 2010, still shows no sign of going public."
+      },
+      "ar": {
+        "title": "التكنولوجيا المالية: Sequoia تجمع صندوقًا مخصّصًا لأسهمها في Stripe وحدها",
+        "summary": "تجمع شركة رأس المال المُخاطر مليارات الدولارات لتمكين مستثمريها من بيع حصصهم ولتشتري هي مزيدًا من أسهم Stripe، بحسب Axios. وتقدّر العملية قيمة Stripe بـ159 مليار دولار، أي مستواها في فيفري. في حين لا تُظهر Stripe، التي تأسّست في 2010، أيّ مؤشّر على دخول البورصة."
+      },
+      "tr": {
+        "title": "Fintech: Sequoia yalnızca Stripe hisselerine ayrılmış bir fon topluyor",
+        "summary": "Axios’a göre risk sermayesi şirketi, yatırımcılarının paylarını satabilmesi ve kendisinin daha fazla Stripe hissesi alabilmesi için milyarlarca dolar topluyor. İşlem Stripe’ı şubattaki seviyesi olan 159 milyar dolar üzerinden değerliyor. 2010’da kurulan Stripe ise hâlâ halka arz işareti vermiyor."
+      }
+    }
+  ]
+}
