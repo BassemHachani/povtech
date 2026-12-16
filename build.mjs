@@ -650,12 +650,17 @@ function episodeCard(e) {
   const show = SHOWS[e.show] || SHOWS.autre;
   const title = tri(e, 'title');
   const fmt = e.format === '9:16' ? '9:16' : '16:9';
+  const art = e.article ? published.find(a => a.slug === e.article) : null;
   return `<article class="episode ${fmt === '9:16' ? 'is-vertical' : 'is-wide'}" id="ep-${esc(e.slug)}" data-filter-key="${esc(e.show || 'autre')}">
           ${player(e.video, fmt, e.thumbnail, 'Lire : ' + title.fr, '')}
           <div class="episode-copy">
             <div class="news-meta">${T('span', show.name, 'class="pill"')}<span class="fmt" dir="ltr">${fmt}</span>${e.duration ? `<span dir="ltr">${esc(e.duration)}</span>` : ''}${e.date ? T('span', fmtDate(e.date)) : ''}</div>
             ${T('h3', title)}
             ${tri(e, 'description').fr ? T('p', tri(e, 'description')) : ''}
+            <div class="episode-actions">
+              ${art ? `<a class="btn btn-primary episode-read" href="articles/${esc(art.slug)}.html">${T('span', t3('Lire l’article', 'Read the article', 'اقرأ المقال', 'Makaleyi oku'))}</a>` : ''}
+              ${shareHTML(`${SITE_URL}/episodes.html#ep-${e.slug}`, title.fr, true)}
+            </div>
           </div>
         </article>`;
 }

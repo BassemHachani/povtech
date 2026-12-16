@@ -199,6 +199,11 @@ html[lang="fr"] .l10n[data-l="fr"],html[lang="en"] .l10n[data-l="en"],html[lang=
 .episode-copy{padding:18px 20px 22px}
 .episode-copy h3{font-size:19px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 6px}
 .episode-copy p{margin:0;color:var(--muted);font-size:14px}
+.episode-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.episode-actions .episode-read{min-height:42px;padding:0 16px}
+.episode-actions .share-compact{margin-top:0}
+.episode-actions .share-compact a,.episode-actions .share-compact button{width:38px;min-height:38px;background:#f2f5fa;border-color:var(--line);color:var(--night)}
+.episode-actions .share-compact a:hover,.episode-actions .share-compact button:hover{background:var(--lime);border-color:var(--lime);color:var(--night)}
 .fmt{border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:11px;font-weight:800}
 .news-card.is-live h2 a{color:inherit;text-decoration:none}
 .news-card.is-live h2 a:hover{color:var(--teal-ink)}
