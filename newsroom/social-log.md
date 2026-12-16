@@ -23,3 +23,5 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-15 | cameroun-deficit-800-mw-programme-solaire-d-urgence | Facebook | AR | 09:33 |
 | 2026-12-15 | solaire-1000-batiments-municipaux-don-italien-8-5-millions | Facebook | FR | 09:28 |
 | 2026-12-15 | solaire-1000-batiments-municipaux-don-italien-8-5-millions | Facebook | AR | 09:33 |
+| 2026-12-16 | afrique-smartphones-moins-40-pourcent-prix-record | Facebook | FR | 08:11 |
+| 2026-12-16 | afrique-smartphones-moins-40-pourcent-prix-record | Facebook | AR | 08:16 |
