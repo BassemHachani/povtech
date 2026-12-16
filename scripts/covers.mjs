@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '6,49 M': ['6.49M', '6.49 مليون', '6,49 milyon'], 'cartes bancaires': ['bank cards', 'بطاقة بنكية', 'banka kartı'],
+  '45 900': ['45,900', '45,900', '45.900'], 'TPE seulement': ['POS terminals only', 'جهاز دفع فقط', 'yalnızca POS cihazı'],
+  '56 %': ['56%', '56%', '%56'], 'de retraits': ['cash withdrawals', 'سحب نقدي', 'nakit çekim'],
+  'Tunisie · données BCT': ['Tunisia · Central Bank data', 'تونس · بيانات البنك المركزي', 'Tunus · Merkez Bankası verileri'],
   '13,7 M': ['13.7M', '13.7 مليون', '13,7 milyon'], 'smartphones · T3 2026': ['smartphones · Q3 2026', 'هاتف ذكي · الربع الثالث 2026', 'akıllı telefon · 2026 3. çeyrek'],
   '−40 %': ['−40%', '−40%', '−%40'], 'sur un an': ['year on year', 'في سنة', 'bir yılda'],
   '222 $': ['$222', '222 دولارًا', '222 $'], 'prix moyen record': ['record average price', 'متوسّط سعر قياسي', 'rekor ortalama fiyat'],
@@ -127,6 +131,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'atb-tappy-smartphone-terminal-de-paiement-45-900-tpe': { t: 'diag',
+    photo: 'f:cropped-photo-male-hand-stretching-smartphone-pos-terminal-concept-contactless-payment_1258-314846',
+    stats: [['6,49 M', 'cartes bancaires'], ['45 900', 'TPE seulement'], ['56 %', 'de retraits']], source: 'Tunisie · données BCT' },
   'afrique-smartphones-moins-40-pourcent-prix-record': { t: 'diag',
     photo: 'f:tablet-smartphones-watches_23-2147791601',
     stats: [['13,7 M', 'smartphones · T3 2026'], ['−40 %', 'sur un an'], ['222 $', 'prix moyen record']], source: 'Afrique · données Omdia' },
