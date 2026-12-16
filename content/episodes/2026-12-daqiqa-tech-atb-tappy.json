@@ -1,0 +1,24 @@
+{
+  "title": "دقيقة Tech · Le smartphone du commerçant devient terminal de paiement",
+  "status": "draft",
+  "date": "2026-12-16",
+  "show": "60-secondes",
+  "video": "assets/uploads/daqiqa-tech-atb-tappy.mp4",
+  "format": "9:16",
+  "thumbnail": "/assets/uploads/daqiqa-tech-atb-tappy.jpg",
+  "duration": "1:00",
+  "description": "L’ATB et WEPAY lancent ATB TAPPY pour accepter les paiements sans contact sur un smartphone. Un marché de 6,49 millions de cartes pour environ 45 900 terminaux, où 56 % des opérations restent des retraits. Une minute pour comprendre.",
+  "script": "[0-8s] الدفع الإلكتروني — هاتف التاجر… جهاز دفع؟ — ATB TAPPY: الدفع اللاتلامسي بالبطاقة على الهاتف الذكي\nEN: Can a shop owner's smartphone become a card payment terminal?\n[8-19s] ما هو ATB TAPPY؟ — SoftPOS يحوّل الهاتف إلى جهاز لقبول الدفع اللاتلامسي، دون جهاز دفع مخصّص / Android 11+ وذاكرة 2 جيغابايت على الأقل — شراكة بين البنك العربي لتونس وWEPAY\nEN: ATB and WEPAY launch ATB TAPPY: contactless card payments on the merchant's phone, with no dedicated terminal. It needs Android 11+ and 2 GB of memory.\n[19-31s] بطاقات كثيرة… وأجهزة قليلة — 6.49 مليون بطاقة بنكية متداولة / 45,900 جهاز دفع إلكتروني فقط / 141 بطاقة لكل جهاز · حساب POV Tech\nEN: 6.49 million bank cards for about 45,900 payment terminals: around 141 cards per terminal (POV Tech calculation).\n[31-42s] البطاقة للسحب أكثر من الدفع — سحب نقدي: 56% / دفع: 44% — الدفع اللاتلامسي يتقدّم: 41.3 مليون عملية · +18.6% في عام\nEN: 56% of card operations are cash withdrawals. Contactless is growing: 41.3 million payments, up 18.6%.\n[42-51s] ليست الأولى — تطبيق Tappy Pay by BIAT متاح أصلًا على Google Play، من نشر WEPAY\nEN: Not the first: WEPAY already publishes Tappy Pay by BIAT on Google Play.\n[51-60s] ما الذي لم يُكشف بعد؟ — العمولة على التاجر · سقف العملية · رزنامة الانطلاق — التفاصيل على POV Tech\nEN: Still unknown: the merchant fee, the cap per payment, the rollout date. The full story is on POV Tech.\nالمصادر: African Manager · البنك المركزي التونسي (نهاية سبتمبر 2026)",
+  "en": {
+    "title": "دقيقة Tech · The merchant’s smartphone becomes a payment terminal",
+    "description": "ATB and WEPAY launch ATB TAPPY to accept contactless payments on a smartphone. A market of 6.49 million cards for about 45,900 terminals, where 56% of operations are still cash withdrawals. One minute to understand it."
+  },
+  "ar": {
+    "title": "دقيقة Tech · هاتف التاجر يتحوّل إلى جهاز دفع",
+    "description": "البنك العربي لتونس وWEPAY يطلقان ATB TAPPY لقبول الدفع اللاتلامسي على الهاتف الذكي، في سوق فيها 6.49 مليون بطاقة مقابل نحو 45,900 جهاز دفع، وما زال 56% من العمليات سحبًا نقديًا. دقيقة للفهم."
+  },
+  "tr": {
+    "title": "دقيقة Tech · Esnafın akıllı telefonu ödeme terminaline dönüşüyor",
+    "description": "ATB ve WEPAY, akıllı telefonda temassız ödeme kabul etmek için ATB TAPPY’yi başlattı. Yaklaşık 45.900 terminale karşılık 6,49 milyon kartın olduğu ve işlemlerin %56’sının hâlâ nakit çekim olduğu bir pazar. Bir dakikada anlamak için."
+  }
+}

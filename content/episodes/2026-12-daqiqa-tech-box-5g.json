@@ -1,0 +1,24 @@
+{
+  "title": "دقيقة Tech · Box 5G : 456 224 abonnements, Orange passe devant Tunisie Telecom",
+  "status": "draft",
+  "date": "2026-12-16",
+  "show": "60-secondes",
+  "video": "assets/uploads/daqiqa-tech-box-5g.mp4",
+  "format": "9:16",
+  "thumbnail": "/assets/uploads/daqiqa-tech-box-5g.jpg",
+  "duration": "1:00",
+  "description": "En Tunisie, la 5G est entrée dans les foyers avant les téléphones : 456 224 box 5G en octobre 2026, +183,4 % en un an. Ooredoo reste en tête, Orange passe deuxième. Une minute pour comprendre, d’après les chiffres de l’INT.",
+  "script": "[0-8s] الجيل الخامس في تونس — دخل البيت قبل الهاتف — 456,224 — اشتراك Box 5G في أكتوبر 2026\nEN: In Tunisia, 5G entered the home before the phone: 456,224 5G boxes in October 2026.\n[8-18s] من 9,425 إلى 456,224 — فيفري 2025: 9,425 / أكتوبر 2025: 160,967 / أكتوبر 2026: 456,224 — +183.4% في عام واحد\nEN: From 9,425 at the 5G launch in February 2025 to 456,224: up 183.4% in one year.\n[18-30s] من يتصدّر السوق؟ — Ooredoo: 190,665 · 42% / Orange: 142,393 · 31% / اتصالات تونس: 123,166 · 27% — Orange تتجاوز اتصالات تونس إلى المرتبة الثانية\nEN: Ooredoo leads with 42%. Orange (31%) now ranks ahead of Tunisie Telecom (27%).\n[30-40s] Orange الأسرع نموًّا — +280.8% Orange في عام / +206.7% اتصالات تونس في عام / +128.6% Ooredoo في عام\nEN: Fastest growth in a year: Orange +280.8%, Tunisie Telecom +206.7%, Ooredoo +128.6%.\n[40-51s] ليست اشتراكًا احتياطيًا — 361.2 جيغابايت استهلاك شهري لكل اشتراك · مقابل 348.3 قبل عام / 33,978 اشتراكًا جديدًا في أكتوبر وحده\nEN: Each box uses 361.2 GB a month: it is the main home connection. 33,978 new subscriptions in October alone.\n[51-60s] والجهات الداخلية؟ — الأرقام لا تكشف بعدُ كيف يتوزّع المشتركون بين الجهات — التفاصيل على POV Tech\nEN: Still unknown: how subscribers are spread across regions. The full story is on POV Tech.\nالمصدر: الهيئة الوطنية للاتصالات، عبر Business News · ‏9 ديسمبر 2026",
+  "en": {
+    "title": "دقيقة Tech · 5G boxes: 456,224 subscriptions, Orange overtakes Tunisie Telecom",
+    "description": "In Tunisia, 5G entered homes before phones: 456,224 5G boxes in October 2026, up 183.4% in a year. Ooredoo still leads, Orange is now second. One minute to understand it, based on INT figures."
+  },
+  "ar": {
+    "title": "دقيقة Tech · Box 5G: ‏456 ألف اشتراك وOrange تتجاوز اتصالات تونس",
+    "description": "في تونس، دخل الجيل الخامس البيوت قبل الهواتف: 456,224 اشتراك Box 5G في أكتوبر 2026، بزيادة 183.4% في عام. Ooredoo في الصدارة وOrange تصعد إلى المرتبة الثانية. دقيقة للفهم، وفق أرقام الهيئة الوطنية للاتصالات."
+  },
+  "tr": {
+    "title": "دقيقة Tech · 5G modem: 456.224 abonelik, Orange Tunisie Telecom’u geçti",
+    "description": "Tunus’ta 5G evlere telefonlardan önce girdi: Ekim 2026’da 456.224 5G modem, bir yılda %183,4 artış. Ooredoo liderliğini koruyor, Orange ikinci sıraya yükseldi. INT verileriyle bir dakikada anlamak için."
+  }
+}
