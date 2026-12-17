@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '500 MW': ['500 MW', '500 ميغاواط', '500 MW'], 'pour la pointe 2027': ['for the 2027 peak', 'لذروة صيف 2027', '2027 zirvesi için'],
+  '11 %': ['11%', '11%', '%11'], 'd’électricité importée': ['of power imported', 'من الكهرباء مستوردة', 'ithal elektrik'],
+  '91,3 %': ['91.3%', '91.3%', '%91,3'], 'produite au gaz': ['generated from gas', 'منتجة بالغاز', 'gazdan üretilen'],
+  'Tunisie · Algérie · ONEM': ['Tunisia · Algeria · ONEM', 'تونس · الجزائر · المرصد الوطني للطاقة', 'Tunus · Cezayir · ONEM'],
   '6,49 M': ['6.49M', '6.49 مليون', '6,49 milyon'], 'cartes bancaires': ['bank cards', 'بطاقة بنكية', 'banka kartı'],
   '45 900': ['45,900', '45,900', '45.900'], 'TPE seulement': ['POS terminals only', 'جهاز دفع فقط', 'yalnızca POS cihazı'],
   '56 %': ['56%', '56%', '%56'], 'de retraits': ['cash withdrawals', 'سحب نقدي', 'nakit çekim'],
@@ -131,6 +135,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'tunisie-algerie-500-mw-electricite-ete-2027': { t: 'diag',
+    photo: 'f:sun-setting-silhouette-electricity-pylons_1127-3232',
+    stats: [['500 MW', 'pour la pointe 2027'], ['11 %', 'd’électricité importée'], ['91,3 %', 'produite au gaz']], source: 'Tunisie · Algérie · ONEM' },
   'atb-tappy-smartphone-terminal-de-paiement-45-900-tpe': { t: 'diag',
     photo: 'f:cropped-photo-male-hand-stretching-smartphone-pos-terminal-concept-contactless-payment_1258-314846',
     stats: [['6,49 M', 'cartes bancaires'], ['45 900', 'TPE seulement'], ['56 %', 'de retraits']], source: 'Tunisie · données BCT' },
