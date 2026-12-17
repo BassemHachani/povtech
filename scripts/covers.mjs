@@ -40,6 +40,18 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '20 DT': ['20 TND', '20 دينارًا', '20 TND'], 'par enregistrement Sajalni': ['per Sajalni registration', 'عن كلّ تسجيل على سجّلني', 'Sajalni kaydı başına'],
+  '1re': ['1st', 'الأولى', '1.'], 'opération gratuite': ['operation free', 'عملية مجانية', 'işlem ücretsiz'],
+  '1er janv. 2027': ['1 Jan 2027', '1 جانفي 2027', '1 Ocak 2027'], 'entrée en vigueur': ['entry into force', 'دخول حيّز التنفيذ', 'yürürlük'],
+  'Tunisie · loi de finances 2027': ['Tunisia · 2027 Finance Act', 'تونس · قانون المالية 2027', 'Tunus · 2027 Bütçe Kanunu'],
+  '−20,1 %': ['−20.1%', '−20.1%', '−%20,1'], 'Moyen-Orient et Afrique': ['Middle East and Africa', 'الشرق الأوسط وإفريقيا', 'Orta Doğu ve Afrika'],
+  '953 M': ['953M', '953 مليون', '953 milyon'], 'smartphones dans le monde': ['smartphones worldwide', 'هاتف ذكي في العالم', 'dünyada akıllı telefon'],
+  '682 $': ['$682', '682 دولارًا', '682 $'], 'prix moyen prévu': ['forecast average price', 'متوسّط السعر المتوقَّع', 'beklenen ortalama fiyat'],
+  'Prévisions 2027 · IDC': ['2027 forecasts · IDC', 'توقّعات 2027 · IDC', '2027 tahminleri · IDC'],
+  '20 M': ['20M', '20 مليون', '20 milyon'], 'en 2026': ['in 2026', 'في 2026', '2026’da'],
+  '> 50 M': ['> 50M', 'أكثر من 50 مليون', '> 50 milyon'], 'en 2027': ['in 2027', 'في 2027', '2027’de'],
+  '−40 à −60 %': ['−40 to −60%', 'من −40% إلى −60%', '−%40 ile −%60'], 'de coût': ['in cost', 'من الكلفة', 'maliyet'],
+  'Mémoire recyclée · Counterpoint': ['Recycled memory · Counterpoint', 'ذاكرة مُعاد تدويرها · Counterpoint', 'Geri dönüştürülmüş bellek · Counterpoint'],
   '500 MW': ['500 MW', '500 ميغاواط', '500 MW'], 'pour la pointe 2027': ['for the 2027 peak', 'لذروة صيف 2027', '2027 zirvesi için'],
   '11 %': ['11%', '11%', '%11'], 'd’électricité importée': ['of power imported', 'من الكهرباء مستوردة', 'ithal elektrik'],
   '91,3 %': ['91.3%', '91.3%', '%91,3'], 'produite au gaz': ['generated from gas', 'منتجة بالغاز', 'gazdan üretilen'],
@@ -135,6 +147,15 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'tunisie-sajalni-20-dinars-telephones-importes-2027': { t: 'diag',
+    photo: 'f:high-angle-smartphone-tickets-baggage_23-2149340920',
+    stats: [['20 DT', 'par enregistrement Sajalni'], ['1re', 'opération gratuite'], ['1er janv. 2027', 'entrée en vigueur']], source: 'Tunisie · loi de finances 2027' },
+  'smartphones-2027-idc-moyen-orient-afrique-moins-20-pourcent': { t: 'diag',
+    photo: 'f:bottom-view-modern-mobile-phones_23-2148309030',
+    stats: [['−20,1 %', 'Moyen-Orient et Afrique'], ['953 M', 'smartphones dans le monde'], ['682 $', 'prix moyen prévu']], source: 'Prévisions 2027 · IDC' },
+  'smartphones-memoire-recyclee-50-millions-2027': { t: 'diag',
+    photo: 'f:top-view-broken-phone-with-electronic-components_23-2148419102',
+    stats: [['20 M', 'en 2026'], ['> 50 M', 'en 2027'], ['−40 à −60 %', 'de coût']], source: 'Mémoire recyclée · Counterpoint' },
   'tunisie-algerie-500-mw-electricite-ete-2027': { t: 'diag',
     photo: 'f:sun-setting-silhouette-electricity-pylons_1127-3232',
     stats: [['500 MW', 'pour la pointe 2027'], ['11 %', 'd’électricité importée'], ['91,3 %', 'produite au gaz']], source: 'Tunisie · Algérie · ONEM' },
