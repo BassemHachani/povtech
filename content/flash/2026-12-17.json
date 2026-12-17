@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-17",
+  "status": "published",
+  "items": [
+    {
+      "id": "aicto-propositions-2027-2030",
+      "region": "tunisia",
+      "vertical": "ai",
+      "title": "Tunis : l’Organisation arabe des TIC propose un cadre commun pour les données et le calcul",
+      "summary": "Réunie à Tunis le 15 décembre, l’Organisation arabe des technologies de l’information et de la communication (AICTO) a présenté ses propositions pour 2027-2030. Elles comprennent un cadre arabe de gouvernance des données et une plateforme de partage de capacités de calcul pour les pays arabes les moins avancés et les startups. Un cadre régional de reconnaissance mutuelle des services de confiance numérique s’appuierait sur le réseau Aaeca-Net, qui compte 15 États membres.",
+      "source_name": "La Presse de Tunisie",
+      "source_url": "https://www.lapresse.tn/2026/12/16/actions-et-propositions-concretes-de-lorganisation-arabe-des-tic/",
+      "en": {
+        "title": "Tunis: Arab ICT Organization proposes a shared framework for data and computing",
+        "summary": "Meeting in Tunis on 15 December, the Arab Information and Communication Technologies Organization (AICTO) set out its proposals for 2027-2030. They include an Arab data governance framework and a platform for sharing computing capacity with less advanced Arab countries and startups. A regional framework for mutual recognition of digital trust services would rely on the Aaeca-Net network, which has 15 member states."
+      },
+      "ar": {
+        "title": "تونس: المنظمة العربية لتكنولوجيات الاتصال والمعلومات تقترح إطارًا مشتركًا للبيانات وقدرات الحوسبة",
+        "summary": "عرضت المنظمة العربية لتكنولوجيات الاتصال والمعلومات، خلال اجتماع عُقد في تونس يوم 15 ديسمبر، مقترحاتها للفترة 2027-2030. وتشمل هذه المقترحات إطارًا عربيًا لحوكمة البيانات ومنصة لتقاسم قدرات الحوسبة لفائدة الدول العربية الأقل تقدمًا والشركات الناشئة. كما يقوم إطار إقليمي للاعتراف المتبادل بخدمات الثقة الرقمية على شبكة Aaeca-Net التي تضمّ 15 دولة عضوًا."
+      },
+      "tr": {
+        "title": "Tunus: Arap Bilgi ve İletişim Teknolojileri Örgütü veri ve hesaplama için ortak çerçeve önerdi",
+        "summary": "Arap Bilgi ve İletişim Teknolojileri Örgütü (AICTO), 15 Aralık’ta Tunus’ta düzenlenen toplantıda 2027-2030 dönemine ilişkin önerilerini sundu. Öneriler arasında bir Arap veri yönetişimi çerçevesi ile daha az gelişmiş Arap ülkeleri ve girişimler için hesaplama kapasitesi paylaşım platformu yer alıyor. Dijital güven hizmetlerinin karşılıklı tanınmasına yönelik bölgesel çerçeve ise 15 üye ülkeye sahip Aaeca-Net ağına dayanacak."
+      }
+    },
+    {
+      "id": "orange-djoliba-capacite-multipliee",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Afrique de l’Ouest : Orange porte la capacité de son réseau Djoliba à 2,4 Tbit/s",
+      "summary": "Orange fait passer la capacité de Djoliba, son réseau de fibre terrestre transfrontalier, de 400 Gbit/s à 2,4 Tbit/s à partir de décembre 2026. Long de plus de 12 000 km, il relie huit pays, dont le Sénégal, la Côte d’Ivoire, le Mali et le Nigeria, et doit permettre de faire passer davantage de trafic par voie terrestre quand les câbles sous-marins tombent en panne. Selon l’opérateur, le réseau sera étendu en 2027 à la Guinée-Bissau, à la Sierra Leone et à la RD Congo.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1612-144494-orange-multiplie-par-six-la-capacite-de-son-reseau-djoliba-pour-mieux-connecter-l-afrique-de-l-ouest",
+      "en": {
+        "title": "West Africa: Orange raises its Djoliba network capacity to 2.4 Tbit/s",
+        "summary": "Orange is raising the capacity of Djoliba, its cross-border terrestrial fibre network, from 400 Gbit/s to 2.4 Tbit/s from December 2026. More than 12,000 km long, it links eight countries, including Senegal, Côte d’Ivoire, Mali and Nigeria, and is meant to carry more traffic overland when submarine cables fail. According to the operator, the network will be extended to Guinea-Bissau, Sierra Leone and DR Congo in 2027."
+      },
+      "ar": {
+        "title": "غرب إفريقيا: Orange ترفع سعة شبكة Djoliba إلى 2.4 تيرابت في الثانية",
+        "summary": "ترفع Orange سعة شبكة Djoliba، وهي شبكتها البرية العابرة للحدود من الألياف البصرية، من 400 جيغابت إلى 2.4 تيرابت في الثانية ابتداءً من ديسمبر 2026. ويتجاوز طول الشبكة 12,000 كلم وتربط ثماني دول منها السنغال وكوت ديفوار ومالي ونيجيريا، بهدف تمرير قدر أكبر من حركة البيانات برًّا عند تعطّل الكوابل البحرية. وبحسب المشغّل، ستمتدّ الشبكة في 2027 إلى غينيا بيساو وسيراليون والكونغو الديمقراطية."
+      },
+      "tr": {
+        "title": "Batı Afrika: Orange, Djoliba ağının kapasitesini 2,4 Tbit/s’ye çıkarıyor",
+        "summary": "Orange, sınır ötesi karasal fiber ağı Djoliba’nın kapasitesini Aralık 2026’dan itibaren 400 Gbit/s’den 2,4 Tbit/s’ye çıkarıyor. 12.000 km’yi aşan ağ, aralarında Senegal, Fildişi Sahili, Mali ve Nijerya’nın da bulunduğu sekiz ülkeyi birbirine bağlıyor ve denizaltı kabloları arızalandığında daha fazla trafiğin karadan taşınmasını amaçlıyor. Operatöre göre ağ 2027’de Gine-Bissau, Sierra Leone ve Kongo Demokratik Cumhuriyeti’ne uzatılacak."
+      }
+    },
+    {
+      "id": "ethio-telecom-telebirr-mastercard",
+      "region": "africa",
+      "vertical": "fintech",
+      "title": "Éthiopie : Ethio Telecom lance une carte virtuelle Mastercard pour son portefeuille Telebirr",
+      "summary": "Ethio Telecom a lancé Telebirr Mastercard, une carte virtuelle prépayée internationale destinée aux utilisateurs de son portefeuille mobile, avec Mastercard et Dashen Bank. Jusqu’ici, Telebirr servait surtout à recevoir des transferts venus de l’étranger ; la carte permet désormais des achats en ligne, des abonnements numériques et des frais de voyage. L’opérateur a aussi lancé Mastercard Pay Local, qui permet aux visiteurs étrangers de payer les commerçants locaux via l’application Telebirr Remit.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1612-144491-ethiopie-ethio-telecom-elargit-les-possibilites-de-paiement-international-avec-une-carte-virtuelle",
+      "en": {
+        "title": "Ethiopia: Ethio Telecom launches a virtual Mastercard for its Telebirr wallet",
+        "summary": "Ethio Telecom has launched Telebirr Mastercard, an international prepaid virtual card for users of its mobile wallet, with Mastercard and Dashen Bank. Until now Telebirr was mainly used to receive transfers from abroad; the card now allows online purchases, digital subscriptions and travel payments. The operator also launched Mastercard Pay Local, which lets foreign visitors pay local merchants through the Telebirr Remit app."
+      },
+      "ar": {
+        "title": "إثيوبيا: Ethio Telecom تطلق بطاقة Mastercard افتراضية لمحفظة Telebirr",
+        "summary": "أطلقت Ethio Telecom بطاقة Telebirr Mastercard، وهي بطاقة افتراضية دولية مسبقة الدفع موجّهة لمستخدمي محفظتها الإلكترونية، بالشراكة مع Mastercard وبنك Dashen. وكانت Telebirr تُستعمل أساسًا لتلقّي التحويلات من الخارج، في حين تتيح البطاقة الآن الشراء عبر الإنترنت ودفع الاشتراكات الرقمية ومصاريف السفر. كما أطلق المشغّل خدمة Mastercard Pay Local التي تمكّن الزوار الأجانب من الدفع لدى التجار المحليين عبر تطبيق Telebirr Remit."
+      },
+      "tr": {
+        "title": "Etiyopya: Ethio Telecom, Telebirr cüzdanı için sanal Mastercard kartı çıkardı",
+        "summary": "Ethio Telecom, Mastercard ve Dashen Bank ile birlikte mobil cüzdan kullanıcılarına yönelik uluslararası ön ödemeli sanal kart Telebirr Mastercard’ı kullanıma sundu. Şimdiye kadar Telebirr daha çok yurt dışından gelen transferleri almak için kullanılıyordu; kart artık çevrimiçi alışveriş, dijital abonelik ve seyahat ödemelerine olanak tanıyor. Operatör ayrıca yabancı ziyaretçilerin Telebirr Remit uygulamasıyla yerel işletmelere ödeme yapmasını sağlayan Mastercard Pay Local hizmetini de başlattı."
+      }
+    },
+    {
+      "id": "coree-du-nord-vols-crypto-2026",
+      "region": "asia",
+      "vertical": "other",
+      "title": "Cryptomonnaies : la Corée du Nord a volé un record de 7,41 milliards de dollars en 2026",
+      "summary": "Selon la société d’analyse TRM Labs, les pirates nord-coréens ont dérobé 7,41 milliards de dollars en cryptomonnaies en 2026, contre 1,82 milliard l’an dernier. Ils représentent 83 % de la valeur volée par piratage dans le monde cette année. L’essentiel vient du vol de 6,36 milliards de dollars sur la plateforme Binance en octobre, dont près de 3 milliards avaient été récupérés en novembre.",
+      "source_name": "The Korea Times",
+      "source_url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261216/n-korea-accounts-for-83-of-global-crypto-theft-by-value-in-2026-report",
+      "en": {
+        "title": "Crypto: North Korea stole a record $7.41 billion in 2026",
+        "summary": "According to blockchain analytics firm TRM Labs, North Korean hackers stole $7.41 billion in cryptocurrency in 2026, up from $1.82 billion last year. They account for 83% of the value stolen through hacks worldwide this year. Most of it comes from the $6.36 billion theft from the Binance exchange in October, of which nearly $3 billion had been recovered by November."
+      },
+      "ar": {
+        "title": "العملات المشفّرة: كوريا الشمالية تسرق رقمًا قياسيًا قدره 7.41 مليار دولار في 2026",
+        "summary": "بحسب شركة التحليل TRM Labs، سرق قراصنة كوريا الشمالية ما قيمته 7.41 مليار دولار من العملات المشفّرة في 2026، مقابل 1.82 مليار دولار في العام الماضي. ويمثّل ذلك 83% من القيمة المسروقة عبر القرصنة في العالم هذا العام. ويعود الجزء الأكبر إلى سرقة 6.36 مليار دولار من منصة Binance في أكتوبر، استُرجع منها قرابة 3 مليارات دولار حتى نوفمبر."
+      },
+      "tr": {
+        "title": "Kripto para: Kuzey Kore 2026’da rekor 7,41 milyar dolar çaldı",
+        "summary": "Blokzincir analiz şirketi TRM Labs’e göre Kuzey Koreli hackerlar 2026’da 7,41 milyar dolarlık kripto para çaldı; bu rakam geçen yıl 1,82 milyar dolardı. Bu, bu yıl dünyada siber saldırılarla çalınan değerin %83’üne karşılık geliyor. Tutarın büyük bölümü ekimde Binance borsasından çalınan 6,36 milyar dolardan geliyor; bunun yaklaşık 3 milyar doları kasım ayına kadar geri alındı."
+      }
+    },
+    {
+      "id": "ramp-leve-3-milliards",
+      "region": "americas",
+      "vertical": "fintech",
+      "title": "Fintech : Ramp lève 3 milliards de dollars, valorisée 78 milliards",
+      "summary": "La société américaine de gestion des dépenses d’entreprise Ramp lève 3 milliards de dollars sur la base d’une valorisation de 78 milliards, lors d’un tour mené par Coatue. C’est sa troisième levée de l’année, environ deux mois après 1,85 milliard de dollars levés à une valorisation de 60 milliards. Selon l’entreprise, son revenu annualisé doit atteindre 2,5 milliards de dollars fin 2026.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/",
+      "en": {
+        "title": "Fintech: Ramp raises $3 billion at a $78 billion valuation",
+        "summary": "US corporate spend management company Ramp is raising $3 billion at a $78 billion valuation, in a round led by Coatue. It is its third raise this year, about two months after it raised $1.85 billion at a $60 billion valuation. According to the company, its annualised revenue should reach $2.5 billion by the end of 2026."
+      },
+      "ar": {
+        "title": "التكنولوجيا المالية: Ramp تجمع 3 مليارات دولار بتقييم 78 مليارًا",
+        "summary": "تجمع الشركة الأمريكية Ramp المتخصصة في إدارة نفقات المؤسسات 3 مليارات دولار على أساس تقييم قدره 78 مليار دولار، في جولة تقودها Coatue. وهي ثالث عملية تمويل لها هذا العام، بعد نحو شهرين من جمع 1.85 مليار دولار بتقييم 60 مليارًا. وبحسب الشركة، يُنتظر أن تبلغ إيراداتها السنوية 2.5 مليار دولار في نهاية 2026."
+      },
+      "tr": {
+        "title": "Fintek: Ramp, 78 milyar dolar değerlemeyle 3 milyar dolar topluyor",
+        "summary": "ABD merkezli kurumsal harcama yönetimi şirketi Ramp, Coatue liderliğindeki turda 78 milyar dolar değerleme üzerinden 3 milyar dolar topluyor. Bu, şirketin bu yılki üçüncü yatırım turu; yaklaşık iki ay önce 60 milyar dolar değerlemeyle 1,85 milyar dolar toplamıştı. Şirkete göre yıllıklandırılmış geliri 2026 sonunda 2,5 milyar dolara ulaşacak."
+      }
+    },
+    {
+      "id": "irregular-securite-ia-200-millions",
+      "region": "americas",
+      "vertical": "ai",
+      "title": "Sécurité de l’IA : le laboratoire Irregular lève 200 millions de dollars",
+      "summary": "Irregular, laboratoire américain de recherche sur la sécurité de l’IA fondé en 2023, a levé 200 millions de dollars lors d’une série B menée par Greenoaks, à une valorisation de 1,5 milliard. Il travaille avec OpenAI, Anthropic, Google DeepMind et Meta pour évaluer les capacités et les risques des modèles avancés. Les fonds doivent renforcer ses équipes, ses infrastructures de calcul et ses environnements sécurisés pour contrôler les systèmes d’IA autonomes.",
+      "source_name": "Webrazzi",
+      "source_url": "https://webrazzi.com/2026/12/16/irregular-1-5-milyar-dolar-degerleme-uzerinden-200-milyon-dolar-yatirim-aldi",
+      "en": {
+        "title": "AI safety: Irregular lab raises $200 million",
+        "summary": "Irregular, a US AI safety research lab founded in 2023, has raised $200 million in a Series B led by Greenoaks, at a $1.5 billion valuation. It works with OpenAI, Anthropic, Google DeepMind and Meta to assess the capabilities and risks of advanced models. The funds will expand its teams, computing infrastructure and secure environments for controlling autonomous AI systems."
+      },
+      "ar": {
+        "title": "أمن الذكاء الاصطناعي: مختبر Irregular يجمع 200 مليون دولار",
+        "summary": "جمع مختبر Irregular الأمريكي للبحث في أمن الذكاء الاصطناعي، الذي تأسّس في 2023، مبلغ 200 مليون دولار في جولة تمويل من الفئة B قادتها Greenoaks، بتقييم قدره 1.5 مليار دولار. ويعمل المختبر مع OpenAI وAnthropic وGoogle DeepMind وMeta على تقييم قدرات النماذج المتقدّمة ومخاطرها. وستُخصّص الأموال لتعزيز فرقه وبنيته الحوسبية وبيئاته الآمنة للتحكّم في أنظمة الذكاء الاصطناعي المستقلّة."
+      },
+      "tr": {
+        "title": "Yapay zekâ güvenliği: Irregular 200 milyon dolar yatırım aldı",
+        "summary": "2023’te kurulan ABD merkezli yapay zekâ güvenliği araştırma laboratuvarı Irregular, Greenoaks liderliğindeki B serisi turda 1,5 milyar dolar değerleme üzerinden 200 milyon dolar yatırım aldı. Laboratuvar, gelişmiş modellerin yeteneklerini ve risklerini değerlendirmek için OpenAI, Anthropic, Google DeepMind ve Meta ile çalışıyor. Fon; ekiplerin, hesaplama altyapısının ve otonom yapay zekâ sistemlerini denetlemeye yönelik güvenli ortamların büyütülmesinde kullanılacak."
+      }
+    },
+    {
+      "id": "halter-colliers-betail-255-millions",
+      "region": "world",
+      "vertical": "green",
+      "green_topic": "agri",
+      "title": "AgriTech : Halter, spécialiste des colliers connectés pour le bétail, lève 255 millions de dollars",
+      "summary": "La néo-zélandaise Halter a levé 255 millions de dollars lors d’une série F menée par Blackbird, à une valorisation de 5,3 milliards. Ses colliers solaires créent des clôtures virtuelles pour les bovins grâce à des sons et des vibrations, et fonctionnent par liaison satellite directe là où il n’y a pas de réseau mobile. L’entreprise veut s’étendre en Argentine, en Uruguay, au Brésil et au Canada.",
+      "source_name": "Webrazzi",
+      "source_url": "https://webrazzi.com/2026/12/16/halter-5-3-milyar-dolar-degerleme-uzerinden-255-milyon-dolar-yatirim-aldi",
+      "en": {
+        "title": "AgriTech: Halter, maker of smart collars for cattle, raises $255 million",
+        "summary": "New Zealand’s Halter has raised $255 million in a Series F led by Blackbird, at a $5.3 billion valuation. Its solar-powered collars create virtual fences for cattle using sound and vibration, and work over direct satellite links where there is no mobile coverage. The company plans to expand into Argentina, Uruguay, Brazil and Canada."
+      },
+      "ar": {
+        "title": "التكنولوجيا الزراعية: Halter المتخصصة في الأطواق الذكية للمواشي تجمع 255 مليون دولار",
+        "summary": "جمعت شركة Halter النيوزيلندية 255 مليون دولار في جولة تمويل من الفئة F قادتها Blackbird، بتقييم قدره 5.3 مليار دولار. وتُنشئ أطواقها العاملة بالطاقة الشمسية سياجات افتراضية للأبقار عبر الأصوات والاهتزازات، وتعمل بالربط المباشر بالأقمار الصناعية في المناطق التي لا تغطيها شبكات الهاتف المحمول. وتعتزم الشركة التوسّع نحو الأرجنتين والأوروغواي والبرازيل وكندا."
+      },
+      "tr": {
+        "title": "Tarım teknolojisi: Sığırlar için akıllı tasma üreten Halter 255 milyon dolar yatırım aldı",
+        "summary": "Yeni Zelanda merkezli Halter, Blackbird liderliğindeki F serisi turda 5,3 milyar dolar değerleme üzerinden 255 milyon dolar yatırım aldı. Şirketin güneş enerjili tasmaları, ses ve titreşimle sığırlar için sanal çitler oluşturuyor ve mobil kapsama olmayan bölgelerde doğrudan uydu bağlantısıyla çalışıyor. Şirket Arjantin, Uruguay, Brezilya ve Kanada’ya açılmayı planlıyor."
+      }
+    }
+  ]
+}
