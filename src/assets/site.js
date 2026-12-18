@@ -256,7 +256,7 @@
 (function(){
   var svg=document.querySelector('.map-svg');if(!svg||!svg.querySelector('[data-iso]'))return;
   var art=svg.closest('.hero-art')||svg.parentNode,html=document.documentElement,data=null,loading=null,pinned=null;
-  var me=document.querySelector('script[src$="assets/site.js"]'),BASE=me?me.getAttribute('src').replace(/assets\/site\.js$/,''):'';
+  var me=document.querySelector('script[src*="assets/site.js"]'),BASE=me?me.getAttribute('src').replace(/assets\/site\.js(\?.*)?$/,''):'';
   var TX={fr:{n0:'Pas encore d’article',n1:'1 article',nn:' articles',more:'Toutes les actualités →',hint:'Touchez un pays',close:'Fermer'},
           en:{n0:'No story yet',n1:'1 story',nn:' stories',more:'All news →',hint:'Tap a country',close:'Close'},
           ar:{n0:'لا مقالات بعد',n1:'مقال واحد',nn:' مقالات',more:'← كل الأخبار',hint:'المس أي بلد',close:'إغلاق'},
@@ -311,8 +311,8 @@
 /* v14 — Povi, the assistant (loaded after the page, from the same folder as this file) */
 (function(){
   if (/\/admin\//.test(location.pathname)) return;
-  var me=document.querySelector('script[src$="assets/site.js"]');if(!me)return;
-  window.POVI_BASE=me.getAttribute('src').replace(/assets\/site\.js$/,'');
+  var me=document.querySelector('script[src*="assets/site.js"]');if(!me)return;
+  window.POVI_BASE=me.getAttribute('src').replace(/assets\/site\.js(\?.*)?$/,'');
   var go=function(){var s=document.createElement('script');s.src=window.POVI_BASE+'assets/povi.js';s.defer=true;document.body.appendChild(s);};
   if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);
 })();
@@ -456,7 +456,7 @@
   vp.className='vplayer';vp.hidden=true;vp.setAttribute('role','dialog');vp.setAttribute('aria-modal','true');
   vp.innerHTML='<div class="vp-stage"><video class="vp-video" playsinline controls preload="metadata"></video>'+
     '<div class="vp-progress" aria-hidden="true"><i></i></div></div>'+
-    '<div class="vp-info"><div class="vp-count" dir="ltr"></div><h3 class="vp-title"></h3><p class="vp-desc"></p>'+
+    '<div class="vp-info"><div class="vp-top"><div class="vp-count" dir="ltr"></div><button type="button" class="vp-x">'+ico('M6 6l12 12M18 6 6 18')+'</button></div><h3 class="vp-title"></h3><p class="vp-desc"></p>'+
     '<div class="vp-links"><a class="vp-read btn btn-primary"></a><a class="vp-all" href="episodes.html"></a></div></div>'+
     '<button type="button" class="vp-btn vp-close">'+ico('M6 6l12 12M18 6 6 18')+'</button>'+
     '<button type="button" class="vp-btn vp-prev">'+ico('m6 15 6-6 6 6')+'</button>'+
@@ -476,7 +476,7 @@
     if(c.dataset.article){read.hidden=false;read.href='articles/'+c.dataset.article+(page?'-'+page:'')+'.html';read.textContent=x.read+(document.documentElement.dir==='rtl'?' ←':' →')}else read.hidden=true;
     var all=vp.querySelector('.vp-all');all.textContent=x.all;all.href='episodes.html#ep-'+c.dataset.ep;
     vp.setAttribute('aria-label',c.querySelector('.vs-title').textContent);
-    vp.querySelector('.vp-close').setAttribute('aria-label',x.close);
+    vp.querySelector('.vp-close').setAttribute('aria-label',x.close);vp.querySelector('.vp-x').setAttribute('aria-label',x.close);
     vp.querySelector('.vp-prev').setAttribute('aria-label',x.prev);
     vp.querySelector('.vp-next').setAttribute('aria-label',x.next);
     bar.style.width='0';
@@ -485,10 +485,11 @@
     if(p&&p.catch)p.catch(function(){video.muted=true;video.play().catch(function(){})});
     var li=c.parentNode;track.scrollTo({left:rtl()?-(track.scrollWidth-li.offsetLeft-li.offsetWidth-8):li.offsetLeft-8,behavior:'smooth'});
   }
-  function open(i){lastFocus=document.activeElement;vp.hidden=false;document.body.classList.add('vp-open');show(i);vp.querySelector('.vp-close').focus()}
+  function open(i){lastFocus=document.activeElement;vp.hidden=false;document.body.classList.add('vp-open');show(i);var c=vp.querySelector('.vp-close');(c.offsetParent?c:vp.querySelector('.vp-x')).focus()}
   function close(){video.pause();video.removeAttribute('src');video.load();vp.hidden=true;document.body.classList.remove('vp-open');hold(4000);if(lastFocus)lastFocus.focus()}
   cards.forEach(function(c,i){c.addEventListener('click',function(){open(i)})});
   vp.querySelector('.vp-close').addEventListener('click',close);
+  vp.querySelector('.vp-x').addEventListener('click',close); // phones: the close button sits under the video, away from the browser's own video buttons
   vp.querySelector('.vp-prev').addEventListener('click',function(){show(cur-1)});
   vp.querySelector('.vp-next').addEventListener('click',function(){show(cur+1)});
   video.addEventListener('timeupdate',function(){if(video.duration)bar.style.width=(video.currentTime/video.duration*100)+'%'});
