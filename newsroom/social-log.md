@@ -30,3 +30,5 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-16 | daqiqa-tech-atb-tappy (Reel vidéo) | Facebook | AR | 20:00 — NON publié : limite du compte Metricool atteinte |
 | 2026-12-18 | tunisie-algerie-500-mw-electricite-ete-2027 | Facebook | FR | 08:10 |
 | 2026-12-18 | tunisie-algerie-500-mw-electricite-ete-2027 | Facebook | AR | 08:15 |
+| 2026-12-18 | pme-tunisiennes-potentiel-solaire-1818-gwh-674-millions-dinars | Facebook | FR | 21:32 |
+| 2026-12-18 | pme-tunisiennes-potentiel-solaire-1818-gwh-674-millions-dinars | Facebook | AR | 21:37 |
