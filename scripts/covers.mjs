@@ -40,6 +40,8 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  'ÉGYPTE · SOLAIRE + BATTERIES': ['EGYPT · SOLAR + BATTERIES', 'مصر · شمس وبطاريات', 'MISIR · GÜNEŞ + BATARYA'], 'NIGERIA · MINI-RÉSEAUX': ['NIGERIA · MINI-GRIDS', 'نيجيريا · شبكات صغرى', 'NİJERYA · MİNİ ŞEBEKELER'],
+  '500 M$': ['$500M', '500 مليون $', '500 milyon $'], 'de la BAD en 2 jours': ['from the AfDB in 2 days', 'من البنك الإفريقي للتنمية في يومين', '2 günde AfDB’den'],
   '1 818 GWh': ['1,818 GWh', '1,818 غيغاواط ساعة', '1.818 GWh'], 'par an sur les toits des PME': ['a year on SME rooftops', 'سنويًا على أسطح المؤسسات', 'KOBİ çatılarında yılda'],
   '674 MDT': ['TND 674M', '674 مليون دينار', '674 milyon TND'], 'd’économies possibles': ['in possible savings', 'وفر محتمل', 'olası tasarruf'],
   '3,45 ans': ['3.45 years', '3.45 سنوات', '3,45 yıl'], 'de retour sur investissement': ['payback', 'لاسترجاع الكلفة', 'geri ödeme süresi'],
@@ -151,6 +153,10 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'la-semaine-tech-en-afrique-18-decembre-2026': { t: 'split',
+    a: 'f:pyramids-giza-oldest-funerary-monument-world-cairo-egypt_181624-35688', labelA: 'ÉGYPTE · SOLAIRE + BATTERIES',
+    b: 'f:post-with-solar-panels-middle-nowhere_657883-712', labelB: 'NIGERIA · MINI-RÉSEAUX',
+    badge: ['500 M$', 'de la BAD en 2 jours'] },
   'pme-tunisiennes-potentiel-solaire-1818-gwh-674-millions-dinars': { t: 'diag',
     photo: 'f:solar-panels-roof-solar-cell_335224-1324',
     stats: [['1 818 GWh', 'par an sur les toits des PME'], ['674 MDT', 'd’économies possibles'], ['3,45 ans', 'de retour sur investissement']], source: 'Tunisie · étude Chams, ANME · BAD' },
