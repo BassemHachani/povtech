@@ -41,7 +41,7 @@ function searchable(s, slug, l) {
   // result picture: the page's own cover, as a full address (Pagefind would otherwise drop the /povtech/ folder)
   const img = s.match(/<meta property="og:image" content="([^"]+)">/)?.[1];
   const meta = img ? ` data-pagefind-meta="image:${attrEsc(img)}"` : '';
-  return s.replace(/<main\b/, `<main data-pagefind-body${f.length ? ` data-pagefind-filter="${attrEsc(f.join(', '))}"` : ''}${date}${meta}`);
+  return s.replace(/<main\b/, () => `<main data-pagefind-body${f.length ? ` data-pagefind-filter="${attrEsc(f.join(', '))}"` : ''}${date}${meta}`);
 }
 
 const dir = path.join(OUT, 'articles');
@@ -69,11 +69,11 @@ for (const f of files) {
     const title = attr(titleTag, l), desc = attr(descTag, l);
     let s = fr.replace(/<html lang="fr" dir="ltr"/, `<html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}" data-page-lang="${l}"`);
     if (title != null) {
-      s = s.replace(/(<title [^>]*>)[^<]*(<\/title>)/, `$1${title}$2`);
+      s = s.replace(/(<title [^>]*>)[^<]*(<\/title>)/, (m, a, b) => `${a}${title}${b}`);
       s = metaContent(s, /<meta property="og:title"[^>]*>/, title);
     }
     if (desc != null) {
-      s = s.replace(/(<meta name="description" content=")[^"]*"/, `$1${desc}"`);
+      s = s.replace(/(<meta name="description" content=")[^"]*"/, (m, a) => `${a}${desc}"`);
       s = metaContent(s, /<meta property="og:description"[^>]*>/, desc);
     }
     s = metaContent(s, /<meta property="og:locale"[^>]*>/, LOCALE[l]);

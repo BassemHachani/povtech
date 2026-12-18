@@ -17,7 +17,7 @@ const getAttr = (attrs, name) => {
 };
 const setAttr = (attrs, name, value) => {
   const re = new RegExp(`(\\s${name}\\s*=\\s*)(?:"[^"]*"|'[^']*')`);
-  return re.test(attrs) ? attrs.replace(re, `$1"${value}"`) : `${attrs} ${name}="${value}"`;
+  return re.test(attrs) ? attrs.replace(re, (m, pre) => `${pre}"${value}"`) : `${attrs} ${name}="${value}"`;
 };
 const unescapeAttr = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const escapeText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

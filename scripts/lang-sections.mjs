@@ -27,7 +27,7 @@ const pagePath = (l, f) => `${BASE_PATH}${l}/${f === 'index.html' ? '' : f}`;
 const feedUrl = l => `${SITE}/${l}/feed.xml`;
 
 // ---------------------------------------------------------------- helpers
-const setMeta = (s, re, value) => s.replace(re, m => m.replace(/content="[^"]*"/, `content="${value}"`));
+const setMeta = (s, re, value) => s.replace(re, m => m.replace(/content="[^"]*"/, () => `content="${value}"`));
 const attrOf = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1] ?? null;
 const hreflangBlock = (f, plain) => [
   ...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${pageUrl(l, f)}">`),
@@ -35,22 +35,22 @@ const hreflangBlock = (f, plain) => [
 ].join('\n  ');
 const withHreflang = (s, f, plain) => {
   s = s.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, '');
-  return s.replace(/(<link rel="canonical" href="[^"]+">)/, `$1\n  ${hreflangBlock(f, plain)}`);
+  return s.replace(/(<link rel="canonical" href="[^"]+">)/, m => `${m}\n  ${hreflangBlock(f, plain)}`);
 };
 const withFeed = (s, l) => s.includes('application/rss+xml') ? s
-  : s.replace(/(<link rel="canonical" href="[^"]+">)/, `$1\n  <link rel="alternate" type="application/rss+xml" title="POV Tech (${l.toUpperCase()})" href="${feedUrl(l)}">`);
+  : s.replace(/(<link rel="canonical" href="[^"]+">)/, m => `${m}\n  <link rel="alternate" type="application/rss+xml" title="POV Tech (${l.toUpperCase()})" href="${feedUrl(l)}">`);
 
 /** The page `s` (built for the site root) as its copy in folder /<l>/ */
 function languageCopy(s, f, l) {
   const own = Object.fromEntries(LANGS.map(x => [x, pagePath(x, f)]));
   s = s.replace(/<html lang="[a-z]+" dir="(ltr|rtl)"/, `<html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}" data-page-lang="${l}" data-lang-pages='${JSON.stringify(own)}'`);
   // relative links keep pointing at the site root
-  s = s.replace(/(<meta charset="[^"]*">)/i, `$1\n  <base href="../">`);
+  s = s.replace(/(<meta charset="[^"]*">)/i, m => `${m}\n  <base href="../">`);
   if (!s.includes('<base ')) s = s.replace(/<head>/, '<head>\n  <base href="../">');
   // links to a part of this same page, and ?query links, stay on this language page
   const self = `${l}/${f === 'index.html' ? '' : f}`;
   s = s.replace(/href="#/g, `href="${self}#`).replace(/href="\?/g, `href="${self}?`);
-  s = s.replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="${pageUrl(l, f)}">`);
+  s = s.replace(/<link rel="canonical" href="[^"]+">/, () => `<link rel="canonical" href="${pageUrl(l, f)}">`);
   s = setMeta(s, /<meta property="og:url"[^>]*>/, pageUrl(l, f));
   s = setMeta(s, /<meta property="og:locale"[^>]*>/, LOCALE[l]);
   const titleTag = s.match(/<title [^>]*>/)?.[0], descTag = s.match(/<meta name="description"[^>]*>/)?.[0];
@@ -58,7 +58,7 @@ function languageCopy(s, f, l) {
   const desc = descTag && (attrOf(descTag, `data-${l}`) ?? attrOf(descTag, 'data-en'));
   if (title) s = setMeta(s, /<meta property="og:title"[^>]*>/, title);
   if (desc) {
-    s = s.replace(/(<meta name="description" content=")[^"]*"/, `$1${desc}"`);
+    s = s.replace(/(<meta name="description" content=")[^"]*"/, (m, a) => `${a}${desc}"`);
     s = setMeta(s, /<meta property="og:description"[^>]*>/, desc);
   }
   s = withFeed(s, l);
@@ -67,15 +67,15 @@ function languageCopy(s, f, l) {
 
 /** A new page built on the frame (header, menu, footer) of an existing one */
 function framePage(frame, mainHtml, { title, desc, noindex = true, base = null }) {
-  let s = frame.replace(/<main\b[^>]*>[\s\S]*<\/main>/, `<main id="main">\n${mainHtml}\n  </main>`);
-  s = s.replace(/<title [^>]*>[^<]*<\/title>/, T('title', title));
-  s = s.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(desc.fr)}" data-fr="${esc(desc.fr)}" data-en="${esc(desc.en)}" data-ar="${esc(desc.ar)}" data-tr="${esc(desc.tr)}">`);
+  let s = frame.replace(/<main\b[^>]*>[\s\S]*<\/main>/, () => `<main id="main">\n${mainHtml}\n  </main>`);
+  s = s.replace(/<title [^>]*>[^<]*<\/title>/, () => T('title', title));
+  s = s.replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(desc.fr)}" data-fr="${esc(desc.fr)}" data-en="${esc(desc.en)}" data-ar="${esc(desc.ar)}" data-tr="${esc(desc.tr)}">`);
   s = s.replace(/\s*<meta property="og:[^>]*>|\s*<meta name="twitter:[^>]*>|\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   s = s.replace(/\s*<meta name="robots"[^>]*>/g, '');
   if (noindex) s = s.replace(/(<link rel="canonical"[^>]*>)/, '<meta name="robots" content="noindex">\n  $1');
   if (base) {
     s = s.replace(/\s*<link rel="(canonical|alternate)"[^>]*>/g, '');
-    s = s.replace(/(<meta charset="[^"]*">)/i, `$1\n  <base href="${base}">`);
+    s = s.replace(/(<meta charset="[^"]*">)/i, m => `${m}\n  <base href="${base}">`);
   }
   return s;
 }
