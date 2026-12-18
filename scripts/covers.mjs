@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '1 818 GWh': ['1,818 GWh', '1,818 غيغاواط ساعة', '1.818 GWh'], 'par an sur les toits des PME': ['a year on SME rooftops', 'سنويًا على أسطح المؤسسات', 'KOBİ çatılarında yılda'],
+  '674 MDT': ['TND 674M', '674 مليون دينار', '674 milyon TND'], 'd’économies possibles': ['in possible savings', 'وفر محتمل', 'olası tasarruf'],
+  '3,45 ans': ['3.45 years', '3.45 سنوات', '3,45 yıl'], 'de retour sur investissement': ['payback', 'لاسترجاع الكلفة', 'geri ödeme süresi'],
+  'Tunisie · étude Chams, ANME · BAD': ['Tunisia · Chams study, ANME · AfDB', 'تونس · دراسة مشروع شمس · الوكالة الوطنية للتحكم في الطاقة', 'Tunus · Chams çalışması, ANME · AfDB'],
   '20 DT': ['20 TND', '20 دينارًا', '20 TND'], 'par enregistrement Sajalni': ['per Sajalni registration', 'عن كلّ تسجيل على سجّلني', 'Sajalni kaydı başına'],
   '1re': ['1st', 'الأولى', '1.'], 'opération gratuite': ['operation free', 'عملية مجانية', 'işlem ücretsiz'],
   '1er janv. 2027': ['1 Jan 2027', '1 جانفي 2027', '1 Ocak 2027'], 'entrée en vigueur': ['entry into force', 'دخول حيّز التنفيذ', 'yürürlük'],
@@ -147,6 +151,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'pme-tunisiennes-potentiel-solaire-1818-gwh-674-millions-dinars': { t: 'diag',
+    photo: 'f:solar-panels-roof-solar-cell_335224-1324',
+    stats: [['1 818 GWh', 'par an sur les toits des PME'], ['674 MDT', 'd’économies possibles'], ['3,45 ans', 'de retour sur investissement']], source: 'Tunisie · étude Chams, ANME · BAD' },
   'tunisie-sajalni-20-dinars-telephones-importes-2027': { t: 'diag',
     photo: 'f:high-angle-smartphone-tickets-baggage_23-2149340920',
     stats: [['20 DT', 'par enregistrement Sajalni'], ['1re', 'opération gratuite'], ['1er janv. 2027', 'entrée en vigueur']], source: 'Tunisie · loi de finances 2027' },
