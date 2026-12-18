@@ -5,7 +5,7 @@
   "type": "module",
   "description": "POV Tech — site et panneau de contrôle (Decap CMS)",
   "scripts": {
-    "build": "node build.mjs && node scripts/video-strip.mjs &&node scripts/covers.mjs && node scripts/povi-index.mjs && node scripts/map-index.mjs && node scripts/lang-pages.mjs && node scripts/lang-sections.mjs && pagefind --site _site",
+    "build": "node build.mjs && node scripts/video-strip.mjs &&node scripts/covers.mjs && node scripts/povi-index.mjs && node scripts/map-index.mjs && node scripts/lang-pages.mjs && node scripts/lang-sections.mjs && node scripts/cache-bust.mjs && pagefind --site _site",
     "check": "node scripts/check.mjs"
   },
   "dependencies": {
