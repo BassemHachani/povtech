@@ -6,8 +6,9 @@ import { marked } from 'marked';
 import { renderDataBlocks } from './scripts/charts.mjs';
 
 const SRC = 'src', OUT = '_site', C = 'content';
-// Public address of the site (GitHub Pages). Override with the SITE_URL env variable, e.g. for a custom domain.
-const SITE_URL = (process.env.SITE_URL || 'https://bassemhachani.github.io/povtech').replace(/\/$/, '');
+// Public address of the site: the povtech.org domain, served by GitHub Pages (before December 2026:
+// bassemhachani.github.io/povtech, which GitHub now sends to povtech.org). Override with the SITE_URL env variable.
+const SITE_URL = (process.env.SITE_URL || 'https://povtech.org').replace(/\/$/, '');
 const OLD_URL = 'https://povtech.netlify.app';
 const LANGS = ['fr', 'en', 'ar', 'tr'];
 
@@ -949,7 +950,7 @@ ${newsletterHTML('')}`;
 <div><div class="mk-k">${P(t3('Formats', 'Formats', '', ''))}</div><div class="mk-tags" style="margin-top:3mm">${[t3('Articles', 'Articles', '', ''), t3('Enquêtes data', 'Data investigations', '', ''), t3('Vidéos « دقيقة Tech »', '“دقيقة Tech” videos', '', ''), t3('Audio', 'Audio', '', ''), t3('Reportages', 'Field reports', '', ''), t3('Podcasts', 'Podcasts', '', '')].map(x => `<span>${P(x)}</span>`).join('')}</div></div></div>
 <div style="margin-top:9mm" class="mk-cols"><div><div class="mk-k">${P(t3('Publics', 'Audiences', '', ''))}</div><p style="margin-top:3mm;color:#cfd8ea">${P(t3('Décideurs, entrepreneurs, étudiants et professionnels de la tech en Tunisie, au Maghreb, en Afrique francophone et dans la diaspora ; partenaires turcs intéressés par l’Afrique.', 'Decision-makers, entrepreneurs, students and tech professionals in Tunisia, the Maghreb, French-speaking Africa and the diaspora; Turkish partners interested in Africa.', '', ''))}</p></div>
 <div><div class="mk-k">${P(t3('Diffusion', 'Distribution', '', ''))}</div><p style="margin-top:3mm;color:#cfd8ea">${P(t3('Site web, page Facebook POV, LinkedIn, newsletter. Statistiques d’audience détaillées fournies sur demande et dans chaque bilan de partenariat.', 'Website, POV Facebook page, LinkedIn, newsletter. Detailed audience statistics on request and in every partnership report.', '', ''))}</p></div></div>
-<div class="mk-foot"><span>bassemhachani.github.io/povtech</span><span>1/2</span></div></section>
+<div class="mk-foot"><span>${esc(SITE_URL.replace(/^https?:\/\//, ''))}</span><span>1/2</span></div></section>
 <section class="mk"><img class="mk-logo" src="assets/logo/pov-tech-logo-on-light.svg" alt="POV Tech">
 <h2 style="margin-top:9mm;font-size:19pt">${P(t3('Six façons de travailler avec nous', 'Six ways to work with us', '', ''))}</h2>
 <div class="mk-off">${OFFERS.map(o => `<div><h3>${P(o.title)}</h3><p>${P(o.desc)}</p><small>${P(t3('Pour', 'For', '', ''))} : ${P(o.who)} · ${P(t3('sur devis', 'price on request', '', ''))}</small></div>`).join('')}</div>

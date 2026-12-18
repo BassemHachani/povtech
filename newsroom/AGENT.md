@@ -39,7 +39,7 @@ Une fois que Bassem a publié un brouillon du jour, l'agent **poste sur la page 
 ## Le média
 
 - POV Tech : média tech multilingue (arabe, français, anglais, turc ; l’arabe est la langue principale), de Tunis vers l'Afrique, avec un corridor Türkiye ↔ Afrique.
-- Site : https://bassemhachani.github.io/povtech/ — dépôt BassemHachani/povtech.
+- Site : https://povtech.org/ — dépôt BassemHachani/povtech.
 - Signature de tous les articles : `Rédaction POV Tech`.
 - Rubriques (champ `vertical`) :
   - `ai` — IA & DeepTech
@@ -187,7 +187,7 @@ Chaque brouillon reçoit une couverture générée par `scripts/covers.mjs`, dan
   1. **À la une** : le sujet rédigé, en 2 lignes.
   2. **Pistes** : 4 à 6 sujets, chacun avec rubrique, angle en une phrase, format conseillé (article, enquête data, vidéo courte), lien(s) source.
   3. **Alertes données** : nouvelles publications INT, ANME, ONAGRI… (ou « rien de nouveau »).
-  4. **Posts réseaux sociaux** pour l'article rédigé : Facebook en français, Facebook en arabe, LinkedIn en anglais. Chiffres exacts, 3 à 5 hashtags. Chaque post renvoie à la page dans sa langue (décision de Bassem, 10 décembre 2026), pour que l'aperçu Facebook/WhatsApp s'affiche dans la bonne langue : arabe `https://bassemhachani.github.io/povtech/articles/<slug>-ar.html`, français `…/articles/<slug>-fr.html` (l'adresse sans suffixe s'ouvre en arabe par défaut depuis le 12 décembre 2026), anglais (LinkedIn) `…/articles/<slug>-en.html` (turc : `-tr.html`).
+  4. **Posts réseaux sociaux** pour l'article rédigé : Facebook en français, Facebook en arabe, LinkedIn en anglais. Chiffres exacts, 3 à 5 hashtags. Chaque post renvoie à la page dans sa langue (décision de Bassem, 10 décembre 2026), pour que l'aperçu Facebook/WhatsApp s'affiche dans la bonne langue : arabe `https://povtech.org/articles/<slug>-ar.html`, français `…/articles/<slug>-fr.html` (l'adresse sans suffixe s'ouvre en arabe par défaut depuis le 12 décembre 2026), anglais (LinkedIn) `…/articles/<slug>-en.html` (turc : `-tr.html`).
   5. **À vérifier par Bassem** : tout point incertain.
 - Si l'actualité est vide ou sans source fiable : écrire le brief sans article et le dire.
 

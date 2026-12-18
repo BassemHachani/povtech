@@ -12,9 +12,9 @@ backend:
 
 
 locale: fr
-site_url: https://bassemhachani.github.io/povtech/
-display_url: https://bassemhachani.github.io/povtech/
-logo_url: https://bassemhachani.github.io/povtech/assets/apple-touch-icon.png
+site_url: https://povtech.org/
+display_url: https://povtech.org/
+logo_url: https://povtech.org/assets/apple-touch-icon.png
 media_folder: src/assets/uploads
 public_folder: /assets/uploads
 slug:

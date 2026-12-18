@@ -12,12 +12,12 @@ Fichiers à téléverser (dossier `newsroom/facebook/`) :
 | Nom | POV Tech |
 | Catégorie | Site web d’actualités et de médias (ou « Média/actualités ») |
 | Bio / Présentation (101 caractères max.) | Le média tech multilingue né en Tunisie, pour raconter la tech qui transforme l’Afrique. |
-| Site web | https://bassemhachani.github.io/povtech/ |
+| Site web | https://povtech.org/ |
 | E-mail | bassemhachani@gmail.com |
 | Téléphone | +216 50 699 075 |
 | WhatsApp | +90 534 053 82 54 |
 | Ville | Tunis, Tunisie |
-| Bouton d’action | « Voir le site » (ou « En savoir plus ») → https://bassemhachani.github.io/povtech/ |
+| Bouton d’action | « Voir le site » (ou « En savoir plus ») → https://povtech.org/ |
 | Nom d’utilisateur | @povtech, s’il est libre |
 
 ## Description longue (section « À propos » ou « Informations supplémentaires »)

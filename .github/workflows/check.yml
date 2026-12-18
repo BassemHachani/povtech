@@ -18,7 +18,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          SITE_URL: https://bassemhachani.github.io/povtech
+          SITE_URL: https://povtech.org
       - run: node scripts/check.mjs --strict
       - name: Keep the built site for review
         uses: actions/upload-artifact@v4
