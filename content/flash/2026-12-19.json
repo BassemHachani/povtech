@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-19",
+  "status": "published",
+  "items": [
+    {
+      "id": "tunisia-tech-week-dakar",
+      "region": "tunisia",
+      "vertical": "other",
+      "title": "Dakar accueille la Tunisia Tech Week avec plus de dix entreprises tunisiennes",
+      "summary": "Organisée par le CEPEX du 16 au 19 décembre, la Tunisia Tech Week réunit à Dakar plus de dix entreprises tech tunisiennes. La journée d’ouverture a attiré près de 300 participants et donné lieu à plus de 200 rendez-vous d’affaires. Le Sénégal prévoit d’investir 1 105 milliards de francs CFA, soit environ 1,68 milliard d’euros, dans son plan directeur du numérique.",
+      "source_name": "Managers",
+      "source_url": "https://managers.tn/2026/12/18/tunisie-senegal-168-milliard-deuros-et-un-enjeu-de-souverainete-numerique-africaine/",
+      "en": {
+        "title": "Dakar hosts Tunisia Tech Week with more than ten Tunisian companies",
+        "summary": "Organised by CEPEX from 16 to 19 December, Tunisia Tech Week brings more than ten Tunisian tech companies to Dakar. The opening day drew nearly 300 participants and more than 200 business meetings. Senegal plans to invest 1,105 billion CFA francs, about 1.68 billion euros, in its digital master plan."
+      },
+      "ar": {
+        "title": "داكار تحتضن أسبوع تونس التكنولوجي بمشاركة أكثر من عشر شركات تونسية",
+        "summary": "ينظّم مركز النهوض بالصادرات (CEPEX) من 16 إلى 19 ديسمبر أسبوع تونس التكنولوجي في داكار، بمشاركة أكثر من عشر شركات تكنولوجية تونسية. واستقطب اليوم الافتتاحي نحو 300 مشارك وأكثر من 200 لقاء أعمال. وتعتزم السنغال استثمار 1,105 مليار فرنك إفريقي، أي نحو 1.68 مليار يورو، في مخططها المديري للرقمنة."
+      },
+      "tr": {
+        "title": "Dakar, ondan fazla Tunus şirketinin katıldığı Tunisia Tech Week’e ev sahipliği yapıyor",
+        "summary": "CEPEX’in 16-19 Aralık tarihlerinde düzenlediği Tunisia Tech Week, ondan fazla Tunuslu teknoloji şirketini Dakar’da bir araya getiriyor. Açılış günü yaklaşık 300 katılımcı ve 200’den fazla iş görüşmesine sahne oldu. Senegal, dijital ana planına 1.105 milyar CFA frangı, yani yaklaşık 1,68 milyar avro yatırım yapmayı planlıyor."
+      }
+    },
+    {
+      "id": "senegal-cote-divoire-free-roaming",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Sénégal et Côte d’Ivoire lancent officiellement l’itinérance gratuite",
+      "summary": "Les régulateurs ARTP et ARTCI ont célébré le 17 décembre à Dakar le lancement de l’itinérance gratuite entre les deux pays. Les abonnés reçoivent gratuitement leurs appels pendant 30 jours au plus, dans la limite de 300 minutes selon l’ARTCI ; appels sortants, SMS et données sont facturés au tarif local du pays visité. Le dispositif est en vigueur depuis le 1er octobre 2025.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1812-144581-le-senegal-et-la-cote-d-ivoire-officialisent-le-free-roaming-et-renforcent-leur-cooperation",
+      "en": {
+        "title": "Senegal and Côte d’Ivoire officially launch free roaming",
+        "summary": "Regulators ARTP and ARTCI marked the launch of free roaming between the two countries in Dakar on 17 December. Subscribers receive incoming calls free for up to 30 days, capped at 300 minutes according to ARTCI; outgoing calls, SMS and data are billed at the visited country’s local rates. The scheme has been in force since 1 October 2025."
+      },
+      "ar": {
+        "title": "السنغال وكوت ديفوار تطلقان رسميًا التجوال المجاني",
+        "summary": "احتفلت هيئتا تعديل الاتصالات ARTP وARTCI يوم 17 ديسمبر في داكار بإطلاق التجوال المجاني بين البلدين. ويتلقّى المشتركون المكالمات مجانًا لمدة أقصاها 30 يومًا، في حدود 300 دقيقة وفق الهيئة الإيفوارية، في حين تُحتسب المكالمات الصادرة والرسائل والبيانات بالتعريفة المحلية للبلد المُزار. ويسري العمل بهذا النظام منذ غرّة أكتوبر 2025."
+      },
+      "tr": {
+        "title": "Senegal ve Fildişi Sahili ücretsiz dolaşımı resmen başlattı",
+        "summary": "Düzenleyici kurumlar ARTP ve ARTCI, iki ülke arasındaki ücretsiz dolaşımın başlangıcını 17 Aralık’ta Dakar’da kutladı. Aboneler gelen aramaları en fazla 30 gün boyunca ücretsiz alıyor; ARTCI’ye göre bu süre 300 dakikayla sınırlı. Giden aramalar, SMS ve veri ise ziyaret edilen ülkenin yerel tarifesiyle ücretlendiriliyor. Uygulama 1 Ekim 2025’ten beri yürürlükte."
+      }
+    },
+    {
+      "id": "ghana-nca-operateurs-tours",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Ghana : le régulateur va durcir les règles imposées aux opérateurs de tours télécoms",
+      "summary": "L’autorité ghanéenne des communications (NCA) a annoncé le 16 décembre la révision des licences des sociétés de tours, avec des exigences de maintenance, de redondance et de performance mesurable. L’annonce suit des inspections sur un site d’ATC Ghana et au centre de données de MTN Ghana. Selon la NCA, ATC Ghana et Helios Towers détenaient en 2025 respectivement 75,81 % et 24,19 % du parc de tours du pays.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1812-144560-ghana-le-regulateur-veut-renforcer-les-exigences-imposees-aux-operateurs-de-tours-telecoms",
+      "en": {
+        "title": "Ghana’s regulator to tighten rules for telecom tower operators",
+        "summary": "Ghana’s National Communications Authority (NCA) announced on 16 December that it will revise tower company licences, with requirements on maintenance, redundancy and measurable performance. The move follows inspections at an ATC Ghana site and MTN Ghana’s data centre. According to the NCA, ATC Ghana and Helios Towers held 75.81% and 24.19% of the country’s towers in 2025."
+      },
+      "ar": {
+        "title": "غانا: هيئة الاتصالات تشدّد شروطها على مشغّلي أبراج الاتصالات",
+        "summary": "أعلنت هيئة الاتصالات الوطنية في غانا يوم 16 ديسمبر مراجعة تراخيص شركات الأبراج، بفرض متطلبات في الصيانة والتجهيزات الاحتياطية ومعايير أداء قابلة للقياس. ويأتي الإعلان إثر عمليات تفقّد شملت موقعًا لشركة ATC Ghana ومركز بيانات MTN Ghana. وبحسب الهيئة، استحوذت ATC Ghana وHelios Towers سنة 2025 على 75.81% و24.19% من الأبراج في البلاد."
+      },
+      "tr": {
+        "title": "Gana’da düzenleyici kurum telekom kule şirketlerine yönelik kuralları sıkılaştırıyor",
+        "summary": "Gana Ulusal İletişim Kurumu (NCA), 16 Aralık’ta kule şirketlerinin lisanslarını bakım, yedeklilik ve ölçülebilir performans şartlarıyla yeniden düzenleyeceğini açıkladı. Karar, ATC Ghana’ya ait bir sahada ve MTN Ghana’nın veri merkezinde yapılan denetimlerin ardından geldi. NCA’ya göre ATC Ghana ve Helios Towers, 2025’te ülkedeki kulelerin sırasıyla %75,81’ine ve %24,19’una sahipti."
+      }
+    },
+    {
+      "id": "rdc-fibre-11000-km-5g",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "RDC : plus de 11 000 km de fibre et la 5G parmi les chantiers annoncés par Tshisekedi",
+      "summary": "Devant le Congrès le 14 décembre, le président Félix Tshisekedi a cité plus de 11 000 km de fibre optique, la préparation de la 5G commerciale et l’IA parmi les priorités numériques. Le projet de fibre, soutenu par la Banque mondiale et l’AFD, couvre les 26 provinces et doit être achevé en décembre 2029. Selon le régulateur ARPTC, la pénétration de l’internet mobile n’était que de 35,45 % fin juin 2026.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1812-144553-rdc-plus-de-11-000-km-de-fibre-ia-et-5g-comme-nouveaux-chantiers-numeriques-annonces",
+      "en": {
+        "title": "DRC: over 11,000 km of fibre and 5G among Tshisekedi’s announced projects",
+        "summary": "Addressing Congress on 14 December, President Félix Tshisekedi listed more than 11,000 km of fibre, preparation for commercial 5G and AI among his digital priorities. The fibre project, backed by the World Bank and AFD, covers all 26 provinces and is due for completion in December 2029. According to regulator ARPTC, mobile internet penetration stood at only 35.45% at the end of June 2026."
+      },
+      "ar": {
+        "title": "الكونغو الديمقراطية: أكثر من 11 ألف كلم من الألياف والجيل الخامس ضمن أولويات تشيسيكيدي",
+        "summary": "أدرج الرئيس فيليكس تشيسيكيدي، في خطابه أمام البرلمان بغرفتيه يوم 14 ديسمبر، أكثر من 11,000 كلم من الألياف البصرية والتحضير لإطلاق الجيل الخامس تجاريًا والذكاء الاصطناعي ضمن الأولويات الرقمية. ويغطّي مشروع الألياف، المدعوم من البنك الدولي والوكالة الفرنسية للتنمية، المقاطعات الـ26 على أن يُستكمل في ديسمبر 2029. وبحسب هيئة التعديل ARPTC، لم تتجاوز نسبة انتشار الإنترنت المحمول 35.45% في نهاية جوان 2026."
+      },
+      "tr": {
+        "title": "KDC: Tshisekedi’nin açıkladığı projeler arasında 11 bin km’yi aşan fiber ve 5G var",
+        "summary": "Cumhurbaşkanı Félix Tshisekedi, 14 Aralık’ta Kongre’ye hitabında 11.000 km’yi aşan fiber optik hattı, ticari 5G hazırlığını ve yapay zekâyı dijital öncelikler arasında saydı. Dünya Bankası ve AFD destekli fiber projesi 26 eyaletin tamamını kapsıyor ve Aralık 2029’da tamamlanması planlanıyor. Düzenleyici kurum ARPTC’ye göre mobil internet penetrasyonu Haziran 2026 sonunda yalnızca %35,45’ti."
+      }
+    },
+    {
+      "id": "mtn-ihs-report-janvier-2027",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "MTN-IHS : le rachat à 6,2 milliards de dollars reporté une deuxième fois, à janvier 2027",
+      "summary": "Dans un dépôt à la SEC le 17 décembre, MTN et IHS ont repoussé au 15 janvier 2027 la date limite de leur opération, faute d’avoir réuni toutes les autorisations réglementaires. MTN veut racheter les quelque 75 % d’IHS qu’il ne détient pas, à 8,50 dollars par action, pour une valeur d’entreprise de 6,2 milliards de dollars dette comprise. L’opération lui donnerait le contrôle de près de 29 000 tours.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/1812-144569-mtn-ihs-deuxieme-report-de-l-operation-a-6-2-milliards-desormais-attendu-en-janvier-2027",
+      "en": {
+        "title": "MTN-IHS: $6.2 billion takeover delayed a second time, to January 2027",
+        "summary": "In a SEC filing on 17 December, MTN and IHS pushed the deal’s long-stop date to 15 January 2027, as not all regulatory approvals are in place. MTN wants to buy the roughly 75% of IHS it does not own at $8.50 per share, for an enterprise value of $6.2 billion including debt. The deal would give it control of nearly 29,000 towers."
+      },
+      "ar": {
+        "title": "MTN وIHS: تأجيل ثانٍ لصفقة الاستحواذ بقيمة 6.2 مليار دولار إلى جانفي 2027",
+        "summary": "أرجأت مجموعتا MTN وIHS، في وثيقة مودعة لدى هيئة الأوراق المالية الأمريكية يوم 17 ديسمبر، الموعد النهائي لصفقتهما إلى 15 جانفي 2027، في ظلّ عدم استكمال كل الموافقات التنظيمية. وتسعى MTN إلى شراء نحو 75% من أسهم IHS التي لا تملكها بسعر 8.50 دولار للسهم، أي بقيمة إجمالية للمؤسسة تبلغ 6.2 مليار دولار باحتساب الديون. وستمنحها الصفقة السيطرة على قرابة 29 ألف برج."
+      },
+      "tr": {
+        "title": "MTN-IHS: 6,2 milyar dolarlık satın alma ikinci kez ertelendi, Ocak 2027’ye kaldı",
+        "summary": "MTN ve IHS, 17 Aralık’ta SEC’e sundukları belgede, tüm düzenleyici onaylar henüz alınmadığı için anlaşmanın son tarihini 15 Ocak 2027’ye erteledi. MTN, sahibi olmadığı yaklaşık %75’lik IHS hissesini hisse başına 8,50 dolardan satın almak istiyor; borç dahil şirket değeri 6,2 milyar dolar. Anlaşma, MTN’e yaklaşık 29 bin kulenin kontrolünü verecek."
+      }
+    },
+    {
+      "id": "openai-chatgpt-video-direct",
+      "region": "world",
+      "vertical": "ai",
+      "title": "OpenAI ajoute la conversation vidéo en direct à ChatGPT",
+      "summary": "Avec son modèle GPT-Live-1.2, OpenAI permet de montrer son environnement à ChatGPT via la caméra du téléphone ou de partager son écran. Le modèle devient le mode vocal par défaut des abonnés payants, tandis qu’une variante, GPT-Live-1.2-Quip, équipe les offres Free et Go. OpenAI ajoute aussi 15 nouvelles voix, dont l’arabe égyptien et le turc.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      "en": {
+        "title": "OpenAI adds live video chat to ChatGPT",
+        "summary": "With its GPT-Live-1.2 model, OpenAI lets users show ChatGPT their surroundings through the phone camera or share their screen. The model becomes the default voice mode for paying subscribers, while a variant, GPT-Live-1.2-Quip, serves the Free and Go plans. OpenAI is also adding 15 new voices, including Egyptian Arabic and Turkish."
+      },
+      "ar": {
+        "title": "OpenAI تضيف المحادثة المباشرة بالفيديو إلى ChatGPT",
+        "summary": "تتيح OpenAI عبر نموذجها GPT-Live-1.2 للمستخدمين أن يُروا ChatGPT محيطهم من خلال كاميرا الهاتف أو أن يشاركوا شاشتهم. ويصبح النموذج وضع المحادثة الصوتية الافتراضي للمشتركين في الباقات المدفوعة، في حين تُخصَّص نسخة GPT-Live-1.2-Quip لباقتَي Free وGo. كما تضيف الشركة 15 صوتًا جديدًا من بينها العربية المصرية والتركية."
+      },
+      "tr": {
+        "title": "OpenAI, ChatGPT’ye canlı görüntülü sohbet ekledi",
+        "summary": "OpenAI, GPT-Live-1.2 modeliyle kullanıcıların telefon kamerası aracılığıyla çevrelerini ChatGPT’ye göstermesine veya ekranlarını paylaşmasına olanak tanıyor. Model ücretli abonelerin varsayılan sesli modu olurken, GPT-Live-1.2-Quip adlı bir sürüm Free ve Go planlarında kullanılıyor. OpenAI ayrıca Mısır Arapçası ve Türkçe dahil 15 yeni ses ekliyor."
+      }
+    },
+    {
+      "id": "1password-faux-entretien-embauche",
+      "region": "world",
+      "vertical": "other",
+      "title": "Cybersécurité : un faux entretien d’embauche à l’origine de la fuite de données de 1Password",
+      "summary": "Le gestionnaire de mots de passe 1Password explique qu’un pirate, se faisant passer pour un recruteur, a piégé l’un de ses développeurs avec un dépôt de code malveillant le 14 novembre. L’attaquant a volé un jeton GitHub, téléchargé du code source et des données de comptes, puis déployé du code piégé, suspendu 24 minutes plus tard. Selon l’entreprise, aucun coffre de mots de passe n’a été consulté.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/",
+      "en": {
+        "title": "Cybersecurity: a fake job interview led to 1Password’s data breach",
+        "summary": "Password manager 1Password says an attacker posing as a recruiter tricked one of its developers with a malicious code repository on 14 November. The attacker stole a GitHub token, downloaded source code and account data, then deployed tampered code that was suspended 24 minutes later. According to the company, no password vaults were accessed."
+      },
+      "ar": {
+        "title": "أمن سيبراني: مقابلة عمل وهمية وراء تسريب بيانات 1Password",
+        "summary": "أوضحت شركة 1Password لإدارة كلمات المرور أنّ مخترقًا انتحل صفة مسؤول توظيف وأوقع أحد مطوّريها عبر مستودع برمجي خبيث يوم 14 نوفمبر. وسرق المهاجم رمز دخول إلى GitHub، ونزّل شيفرة مصدرية وبيانات حسابات، ثم نشر شيفرة مفخّخة أُوقفت بعد 24 دقيقة. وبحسب الشركة، لم يُطَّلع على أيّ خزنة لكلمات المرور."
+      },
+      "tr": {
+        "title": "Siber güvenlik: 1Password’deki veri sızıntısının arkasında sahte bir iş görüşmesi var",
+        "summary": "Parola yöneticisi 1Password, kendini işe alım uzmanı olarak tanıtan bir saldırganın 14 Kasım’da geliştiricilerinden birini kötü amaçlı bir kod deposuyla kandırdığını açıkladı. Saldırgan bir GitHub belirtecini çalıp kaynak kodu ve hesap verilerini indirdi, ardından 24 dakika sonra durdurulan zararlı kodu devreye aldı. Şirkete göre hiçbir parola kasasına erişilmedi."
+      }
+    },
+    {
+      "id": "azure-panne-scan-securite",
+      "region": "world",
+      "vertical": "other",
+      "title": "Cloud : un scan de sécurité interne a provoqué la grande panne d’Azure",
+      "summary": "Microsoft indique qu’un scan de sécurité interne a révélé un bug dormant, ce qui a conduit Azure à désactiver automatiquement des serveurs de stockage les 13 et 14 décembre. Plus de deux douzaines de services ont été touchés dans plusieurs régions ; tout l’impact client a été résorbé en 18,5 heures environ. Microsoft n’a trouvé aucune trace d’activité malveillante et prévoit un correctif définitif en avril 2027.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/",
+      "en": {
+        "title": "Cloud: an internal security scan caused Azure’s major outage",
+        "summary": "Microsoft says an internal security scan exposed a dormant bug, leading Azure to automatically disable storage servers on 13 and 14 December. More than two dozen services were hit across several regions; all customer impact was cleared after about 18.5 hours. Microsoft found no sign of malicious activity and expects a permanent fix in April 2027."
+      },
+      "ar": {
+        "title": "الحوسبة السحابية: فحص أمني داخلي تسبّب في العطل الكبير لـAzure",
+        "summary": "أفادت Microsoft بأنّ فحصًا أمنيًا داخليًا كشف عن خلل برمجي كامن، ما دفع منصّة Azure إلى تعطيل خوادم تخزين تلقائيًا يومَي 13 و14 ديسمبر. وطال العطل أكثر من عشرين خدمة في عدّة مناطق، وزالت آثاره على الحرفاء كليًا بعد نحو 18.5 ساعة. ولم تجد الشركة أيّ أثر لنشاط خبيث، وتتوقّع إصلاحًا نهائيًا في أفريل 2027."
+      },
+      "tr": {
+        "title": "Bulut: Azure’daki büyük kesintiye şirket içi bir güvenlik taraması yol açtı",
+        "summary": "Microsoft, şirket içi bir güvenlik taramasının uykudaki bir hatayı ortaya çıkardığını ve bunun Azure’un 13-14 Aralık’ta depolama sunucularını otomatik olarak devre dışı bırakmasına yol açtığını açıkladı. Birçok bölgede yirmiden fazla hizmet etkilendi; müşteriler üzerindeki etki yaklaşık 18,5 saatte tamamen giderildi. Microsoft kötü niyetli bir faaliyet izine rastlamadı ve kalıcı düzeltmeyi Nisan 2027’de bekliyor."
+      }
+    },
+    {
+      "id": "palo-alto-rachat-clutch-security",
+      "region": "world",
+      "vertical": "other",
+      "title": "Cybersécurité : Palo Alto Networks rachète Clutch Security, spécialiste des agents d’IA",
+      "summary": "Palo Alto Networks a confirmé le rachat de la startup israélienne Clutch Security, qui repère les agents d’IA et sécurise leurs accès. Le montant n’a pas été dévoilé ; des informations de presse évoquaient en novembre environ 500 millions de dollars. La transaction doit être finalisée au troisième trimestre de l’exercice 2027 de Palo Alto.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/palo-alto-networks-confirms-clutch-security-deal-following-reported-500m-talks/",
+      "en": {
+        "title": "Cybersecurity: Palo Alto Networks buys AI agent security firm Clutch Security",
+        "summary": "Palo Alto Networks confirmed it is acquiring Israeli startup Clutch Security, which finds AI agents and secures their credentials. The price was not disclosed; press reports in November put it at around $500 million. The deal is expected to close in Palo Alto’s fiscal third quarter of 2027."
+      },
+      "ar": {
+        "title": "أمن سيبراني: Palo Alto Networks تستحوذ على Clutch Security المتخصّصة في وكلاء الذكاء الاصطناعي",
+        "summary": "أكّدت Palo Alto Networks استحواذها على الشركة الناشئة الإسرائيلية Clutch Security، التي ترصد وكلاء الذكاء الاصطناعي وتؤمّن صلاحيات نفاذهم. ولم تُكشف قيمة الصفقة، غير أنّ تقارير صحفية قدّرتها في نوفمبر بنحو 500 مليون دولار. ويُنتظر إتمام العملية في الربع الثالث من السنة المالية 2027 للشركة."
+      },
+      "tr": {
+        "title": "Siber güvenlik: Palo Alto Networks, yapay zekâ ajanı güvenliği şirketi Clutch Security’yi satın alıyor",
+        "summary": "Palo Alto Networks, yapay zekâ ajanlarını tespit edip erişim bilgilerini güvence altına alan İsrailli girişim Clutch Security’yi satın aldığını doğruladı. Bedel açıklanmadı; kasımdaki basın haberleri tutarın yaklaşık 500 milyon dolar olduğunu belirtiyordu. İşlemin Palo Alto’nun 2027 mali yılının üçüncü çeyreğinde tamamlanması bekleniyor."
+      }
+    },
+    {
+      "id": "turkcell-6g-222-contributions",
+      "region": "turkiye",
+      "vertical": "telecom",
+      "title": "Türkiye : Turkcell a contribué à 222 documents techniques pour les normes de la 6G",
+      "summary": "En 2026, Turkcell a participé à la préparation de 222 documents techniques au sein du 3GPP, l’organisme qui fixe les normes mondiales de la téléphonie mobile, selon l’agence Anadolu. L’opérateur turc a piloté environ un tiers de ces documents. Ses travaux portent notamment sur les liaisons directes entre téléphones et satellites et sur le partage d’informations entre agents d’IA.",
+      "source_name": "Anadolu Ajansı",
+      "source_url": "https://www.aa.com.tr/tr/bilim-teknoloji/turkcellden-6gnin-kuresel-standartlarina-222-teknik-katki/4163633",
+      "en": {
+        "title": "Türkiye: Turkcell contributed to 222 technical documents for 6G standards",
+        "summary": "In 2026, Turkcell took part in preparing 222 technical documents at 3GPP, the body that sets global mobile standards, according to Anadolu Agency. The Turkish operator led about one third of them. Its work covers direct phone-to-satellite links and information sharing between AI agents, among other topics."
+      },
+      "ar": {
+        "title": "تركيا: Turkcell تساهم في 222 وثيقة تقنية لمعايير الجيل السادس",
+        "summary": "شاركت Turkcell خلال سنة 2026 في إعداد 222 وثيقة تقنية ضمن 3GPP، الهيئة التي تضع المعايير العالمية للاتصالات المتنقّلة، بحسب وكالة الأناضول. وقاد المشغّل التركي قرابة ثلث هذه الوثائق. وتشمل أعماله خصوصًا الربط المباشر بين الهواتف والأقمار الصناعية وتبادل المعلومات بين وكلاء الذكاء الاصطناعي."
+      },
+      "tr": {
+        "title": "Turkcell’den 6G standartlarına 222 teknik katkı",
+        "summary": "Anadolu Ajansı’na göre Turkcell, 2026 yılında küresel mobil iletişim standartlarını belirleyen 3GPP bünyesinde 222 teknik dokümanın hazırlanmasına katkı sağladı. Türk operatör bu dokümanların yaklaşık üçte birine liderlik etti. Çalışmaları arasında telefonlarla uydular arasında doğrudan bağlantı ve yapay zekâ ajanları arasında bilgi paylaşımı yer alıyor."
+      }
+    },
+    {
+      "id": "inde-semicon-2-conception-puces",
+      "region": "asia",
+      "vertical": "other",
+      "title": "Inde : le volet conception du programme Semicon 2.0 vise 200 entreprises",
+      "summary": "Le ministre Ashwini Vaishnaw a lancé le 18 décembre à Delhi le volet conception de Semicon 2.0, deuxième phase du programme indien des semi-conducteurs. L’objectif est d’impliquer au moins 200 entreprises et startups dans la conception de puces. L’accent est mis sur les usages stratégiques, comme la défense et les équipements télécoms, avec une propriété intellectuelle conservée en Inde.",
+      "source_name": "Business Today",
+      "source_url": "https://businesstoday.in/technology/story/semicon-2-0-chip-design-india-targets-200-firms-strategic-semiconductors-574361-2026-12-18",
+      "en": {
+        "title": "India: Semicon 2.0 design pillar targets 200 companies",
+        "summary": "Minister Ashwini Vaishnaw launched the design pillar of Semicon 2.0, the second phase of India’s semiconductor programme, in Delhi on 18 December. The aim is to involve at least 200 companies and start-ups in chip design. The focus is on strategic uses such as defence and telecom equipment, with intellectual property kept in India."
+      },
+      "ar": {
+        "title": "الهند: محور التصميم في برنامج Semicon 2.0 يستهدف 200 شركة",
+        "summary": "أطلق الوزير أشويني فايشناو يوم 18 ديسمبر في دلهي محور التصميم ضمن Semicon 2.0، المرحلة الثانية من البرنامج الهندي لأشباه الموصلات. ويهدف البرنامج إلى إشراك 200 شركة وشركة ناشئة على الأقل في تصميم الرقائق. وينصبّ التركيز على الاستخدامات الاستراتيجية، كالدفاع ومعدّات الاتصالات، مع إبقاء الملكية الفكرية داخل الهند."
+      },
+      "tr": {
+        "title": "Hindistan: Semicon 2.0’ın tasarım ayağı 200 şirketi hedefliyor",
+        "summary": "Bakan Ashwini Vaishnaw, Hindistan’ın yarı iletken programının ikinci aşaması olan Semicon 2.0’ın tasarım ayağını 18 Aralık’ta Delhi’de başlattı. Hedef, en az 200 şirket ve girişimi çip tasarımına dahil etmek. Odak noktası, fikri mülkiyetin Hindistan’da kalması koşuluyla savunma ve telekom ekipmanları gibi stratejik kullanımlar."
+      }
+    }
+  ]
+}
