@@ -792,7 +792,8 @@ html[dir="rtl"] .search-form{padding:0 16px 0 8px}
 html[dir="rtl"] .vs-arrow svg{transform:scaleX(-1)}
 .vs-all{color:var(--lime);font-size:13px;font-weight:800;text-decoration:none;margin-inline-start:6px;white-space:nowrap}
 .vs-all:hover{text-decoration:underline}
-.vstrip-track{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-inline:max(16px,calc((100vw - var(--max))/2 + 20px));scroll-padding-inline:max(16px,calc((100vw - var(--max))/2 + 20px))}
+.vstrip-track{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;width:min(var(--max),calc(100% - 44px));margin-inline:auto;padding-inline:28px;scroll-padding-inline:28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+@media(max-width:760px){.vstrip-track{width:100%;padding-inline:16px;scroll-padding-inline:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}}
 .vstrip-track::-webkit-scrollbar{display:none}
 .vstrip-list{list-style:none;margin:0;padding:0;display:flex;gap:12px;width:max-content}
 .vstrip-list li{flex:none;scroll-snap-align:start}
