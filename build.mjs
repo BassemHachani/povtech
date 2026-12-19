@@ -179,7 +179,11 @@ function footerHTML(base, onIndex) {
         ${line.fr ? T('div', line, 'class="footer-meta" style="text-align:start;margin-top:5px"') : ''}
         ${social}
       </div>
-      <div class="footer-meta"><a href="mailto:${esc(site.email)}" dir="ltr">${esc(site.email)}</a><br><a href="tel:${esc(site.phone)}" dir="ltr">${esc(site.phone_display || site.phone)}</a><br><a href="https://wa.me/${esc(site.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+      <div class="footer-meta">${[
+        site.email ? `<a href="mailto:${esc(site.email)}" dir="ltr">${esc(site.email)}</a>` : '',
+        site.phone ? `<a href="tel:${esc(site.phone)}" dir="ltr">${esc(site.phone_display || site.phone)}</a>` : '', // empty phone = not shown
+        site.whatsapp ? `<a href="https://wa.me/${esc(site.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : '',
+      ].filter(Boolean).join('<br>')}</div>
     </div>
     <div class="footer-legal">
       <span dir="ltr">© ${new Date().getFullYear()} POV Tech</span>
@@ -887,7 +891,7 @@ ${newsletterHTML('')}`;
     ['8', t3('rubriques', 'sections', 'أقسام', 'bölüm')],
     ['3', t3('formats : texte, vidéo, audio', 'formats: text, video, audio', 'صيغ: نص، فيديو، صوت', 'format: metin, video, ses')],
   ];
-  const mail = 'mailto:bassemhachani@gmail.com?subject=POV%20Tech%20-%20Partenariat';
+  const mail = `mailto:${site.email || 'contact@povtech.org'}?subject=POV%20Tech%20-%20Partenariat`;
   const offerCard = o => `<article class="pt-offer" id="offre-${o.key}"><span class="pt-ic">${ic}${o.icon}</svg></span>${T('h3', o.title)}${T('p', o.desc)}
         <ul>${o.inc.map(x => T('li', x)).join('')}</ul>
         <div class="pt-who">${T('span', t3('Pour', 'For', 'لـ', 'Kimler için'), 'class="pt-who-k"')} ${T('span', o.who)}</div>
@@ -921,7 +925,7 @@ ${newsletterHTML('')}`;
     <section class="section gt-partner-wrap"><div class="wrap"><div class="gt-partner pt-final">
       <div>${T('div', t3('Contact', 'Contact', 'اتصل بنا', 'İletişim'), 'class="kicker"')}
         ${T('h2', t3('Un projet, une idée de série, un événement ?', 'A project, a series idea, an event?', 'مشروع، فكرة سلسلة، فعالية؟', 'Bir proje, bir seri fikri, bir etkinlik?'))}
-        <p dir="ltr" class="pt-contact">bassemhachani@gmail.com · +216 50 699 075</p></div>
+        <p dir="ltr" class="pt-contact">contact@povtech.org</p></div>
       ${T('a', t3('Écrire à la rédaction →', 'Email the newsroom →', 'راسل هيئة التحرير ←', 'Yazı ekibine yazın →'), `class="btn btn-primary" href="${mail}"`)}
     </div></div></section>`;
   write('partenaires.html', layout({ file: 'partenaires.html', title: t3('Partenaires — POV Tech', 'Partners — POV Tech', 'الشركاء — POV Tech', 'Ortaklar — POV Tech'),
@@ -955,7 +959,7 @@ ${newsletterHTML('')}`;
 <h2 style="margin-top:9mm;font-size:19pt">${P(t3('Six façons de travailler avec nous', 'Six ways to work with us', '', ''))}</h2>
 <div class="mk-off">${OFFERS.map(o => `<div><h3>${P(o.title)}</h3><p>${P(o.desc)}</p><small>${P(t3('Pour', 'For', '', ''))} : ${P(o.who)} · ${P(t3('sur devis', 'price on request', '', ''))}</small></div>`).join('')}</div>
 <div class="mk-rules"><b style="font-size:10.5pt">${P(t3('Notre charte', 'Our charter', '', ''))}</b><ul style="margin:2mm 0 0;padding-left:5mm">${RULES.map(r => `<li>${P(r)}</li>`).join('')}</ul></div>
-<div style="margin-top:7mm"><b style="font-size:12pt">${P(t3('Contact', 'Contact', '', ''))}</b><p style="margin-top:2mm">Bassem Hachani · bassemhachani@gmail.com · +216 50 699 075</p></div>
+<div style="margin-top:7mm"><b style="font-size:12pt">${P(t3('Contact', 'Contact', '', ''))}</b><p style="margin-top:2mm">Bassem Hachani · contact@povtech.org</p></div>
 <div class="mk-foot"><span>POV Tech · Tunis — Istanbul</span><span>2/2</span></div></section></body></html>`;
     fs.writeFileSync(path.join(OUT, l === 'fr' ? 'media-kit.html' : 'media-kit-en.html'), kit);
   }
