@@ -959,7 +959,7 @@ ${newsletterHTML('')}`;
 <h2 style="margin-top:9mm;font-size:19pt">${P(t3('Six façons de travailler avec nous', 'Six ways to work with us', '', ''))}</h2>
 <div class="mk-off">${OFFERS.map(o => `<div><h3>${P(o.title)}</h3><p>${P(o.desc)}</p><small>${P(t3('Pour', 'For', '', ''))} : ${P(o.who)} · ${P(t3('sur devis', 'price on request', '', ''))}</small></div>`).join('')}</div>
 <div class="mk-rules"><b style="font-size:10.5pt">${P(t3('Notre charte', 'Our charter', '', ''))}</b><ul style="margin:2mm 0 0;padding-left:5mm">${RULES.map(r => `<li>${P(r)}</li>`).join('')}</ul></div>
-<div style="margin-top:7mm"><b style="font-size:12pt">${P(t3('Contact', 'Contact', '', ''))}</b><p style="margin-top:2mm">Bassem Hachani · contact@povtech.org</p></div>
+<div style="margin-top:7mm"><b style="font-size:12pt">${P(t3('Contact', 'Contact', '', ''))}</b><p style="margin-top:2mm">${P(t3('Rédaction POV Tech', 'POV Tech newsroom', '', ''))} · contact@povtech.org</p></div>
 <div class="mk-foot"><span>POV Tech · Tunis — Istanbul</span><span>2/2</span></div></section></body></html>`;
     fs.writeFileSync(path.join(OUT, l === 'fr' ? 'media-kit.html' : 'media-kit-en.html'), kit);
   }
