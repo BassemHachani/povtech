@@ -865,3 +865,26 @@ body.vp-open{overflow:hidden}
 .povi-mic.is-on{background:#ff3b5c;border-color:#ff3b5c;color:#fff;animation:vsPulse 1.4s infinite}
 .povi-msg.is-wait p::after{content:"";display:inline-block;width:1.2em;text-align:start;animation:poviDots 1.2s steps(4) infinite}
 @keyframes poviDots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+/* ===== team page ===== */
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.team-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:auto 1fr;gap:16px 18px;align-items:center;box-shadow:var(--shadow)}
+.team-card.is-lead{background:var(--night);color:#fff;border-color:var(--night)}
+.team-ava{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--lime),var(--cyan));color:var(--night);font-weight:900;font-size:24px;letter-spacing:-.03em;direction:ltr}
+.team-name{margin:0;font-size:20px;line-height:1.25;display:flex;flex-direction:column;gap:2px}
+.team-ar{font-size:16px;font-weight:700;color:var(--muted)}
+.team-card.is-lead .team-ar{color:var(--mist)}
+.team-role{margin:6px 0 0;font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--teal-ink)}
+.team-card.is-lead .team-role{color:var(--lime)}
+.team-bio{grid-column:1/-1;margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+.team-card.is-lead .team-bio{color:var(--mist)}
+.team-cta{margin-top:32px;padding:26px;border-radius:var(--radius);background:var(--paper);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.team-cta p{margin:0;font-weight:700;color:var(--ink)}
+@media(max-width:760px){.team-grid{grid-template-columns:1fr}.team-card{padding:20px}.team-ava{width:60px;height:60px;font-size:20px;border-radius:16px}}
+.team-grid h2.team-name{font-size:21px;letter-spacing:-.01em;margin:0}
+.team-lat,.team-ar{display:block;unicode-bidi:isolate;text-align:start}
+html[lang="ar"] .team-name{flex-direction:column-reverse}
+html[lang="ar"] .team-ar{font-size:21px;color:inherit}
+html[lang="ar"] .team-lat{font-size:15px;font-weight:700;color:var(--muted)}
+html[lang="ar"] .team-card.is-lead .team-lat{color:var(--mist)}
+@media(max-width:760px){.team-grid h2.team-name{font-size:19px}}
