@@ -425,16 +425,29 @@ function articleCard(a, base = '') {
         </article>`;
 }
 
-/** Newsletter sign-up. With a sign-up link in Réglages (newsletter_url), the button opens it;
- *  otherwise the form opens a ready-to-send e-mail to POV Tech. */
+/** Newsletter sign-up, in this order of preference (Réglages → Contact et réseaux sociaux):
+ *  1. newsletter_form_action (Brevo form address): readers subscribe on the page, Brevo sends the confirmation e-mail;
+ *  2. newsletter_url (another service): the button opens it;
+ *  3. nothing set: the form opens a ready-to-send e-mail to POV Tech. */
 const newsletterHTML = (base = '') => `<section class="section newsletter" id="newsletter"><div class="wrap"><div class="nl-box">
       <div>${T('div', t3('Newsletter', 'Newsletter', 'النشرة البريدية', 'Bülten'), 'class="kicker"')}
         ${T('h2', t3('La semaine tech en Afrique, dans votre boîte mail.', 'This week in African tech, in your inbox.', 'أسبوع التكنولوجيا في إفريقيا، في بريدك الإلكتروني.', 'Afrika’da teknoloji haftası, e-posta kutunuzda.'))}
         ${T('p', t3('Chaque semaine : les levées de fonds, les lancements et les idées qui comptent, de Tunis au reste du continent. Gratuit, sans spam.', 'Every week: the funding rounds, launches and ideas that matter, from Tunis to the rest of the continent. Free, no spam.', 'كل أسبوع: جولات التمويل والإطلاقات والأفكار المهمة، من تونس إلى بقية القارة. مجانًا ودون رسائل مزعجة.', 'Her hafta: Tunus’tan kıtanın geri kalanına önemli yatırım turları, lansmanlar ve fikirler. Ücretsiz, spam yok.'))}
         <div class="nl-follow">${T('span', t3('Ou suivez-nous :', 'Or follow us:', 'أو تابعنا:', 'Ya da bizi takip edin:'))}
           ${fbURL() ? `<a href="${esc(fbURL())}" target="_blank" rel="noopener noreferrer">${socialIcon('facebook')}<span>Facebook</span></a>` : ''}
+          ${site.whatsapp_channel_url ? `<a href="${esc(site.whatsapp_channel_url)}" target="_blank" rel="noopener noreferrer">${shareIcon('whatsapp')}${T('span', t3('Chaîne WhatsApp', 'WhatsApp channel', 'قناة واتساب', 'WhatsApp kanalı'))}</a>` : ''}
           <a data-net="invite" href="https://wa.me/?text=${encodeURIComponent('POV Tech — ' + SITE_URL + '/')}" target="_blank" rel="noopener noreferrer">${shareIcon('whatsapp')}${T('span', t3('Inviter un ami', 'Invite a friend', 'ادعُ صديقًا', 'Arkadaşını davet et'))}</a></div></div>
-      ${site.newsletter_url
+      ${site.newsletter_form_action
+        ? `<form class="nl-form" data-brevo action="${esc(site.newsletter_form_action)}" method="post" novalidate>
+        <label class="nl-label" for="nl-email-${base ? 'a' : 'h'}">${T('span', t3('Votre e-mail', 'Your email', 'بريدك الإلكتروني', 'E-posta adresiniz'))}</label>
+        <div class="nl-row"><input id="nl-email-${base ? 'a' : 'h'}" name="EMAIL" type="email" autocomplete="email" required placeholder="nom@exemple.com" dir="ltr"><button class="btn btn-primary" type="submit">${T('span', t3('Je m’abonne', 'Subscribe', 'اشترك', 'Abone ol'))}</button></div>
+        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
+        ${T('p', t3('Gratuit. Un e-mail de confirmation vous est envoyé ; désinscription en un clic.', 'Free. We send you a confirmation email; unsubscribe in one click.', 'مجانًا. تصلك رسالة تأكيد عبر البريد، ويمكنك إلغاء الاشتراك بنقرة واحدة.', 'Ücretsiz. Size bir onay e-postası gönderilir; tek tıkla abonelikten çıkabilirsiniz.'), 'class="form-note" data-nl-note')}
+        ${T('p', t3('Merci ! Ouvrez l’e-mail de confirmation que nous venons de vous envoyer.', 'Thank you! Open the confirmation email we have just sent you.', 'شكرًا! افتح رسالة التأكيد التي أرسلناها إليك للتو.', 'Teşekkürler! Size az önce gönderdiğimiz onay e-postasını açın.'), 'class="form-note nl-ok" data-nl-ok hidden role="status"')}
+        ${T('p', t3('L’inscription n’a pas abouti. Vérifiez l’adresse ou réessayez plus tard.', 'Sign-up did not go through. Check the address or try again later.', 'لم يكتمل الاشتراك. تحقّق من العنوان أو أعد المحاولة لاحقًا.', 'Kayıt tamamlanamadı. Adresi kontrol edin veya daha sonra tekrar deneyin.'), 'class="form-note nl-err" data-nl-err hidden role="alert"')}
+      </form>`
+        : site.newsletter_url
         ? `<div class="nl-form"><a class="btn btn-primary" href="${esc(site.newsletter_url)}" target="_blank" rel="noopener noreferrer">${T('span', t3('Je m’abonne', 'Subscribe', 'اشترك', 'Abone ol'))}<span aria-hidden="true">↗</span></a></div>`
         : `<form class="nl-form" data-newsletter="${esc(site.email)}">
         <label class="nl-label" for="nl-email-${base ? 'a' : 'h'}">${T('span', t3('Votre e-mail', 'Your email', 'بريدك الإلكتروني', 'E-posta adresiniz'))}</label>

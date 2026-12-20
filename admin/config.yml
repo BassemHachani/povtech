@@ -422,7 +422,11 @@ collections:
           - {label: "Ligne du pied de page (français)", name: footer_line_fr, widget: string, required: false}
           - {label: "Ligne du pied de page (anglais)", name: footer_line_en, widget: string, required: false}
           - {label: "Ligne du pied de page (arabe)", name: footer_line_ar, widget: string, required: false}
-          - {label: "Lien d’inscription à la newsletter", name: newsletter_url, widget: string, required: false, hint: "Facultatif. Lien de votre formulaire Brevo, Substack, Mailchimp… Vide : le bouton ouvre un e-mail prêt à envoyer."}
+          - {label: "Newsletter : adresse du formulaire Brevo", name: newsletter_form_action, widget: string, required: false, hint: "Recommandé. Brevo → Contacts → Formulaires → votre formulaire → Partager → Code HTML : copiez l’adresse après action=\" (elle commence par https:// et contient sibforms.com). Les lecteurs s’inscrivent alors directement sur le site."}
+          - {label: "Lien d’inscription à la newsletter (autre service)", name: newsletter_url, widget: string, required: false, hint: "Facultatif, seulement sans Brevo ci-dessus. Lien d’une page Substack, Mailchimp… Vide : le formulaire ouvre un e-mail prêt à envoyer."}
+          - {label: "Lien de la chaîne WhatsApp", name: whatsapp_channel_url, widget: string, required: false, hint: "Facultatif. Ex. https://whatsapp.com/channel/… Ajoute un bouton « Chaîne WhatsApp » à côté de la newsletter."}
+          - {label: "Mesure d’audience : jeton Cloudflare Web Analytics", name: analytics_cloudflare_token, widget: string, required: false, hint: "Cloudflare → Analytics & Logs → Web Analytics → Add a site → povtech.org → copiez la valeur de \"token\" dans le code proposé (32 caractères). Sans cookies."}
+          - {label: "Mesure d’audience : code GoatCounter (autre option)", name: analytics_goatcounter, widget: string, required: false, hint: "Facultatif. Le nom choisi sur goatcounter.com (ex. povtech pour povtech.goatcounter.com). Sans cookies."}
           - label: "Réseaux sociaux"
             name: socials
             widget: list

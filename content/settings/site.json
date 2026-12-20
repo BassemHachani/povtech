@@ -12,5 +12,9 @@
       "name": "Facebook",
       "url": "https://www.facebook.com/povtunisia"
     }
-  ]
+  ],
+  "newsletter_form_action": "",
+  "whatsapp_channel_url": "",
+  "analytics_cloudflare_token": "",
+  "analytics_goatcounter": ""
 }

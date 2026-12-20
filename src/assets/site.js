@@ -152,6 +152,20 @@
   const wa=document.querySelector('.whatsapp');
   if(wa){let raf=0;const upd=()=>{raf=0;wa.classList.toggle('is-visible',scrollY>innerHeight*.6)};addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd()}
 
+  // newsletter with Brevo: the address is sent to the Brevo form, which e-mails a confirmation (double opt-in).
+  // The answer of another site cannot be read from here, so a sent request counts as done; a network failure shows the error.
+  document.querySelectorAll('form[data-brevo]').forEach(f=>f.addEventListener('submit',e=>{
+    e.preventDefault();const inp=f.elements.EMAIL,em=(inp.value||'').trim();
+    const ok=f.querySelector('[data-nl-ok]'),err=f.querySelector('[data-nl-err]'),note=f.querySelector('[data-nl-note]'),btn=f.querySelector('button');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){if(err)err.hidden=false;inp.focus();return}
+    if(f.elements.email_address_check&&f.elements.email_address_check.value)return;
+    const lang=(document.documentElement.lang||'fr').slice(0,2);if(f.elements.locale)f.elements.locale.value=lang;
+    if(err)err.hidden=true;if(btn)btn.disabled=true;
+    fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)}).then(()=>{
+      if(ok)ok.hidden=false;if(note)note.hidden=true;f.querySelector('.nl-row').hidden=true;
+      if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'newsletter-signup-'+lang,title:'Newsletter',event:true});
+    }).catch(()=>{if(err)err.hidden=false;if(btn)btn.disabled=false});
+  }));
   // newsletter without a sign-up service: opens a ready-to-send e-mail
   document.querySelectorAll('form[data-newsletter]').forEach(f=>f.addEventListener('submit',e=>{
     e.preventDefault();const em=(f.elements.email.value||'').trim();if(!em)return;

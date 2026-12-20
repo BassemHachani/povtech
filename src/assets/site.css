@@ -395,6 +395,7 @@ html[dir="rtl"] .nc-kicker{letter-spacing:normal}
 .nl-row input:focus{outline:3px solid rgba(85,227,235,.4);border-color:var(--cyan)}
 .nl-row .btn{border:0;cursor:pointer;flex:none}
 .nl-form .form-note{margin-top:10px;font-size:12px;color:#9eabc0}
+.nl-form .nl-ok{font-size:15px;color:var(--lime);font-weight:750}.nl-form .nl-err{color:#ff9b8a}.nl-form [hidden]{display:none!important}
 .read-next+.newsletter{padding-top:40px;background:#fff}
 @media(max-width:800px){.nl-box{grid-template-columns:1fr;padding:28px 22px;gap:22px}.nl-row{flex-direction:column}}
 
