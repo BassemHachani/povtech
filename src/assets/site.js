@@ -197,11 +197,14 @@
 /* v11 — article covers in the reader's language: <slug>.jpg (fr), <slug>-en.jpg, -ar.jpg, -tr.jpg */
 (function(){
   var RE=/(\/assets\/uploads\/covers\/[^\/?#"')]+?)(?:-(?:en|ar|tr))?\.jpg/g;
+  var SS=/(assets\/uploads\/covers\/[^\/?#"'),\s]+?)(?:-(?:en|ar|tr))?(\.w\d+\.webp|\.jpg)/g;
   function swap(lang){
     var suf=(lang==='en'||lang==='ar'||lang==='tr')?'-'+lang:'';
     document.querySelectorAll('img[src*="/uploads/covers/"],img[src^="assets/uploads/covers/"],img[src*="uploads/covers/"]').forEach(function(img){
       var n=img.getAttribute('src').replace(RE,'$1'+suf+'.jpg');
-      if(n!==img.getAttribute('src')){img.onerror=function(){this.onerror=null;this.src=this.src.replace(/-(en|ar|tr)\.jpg/,'.jpg');};img.setAttribute('src',n);}
+      if(n!==img.getAttribute('src')){img.onerror=function(){this.onerror=null;this.removeAttribute('srcset');this.src=this.src.replace(/-(en|ar|tr)\.jpg/,'.jpg');};img.setAttribute('src',n);}
+      // the WebP sizes (srcset) win over src: they change language too
+      var ss=img.getAttribute('srcset');if(ss){var m=ss.replace(SS,'$1'+suf+'$2');if(m!==ss)img.setAttribute('srcset',m);}
     });
     document.querySelectorAll('[style*="uploads/covers/"]').forEach(function(el){
       var st=el.getAttribute('style'),n=st.replace(RE,'$1'+suf+'.jpg');if(n!==st)el.setAttribute('style',n);
@@ -471,7 +474,7 @@
   vp.innerHTML='<div class="vp-stage"><video class="vp-video" playsinline controls preload="metadata"></video>'+
     '<div class="vp-progress" aria-hidden="true"><i></i></div></div>'+
     '<div class="vp-info"><div class="vp-top"><div class="vp-count" dir="ltr"></div><button type="button" class="vp-x">'+ico('M6 6l12 12M18 6 6 18')+'</button></div><h3 class="vp-title"></h3><p class="vp-desc"></p>'+
-    '<div class="vp-links"><a class="vp-read btn btn-primary"></a><a class="vp-all" href="episodes.html"></a></div></div>'+
+    '<div class="vp-links"><a class="vp-read btn btn-primary" href="episodes.html"></a><a class="vp-all" href="episodes.html"></a></div></div>'+
     '<button type="button" class="vp-btn vp-close">'+ico('M6 6l12 12M18 6 6 18')+'</button>'+
     '<button type="button" class="vp-btn vp-prev">'+ico('m6 15 6-6 6 6')+'</button>'+
     '<button type="button" class="vp-btn vp-next">'+ico('m6 9 6 6 6-6')+'</button>';

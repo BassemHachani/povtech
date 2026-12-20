@@ -257,7 +257,7 @@ const adSlotHTML = base => `<aside class="ad-slot" aria-label="Espace partenaire
 
 const IDENTITY = '';
 
-const LANG_SWITCH = `<div class="lang" role="group" aria-label="Choisir la langue" data-fr-label="Choisir la langue" data-en-label="Choose language" data-ar-label="اختر اللغة" dir="ltr"><button type="button" class="active" data-set-lang="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button><button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-set-lang="ar" lang="ar" aria-label="العربية" aria-pressed="false">العربية</button></div>`;
+const LANG_SWITCH = `<div class="lang" role="group" aria-label="Choisir la langue" data-fr-label="Choisir la langue" data-en-label="Choose language" data-ar-label="اختر اللغة" dir="ltr"><button type="button" class="active" data-set-lang="fr" lang="fr" aria-label="FR, Français" aria-pressed="true">FR</button><button type="button" data-set-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button><button type="button" data-set-lang="ar" lang="ar" aria-label="العربية" aria-pressed="false">العربية</button></div>`;
 
 /** One flash news item: region, title, short text, source link. */
 function flashStory(d, it, tag = 'article', attrs = '', inDialog = false) {
@@ -547,7 +547,7 @@ const shownArticles = published.concat(upcoming);
       <div class="wrap"><div class="ts-viewport">
         ${slides.map((a, i) => {
           const v = VERTICALS[a.vertical] || VERTICALS.other;
-          return `<article class="ts-slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="diapositive" aria-label="${i + 1} / ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
+          return `<div class="ts-slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="diapositive" aria-label="${i + 1} / ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
           <a class="ts-link" href="articles/${a.slug}.html"${i ? ' tabindex="-1"' : ''}>
             <img src="${esc(imgSrc(a.image, ''))}" alt="${esc(a.image_alt || '')}" width="1280" height="720"${i === 0 ? '' : ' loading="lazy"'} decoding="async"${fallback(a.image, a.vertical)}>
             <span class="ts-copy">
@@ -557,7 +557,7 @@ const shownArticles = published.concat(upcoming);
               <span class="ts-cta">${T('span', t3('Lire l’article', 'Read the story', 'اقرأ المقال', 'Haberi oku'))}<span aria-hidden="true">→</span></span>
             </span>
           </a>
-        </article>`;
+        </div>`;
         }).join('\n        ')}
         ${slides.length > 1 ? `<button type="button" class="ts-arrow ts-prev" aria-label="Article précédent" data-fr-label="Article précédent" data-en-label="Previous story" data-ar-label="المقال السابق">${ARROW('m15 18-6-6 6-6')}</button>
         <button type="button" class="ts-arrow ts-next" aria-label="Article suivant" data-fr-label="Article suivant" data-en-label="Next story" data-ar-label="المقال التالي">${ARROW('m9 18 6-6-6-6')}</button>` : ''}
@@ -1068,7 +1068,7 @@ ${newsletterHTML('')}`;
 // Adds data-tr* next to every data-ar* that has none (static pages and hard-coded strings),
 // using the Turkish dictionary, and adds the TR button to the language switch.
 {
-  const TR_BTN = '<button type="button" data-set-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>';
+  const TR_BTN = '<button type="button" data-set-lang="tr" lang="tr" aria-label="TR, Türkçe" aria-pressed="false">TR</button>';
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'admin' ? [] : walk(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
   let missing = new Set();
   for (const f of walk(OUT)) {

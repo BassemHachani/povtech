@@ -115,6 +115,10 @@ for (const file of walk(OUT)) {
   // inside the logo link (no link in a link): the tag is visual, the footer note says it in words
   const tag = `<span class="beta-tag" aria-hidden="true" ${data(BETA)}>${BETA.fr}</span>`;
   s = s.replace(/(<a class="brand"[\s\S]*?)(<\/a>)/, `$1${tag}$2`);
+  // the link's name must contain the words shown in it (accessibility): add the beta word to it
+  s = s.replace(/<a class="brand"[^>]*>/, a => a
+    .replace(/(aria-label|data-fr-label)="POV Tech,/g, `$1="POV Tech ${BETA.fr},`).replace(/data-en-label="POV Tech,/, `data-en-label="POV Tech ${BETA.en},`)
+    .replace(/data-tr-label="POV Tech,/, `data-tr-label="POV Tech ${BETA.tr},`).replace(/data-ar-label="POV Tech،/, `data-ar-label="POV Tech ${BETA.ar}،`));
   const note = `<p class="beta-note" id="beta-note"><span class="beta-dot" aria-hidden="true"></span>${email ? `<a href="mailto:${email}?subject=${encodeURIComponent('POV Tech (bêta) : erreur à signaler')}">` : '<span>'}<span ${data(NOTE)}>${NOTE.fr}</span>${email ? '</a>' : '</span>'}</p>`;
   if (/<div class="footer-legal">/.test(s)) s = s.replace(/<div class="footer-legal">/, `${note}\n    <div class="footer-legal">`);
   else s = s.replace(/<\/footer>/, `${note}</footer>`);
