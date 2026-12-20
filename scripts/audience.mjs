@@ -18,7 +18,7 @@ if (gc && !/^[a-z0-9-]{2,50}$/.test(gc)) throw new Error('analytics_goatcounter:
 if (brevo && !/^https:\/\/[^\s"<>]+$/.test(brevo)) throw new Error('newsletter_form_action: expected an https:// address');
 
 let tags = '';
-if (cf) tags += `\n  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${cf}"}'></script>`;
+if (cf) tags += `\n  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${cf}"}'></script>`;
 if (gc) tags += `\n  <script data-goatcounter="https://${gc}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
 
 const tool = cf ? 'Cloudflare Web Analytics' : gc ? 'GoatCounter' : '';
