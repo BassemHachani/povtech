@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "POV Tech — site et panneau de contrôle (Decap CMS)",
+  "description": "POV Tech \u2014 site et panneau de contr\u00f4le (Decap CMS)",
   "scripts": {
     "build": "node build.mjs && node scripts/video-strip.mjs && node scripts/covers.mjs && node scripts/povi-index.mjs && node scripts/map-index.mjs && node scripts/lang-pages.mjs && node scripts/lang-sections.mjs && node scripts/audience.mjs && node scripts/cache-bust.mjs && pagefind --site _site",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "cover-photos": "node scripts/cover-photos.mjs"
   },
   "dependencies": {
     "marked": "^15.0.12",

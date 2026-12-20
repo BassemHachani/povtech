@@ -375,11 +375,16 @@ const footer = (acc, credit) => brand(90, 912) + (credit ? txt(F.semi, credit, 1
 const fit = (f, text, size, max) => Math.min(size, size * max / adv(f, text, size));
 
 // ---------- photos ----------
+const PHOTO_DIR = 'content/cover-photos';
 let missing = 0;
 const cache = new Map();
 async function load(src) {
   if (!cache.has(src)) cache.set(src, (async () => {
     if (src.startsWith('l:')) return fs.readFileSync(path.join('src/assets/uploads', src.slice(2)));
+    // Freepik photos are kept in the repository once downloaded (npm run cover-photos), so the build
+    // does not depend on the Freepik server; a photo not stored yet is still downloaded at build time.
+    const kept = path.join(PHOTO_DIR, src.slice(2) + '.jpg');
+    if (fs.existsSync(kept)) return fs.readFileSync(kept);
     if (process.env.COVERS_OFFLINE) throw new Error('offline');
     const res = await fetch(`https://img.magnific.com/free-photo/${src.slice(2)}.jpg?w=1800`, { signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'Mozilla/5.0 (POV Tech site build)' } });
     if (!res.ok) throw new Error('HTTP ' + res.status);

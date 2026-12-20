@@ -1,0 +1,32 @@
+# Stores in the repository the Freepik photos used by the article covers (content/cover-photos/),
+# so that publishing the site no longer depends on the Freepik server.
+# Runs when the list of covers changes, and on demand (Actions → Photos des couvertures → Run workflow).
+name: Photos des couvertures
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/covers.mjs]
+permissions:
+  contents: write
+concurrency:
+  group: cover-photos
+  cancel-in-progress: false
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/cover-photos.mjs
+      - name: Commit new photos
+        run: |
+          git add content/cover-photos
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git -c user.name="POV Tech bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Photos des couvertures : nouvelles photos enregistrées"
+          git pull --rebase origin main
+          git push origin main
