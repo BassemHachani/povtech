@@ -427,6 +427,7 @@ function articleCard(a, base = '') {
 
 /** Newsletter sign-up, in this order of preference (Réglages → Contact et réseaux sociaux):
  *  1. newsletter_form_action (Brevo form address): readers subscribe on the page, Brevo sends the confirmation e-mail;
+ *     a Brevo "v2/serve" address (iframe embed code) is shown as Brevo's own form in a frame;
  *  2. newsletter_url (another service): the button opens it;
  *  3. nothing set: the form opens a ready-to-send e-mail to POV Tech. */
 const newsletterHTML = (base = '') => `<section class="section newsletter" id="newsletter"><div class="wrap"><div class="nl-box">
@@ -437,7 +438,9 @@ const newsletterHTML = (base = '') => `<section class="section newsletter" id="n
           ${fbURL() ? `<a href="${esc(fbURL())}" target="_blank" rel="noopener noreferrer">${socialIcon('facebook')}<span>Facebook</span></a>` : ''}
           ${site.whatsapp_channel_url ? `<a href="${esc(site.whatsapp_channel_url)}" target="_blank" rel="noopener noreferrer">${shareIcon('whatsapp')}${T('span', t3('Chaîne WhatsApp', 'WhatsApp channel', 'قناة واتساب', 'WhatsApp kanalı'))}</a>` : ''}
           <a data-net="invite" href="https://wa.me/?text=${encodeURIComponent('POV Tech — ' + SITE_URL + '/')}" target="_blank" rel="noopener noreferrer">${shareIcon('whatsapp')}${T('span', t3('Inviter un ami', 'Invite a friend', 'ادعُ صديقًا', 'Arkadaşını davet et'))}</a></div></div>
-      ${site.newsletter_form_action
+      ${site.newsletter_form_action && /\/v2\/serve\//.test(site.newsletter_form_action)
+        ? `<div class="nl-form nl-embed"><iframe src="${esc(site.newsletter_form_action)}" title="${esc('Newsletter POV Tech')}" loading="lazy" scrolling="auto" style="display:block;width:100%;max-width:540px;height:305px;border:0;border-radius:14px;background:#fff"></iframe></div>`
+        : site.newsletter_form_action
         ? `<form class="nl-form" data-brevo action="${esc(site.newsletter_form_action)}" method="post" novalidate>
         <label class="nl-label" for="nl-email-${base ? 'a' : 'h'}">${T('span', t3('Votre e-mail', 'Your email', 'بريدك الإلكتروني', 'E-posta adresiniz'))}</label>
         <div class="nl-row"><input id="nl-email-${base ? 'a' : 'h'}" name="EMAIL" type="email" autocomplete="email" required placeholder="nom@exemple.com" dir="ltr"><button class="btn btn-primary" type="submit">${T('span', t3('Je m’abonne', 'Subscribe', 'اشترك', 'Abone ol'))}</button></div>
