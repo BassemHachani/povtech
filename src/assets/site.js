@@ -62,7 +62,7 @@
       const closeMenu=()=>{document.body.classList.remove('nav-open');toggle?.setAttribute('aria-expanded','false');lock(false)};
       toggle?.addEventListener('click',()=>{const open=document.body.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',String(open));lock(open)});
       document.addEventListener('click',e=>{if(document.body.classList.contains('nav-open')&&!e.target.closest('#site-nav,.menu-toggle'))closeMenu()});
-      matchMedia('(min-width:1011px)').addEventListener?.('change',m=>{if(m.matches)closeMenu()});
+      matchMedia('(min-width:1111px)').addEventListener?.('change',m=>{if(m.matches)closeMenu()});
       document.querySelectorAll('.sub-toggle').forEach(button=>button.addEventListener('click',()=>{
         const item=button.closest('.nav-item');const open=!item.classList.contains('open');
         closeSubs(item);item.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open));
@@ -298,7 +298,7 @@
     tip.style.left=Math.max(8,left)+'px';tip.style.top=top+'px'}
   function render(p,full){var iso=p.dataset.iso,c=data.cov[iso],l=L(),h='<b class="mt-name">'+esc(name(iso))+'</b><span class="mt-count">'+count(c?c.n:0)+'</span>';
     if(full&&c){h+='<ul>'+c.a.map(function(a){return '<li><a href="'+BASE+'articles/'+encodeURIComponent(a.s)+'.html">'+esc(a.t[l]||a.t.fr)+'</a></li>'}).join('')+'</ul>';
-      if(c.n>3)h+='<a class="mt-more" href="'+BASE+'actualites.html">'+TX[l].more+'</a>'}
+      if(c.n>3)h+='<a class="mt-more" href="'+BASE+(c.n>=5?'pays-'+iso.toLowerCase()+'.html':'actualites.html')+'">'+TX[l].more+'</a>'}
     if(full)h+='<button type="button" class="mt-close" aria-label="'+TX[l].close+'">×</button>';
     tip.innerHTML=h;tip.classList.toggle('is-full',!!full)}
   function show(p,ev,full){load().then(function(){countries.forEach(function(q){q.classList.toggle('is-on',q===p)});render(p,full);tip.hidden=false;place(p,ev);art.classList.add('map-used')})}

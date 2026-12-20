@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
 import { renderDataBlocks } from './scripts/charts.mjs';
+import { C as COUNTRIES, coverage } from './scripts/countries.mjs';
 
 const SRC = 'src', OUT = '_site', C = 'content';
 // Public address of the site: the povtech.org domain, served by GitHub Pages (before December 2026:
@@ -166,7 +167,7 @@ function footerHTML(base, onIndex) {
     if (it.children?.length) for (const k of it.children) flat.push(k); else flat.push(it);
   }
   const pageLinks = [T('a', t3('Accueil', 'Home', 'الرئيسية'), `href="${base}index.html"`)].concat(
-    flat.filter(it => (it.page || (it.link && it.link !== 'index.html' && !it.link.startsWith('#') && !it.link.includes('?v=') && !/^https?:/.test(it.link))))
+    flat.filter(it => (it.page || (it.link && it.link !== 'index.html' && !it.link.startsWith('#') && !it.link.includes('?v=') && !/^(rubrique-|pays)/.test(it.link) && !/^https?:/.test(it.link))))
       .map(it => T('a', triLabel(it), `href="${esc(resolveLink(it, base, onIndex))}"`))).join('');
   const socials = (site.socials || []).filter(s => s.url && s.name);
   const social = socials.length ? `<div class="footer-social">${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}">${socialIcon(s.name)}<span>${esc(s.name)}</span></a>`).join('')}</div>` : '';
@@ -402,6 +403,8 @@ const fallback = (src, vertical, base = '') => /^https?:/i.test(src) ? ` onerror
 
 // 2. articles
 const published = articles.filter(a => a.status === 'published');
+const pillarFile = v => `rubrique-${v}.html`;
+const pillars = Object.keys(VERTICALS).filter(v => published.some(a => (a.vertical || 'other') === v));
 const upcoming = articles.filter(a => a.status === 'upcoming').reverse();
 const readMin = a => Math.max(1, Math.round(String(a.body || '').replace(/```(chart|stats)[\s\S]*?```/g, '').split(/\s+/).filter(Boolean).length / 200));
 
@@ -504,7 +507,7 @@ for (const [idx, a] of published.entries()) {
   const body = `    <div class="read-progress" aria-hidden="true"><span></span></div>
     <article class="article">
       <header class="article-hero"><div class="wrap article-wrap">
-        <div class="news-meta">${T('span', v, `class="pill" data-v="${esc(a.vertical || 'other')}"`)}${T('span', kindT(a.kind))}<span dir="ltr">${readMin(a)} min</span></div>
+        <div class="news-meta">${pillars.includes(a.vertical || 'other') ? T('a', v, `class="pill" data-v="${esc(a.vertical || 'other')}" href="${base}${pillarFile(a.vertical || 'other')}"`) : T('span', v, `class="pill" data-v="${esc(a.vertical || 'other')}"`)}${T('span', kindT(a.kind))}<span dir="ltr">${readMin(a)} min</span></div>
         ${T('h1', title)}
         ${T('p', tri(a, 'summary'), 'class="article-standfirst"')}
         <div class="byline"><span class="about-avatar small" aria-hidden="true">${esc((a.author || 'POV').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span><span>${(a.author || '') === 'Rédaction POV Tech' ? T('span', t3('Rédaction POV Tech', 'POV Tech newsroom', 'هيئة تحرير POV Tech', 'POV Tech yazı ekibi')) : esc(a.author || 'POV Tech')} · ${T('time', fmtDate(a.date), `datetime="${esc(String(a.date).slice(0, 10))}"`)}</span></div>
@@ -606,8 +609,73 @@ const shownArticles = published.concat(upcoming);
   const ip = path.join(OUT, 'index.html');
   fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace('<!--LATEST-->', latestHTML).replace('<!--SLIDER-->', sliderHTML)
     .replace('<!--TICKER-->', tickerHTML).replace('<!--REELS-->', reelsHTML).replace('<!--NEWSLETTER-->', newsletterHTML(''))
-    .replace(/<!--COUNT:(\w+)-->/g, (m, k) => countFor(k)).replace('</head>', homeLD + '\n</head>'));
+    .replace(/<!--COUNT:(\w+)-->/g, (m, k) => countFor(k)).replace(/href="actualites\.html\?v=(\w+)"/g, (m, k) => pillars.includes(k) ? `href="${pillarFile(k)}"` : m).replace('</head>', homeLD + '\n</head>'));
 }
+// Topic pages: one page per pillar (rubrique-<vertical>.html) and per African country with at least
+// COUNTRY_MIN stories (pays-<iso>.html), plus a country index (pays.html). Real pages with their own title,
+// description and address, so search engines and link previews can find them (the ?v= filter stays for the news page).
+const COUNTRY_MIN = 5;
+const VERTICAL_DESC = {
+  ai: t3('Intelligence artificielle, données et recherche : ce que les startups, les États et les chercheurs construisent en Tunisie, en Afrique et ailleurs.', 'Artificial intelligence, data and research: what startups, governments and researchers are building in Tunisia, Africa and beyond.', 'الذكاء الاصطناعي والبيانات والبحث: ما تبنيه الشركات الناشئة والحكومات والباحثون في تونس وإفريقيا وخارجها.', 'Yapay zekâ, veri ve araştırma: Tunus’ta, Afrika’da ve ötesinde girişimlerin, devletlerin ve araştırmacıların geliştirdikleri.'),
+  fintech: t3('Paiement mobile, banques, financement des startups : l’argent et la technologie, chiffres à l’appui.', 'Mobile payments, banks and startup funding: money and technology, backed by figures.', 'الدفع عبر الهاتف والبنوك وتمويل الشركات الناشئة: المال والتكنولوجيا بالأرقام.', 'Mobil ödeme, bankalar ve girişim finansmanı: rakamlarla para ve teknoloji.'),
+  green: t3('Énergies nouvelles, eau, agriculture, climat et économie circulaire : la transition en données.', 'New energy, water, agriculture, climate and the circular economy: the transition in data.', 'الطاقات الجديدة والماء والفلاحة والمناخ والاقتصاد الدائري: التحوّل بالبيانات.', 'Yeni enerji, su, tarım, iklim ve döngüsel ekonomi: verilerle dönüşüm.'),
+  mobility: t3('Transports, villes et déplacements : comment on se déplace et ce qui change.', 'Transport, cities and getting around: how people move and what is changing.', 'النقل والمدن والتنقّل: كيف نتنقّل وما الذي يتغيّر.', 'Ulaşım, şehirler ve hareketlilik: insanlar nasıl yer değiştiriyor ve neler değişiyor.'),
+  auto: t3('Voitures électriques, marché automobile et nouvelles technologies embarquées.', 'Electric cars, the car market and new in-vehicle technology.', 'السيارات الكهربائية وسوق السيارات والتقنيات الحديثة المدمجة.', 'Elektrikli otomobiller, otomobil pazarı ve yeni araç içi teknolojiler.'),
+  telecom: t3('Fibre, 4G et 5G, opérateurs et régulateurs : la connectivité, région par région.', 'Fibre, 4G and 5G, operators and regulators: connectivity, region by region.', 'الألياف البصرية والجيلان الرابع والخامس والمشغّلون والهيئات التعديلية: الربط، جهة بجهة.', 'Fiber, 4G ve 5G, operatörler ve düzenleyiciler: bölge bölge bağlantı.'),
+  devices: t3('Smartphones, écrans, ordinateurs : le marché, les prix, les lancements et l’assemblage local.', 'Smartphones, screens and computers: the market, prices, launches and local assembly.', 'الهواتف الذكية والشاشات والحواسيب: السوق والأسعار والإطلاقات والتجميع المحلي.', 'Akıllı telefonlar, ekranlar ve bilgisayarlar: pazar, fiyatlar, lansmanlar ve yerel montaj.'),
+  corridor: t3('Commerce, investissements, startups et programmes entre la Türkiye et l’Afrique.', 'Trade, investment, startups and programmes between Türkiye and Africa.', 'التجارة والاستثمار والشركات الناشئة والبرامج بين تركيا وإفريقيا.', 'Türkiye ile Afrika arasında ticaret, yatırım, girişimler ve programlar.'),
+  other: t3('Revues de la semaine et sujets tech qui ne rentrent dans aucune case.', 'Weekly reviews and tech stories that fit no single box.', 'مراجعات الأسبوع ومواضيع تقنية لا تندرج في خانة واحدة.', 'Haftalık değerlendirmeler ve tek bir kutuya sığmayan teknoloji konuları.'),
+};
+const countN = n => t3(`${n} article${n > 1 ? 's' : ''}`, `${n} article${n > 1 ? 's' : ''}`, n === 1 ? 'مقال واحد' : n === 2 ? 'مقالان' : `${n} ${n < 11 ? 'مقالات' : 'مقالًا'}`, `${n} makale`);
+const countryName = iso => { const [fr, en, ar, tr] = COUNTRIES[iso]; return { fr, en, ar, tr }; };
+const byCountry = Object.fromEntries(Object.entries(coverage(published)).filter(([, l]) => l.length >= COUNTRY_MIN).sort((a, b) => b[1].length - a[1].length));
+const countryFile = iso => `pays-${iso.toLowerCase()}.html`;
+const topicNav = (current) => `<nav class="topic-nav" aria-label="Rubriques">
+        ${T('h2', t3('Rubriques', 'Pillars', 'المجالات', 'Bölümler'), 'class="topic-nav-title"')}
+        <div class="chips">${pillars.map(v => `<a class="chip${v === current ? ' active' : ''}" data-v="${v}" href="${pillarFile(v)}"${v === current ? ' aria-current="page"' : ''}>${T('span', VERTICALS[v])}</a>`).join('')}</div>
+        ${Object.keys(byCountry).length ? T('h2', t3('Par pays', 'By country', 'حسب البلد', 'Ülkeye göre'), 'class="topic-nav-title"') + `
+        <div class="chips">${Object.keys(byCountry).map(iso => `<a class="chip${iso === current ? ' active' : ''}" href="${countryFile(iso)}"${iso === current ? ' aria-current="page"' : ''}>${T('span', countryName(iso))} <span class="chip-n" dir="ltr">${byCountry[iso].length}</span></a>`).join('')}</div>` : ''}
+      </nav>`;
+const topicPage = ({ file, eyebrow, h1, desc, list, current, title }) => {
+  const body = pageHero(eyebrow, h1, desc, countN(list.length)) + `
+    <section class="section news-section"><div class="wrap">
+      <div class="news-grid">
+        ${list.map(a => articleCard(a)).join('\n        ')}
+      </div>
+      ${topicNav(current)}
+    </div></section>
+${newsletterHTML('')}`;
+  const ldList = ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title.fr, url: `${SITE_URL}/${file}`, isPartOf: { '@id': SITE_URL + '/#org' },
+    mainEntity: { '@type': 'ItemList', itemListElement: list.slice(0, 30).map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/articles/${a.slug}.html` })) } });
+  write(file, layout({ file, title, desc, body, head: ldList }));
+};
+const suffix = t => ({ fr: t.fr + ' — POV Tech', en: t.en + ' — POV Tech', ar: t.ar + ' — POV Tech', tr: t.tr + ' — POV Tech' });
+for (const v of pillars) {
+  topicPage({ file: pillarFile(v), current: v, eyebrow: t3('POV Tech / Rubrique', 'POV Tech / Pillar', 'POV Tech / المجال', 'POV Tech / Bölüm'),
+    h1: VERTICALS[v], desc: VERTICAL_DESC[v], title: suffix(VERTICALS[v]), list: published.filter(a => (a.vertical || 'other') === v) });
+}
+for (const [iso, list] of Object.entries(byCountry)) {
+  const n = countryName(iso);
+  topicPage({ file: countryFile(iso), current: iso, eyebrow: t3('POV Tech / Pays', 'POV Tech / Country', 'POV Tech / البلد', 'POV Tech / Ülke'),
+    h1: t3(`La tech en ${n.fr}`, `Tech in ${n.en}`, `التكنولوجيا في ${n.ar}`, `${n.tr}’da teknoloji`),
+    desc: t3(`Les articles et enquêtes de POV Tech qui parlent de ${n.fr} : télécoms, énergie, startups, numérique.`, `POV Tech stories and investigations about ${n.en}: telecoms, energy, startups, digital.`, `مقالات POV Tech وتحقيقاته عن ${n.ar}: الاتصالات والطاقة والشركات الناشئة والرقمنة.`, `POV Tech’in ${n.tr} hakkındaki haberleri ve araştırmaları: telekom, enerji, girişimler, dijital.`),
+    title: suffix(t3(`Tech — ${n.fr}`, `Tech — ${n.en}`, `التكنولوجيا — ${n.ar}`, `Teknoloji — ${n.tr}`)), list });
+}
+if (Object.keys(byCountry).length) {
+  const cards = Object.entries(byCountry).map(([iso, list]) => `<a class="country-card" href="${countryFile(iso)}">${T('strong', countryName(iso))}${T('span', countN(list.length))}</a>`).join('\n        ');
+  const body = pageHero(t3('POV Tech / Pays', 'POV Tech / Countries', 'POV Tech / البلدان', 'POV Tech / Ülkeler'),
+    t3('La tech africaine, pays par pays.', 'African tech, country by country.', 'التكنولوجيا الإفريقية، بلدًا بلدًا.', 'Ülke ülke Afrika teknolojisi.'),
+    t3(`Les pays dont POV Tech parle dans au moins ${COUNTRY_MIN} articles.`, `Countries POV Tech covers in at least ${COUNTRY_MIN} stories.`, `البلدان التي تناولتها POV Tech في ${COUNTRY_MIN} مقالات على الأقل.`, `POV Tech’in en az ${COUNTRY_MIN} haberde ele aldığı ülkeler.`),
+    t3(`${Object.keys(byCountry).length} pays`, `${Object.keys(byCountry).length} countries`, (k => k === 1 ? 'بلد واحد' : k === 2 ? 'بلدان' : k < 11 ? `${k} بلدان` : `${k} بلدًا`)(Object.keys(byCountry).length), `${Object.keys(byCountry).length} ülke`)) + `
+    <section class="section news-section"><div class="wrap">
+      <div class="country-grid">
+        ${cards}
+      </div>
+    </div></section>`;
+  write('pays.html', layout({ file: 'pays.html', title: t3('Pays — POV Tech', 'Countries — POV Tech', 'البلدان — POV Tech', 'Ülkeler — POV Tech'),
+    desc: t3('La tech en Tunisie et en Afrique, pays par pays : les articles de POV Tech classés par pays.', 'Tech in Tunisia and Africa, country by country: POV Tech stories sorted by country.', 'التكنولوجيا في تونس وإفريقيا، بلدًا بلدًا: مقالات POV Tech مصنّفة حسب البلد.', 'Ülke ülke Tunus ve Afrika’da teknoloji: ülkelere göre POV Tech haberleri.'), body }));
+}
+
 const usedVerticals = Object.entries(VERTICALS).filter(([k]) => shownArticles.some(a => (a.vertical || 'other') === k));
 // two sections, shown as tabs; ?s=enquete opens the investigations, ?v=… still filters by vertical in both
 const secPanels = Object.keys(SECTIONS).map(s => {
@@ -643,6 +711,7 @@ const newsBody = pageHero(t3('POV Tech / Actualités', 'POV Tech / News', 'POV T
       ${secTabs}
       ${usedVerticals.length > 1 ? chipsHTML(usedVerticals, t3('Filtrer par verticale', 'Filter by vertical', 'تصفية حسب المجال')) : ''}
       ${secPanels}
+      ${topicNav(null)}
       ${ctaHTML(t3('Vous avez une histoire tech à raconter ?', 'Got a tech story to tell?', 'لديك قصة تقنية ترويها؟'), t3('Startup, chercheur, initiative locale : proposez votre sujet à la rédaction.', 'Startup, researcher or local initiative: suggest your story to the newsroom.', 'شركة ناشئة أو باحث أو مبادرة محلية: اقترح موضوعك على فريق التحرير.'), t3('Proposer un sujet', 'Suggest a story', 'اقترح موضوعًا'), 'index.html#contact')}
     </div></section>`;
 write('actualites.html', layout({ file: 'actualites.html', title: t3('Actualités — POV Tech', 'News — POV Tech', 'الأخبار — POV Tech'), desc: t3('Actualités tech quotidiennes et enquêtes tech sur la Tunisie et l’Afrique.', 'Daily tech news and tech investigations on Tunisia and Africa.', 'أخبار تكنولوجية يومية وتحقيقات تكنولوجية عن تونس وإفريقيا.', 'Tunus ve Afrika üzerine günlük teknoloji haberleri ve teknoloji araştırmaları.'), body: newsBody, script: FILTER_JS + SECTIONS_JS }));
@@ -725,7 +794,7 @@ for (const p of pages) {
 
 // 5. sitemap
 const urls = ['', 'partenaires.html', 'media.html', 'studio.html', 'actualites.html', 'flash.html', 'episodes.html', 'gallery.html', 'mentions-legales.html']
-  .concat(published.map(a => `articles/${a.slug}.html`), pages.map(p => p.file));
+  .concat(published.map(a => `articles/${a.slug}.html`), pages.map(p => p.file), pillars.map(pillarFile), Object.keys(byCountry).map(countryFile), Object.keys(byCountry).length ? ['pays.html'] : []);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE_URL}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 console.log(`Built: ${published.length} published + ${upcoming.length} upcoming articles, ${episodes.length} episodes, ${pages.length} pages, ${menu.length} menu items.`);
