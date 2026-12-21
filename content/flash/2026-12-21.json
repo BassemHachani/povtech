@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-21",
+  "status": "published",
+  "items": [
+    {
+      "id": "tunisie-aicto-soutien-ben-amor",
+      "region": "tunisia",
+      "vertical": "other",
+      "title": "Coopération numérique arabe : l’AICTO demande un soutien accru de la Tunisie",
+      "summary": "Mohamed Ben Amor, directeur général de l’Organisation arabe des technologies de l’information et de la communication (AICTO), a salué l’engagement des autorités tunisiennes à continuer de soutenir l’organisation. Il appelle à une coordination institutionnelle renforcée, à une plus grande participation des universités et centres de recherche tunisiens aux projets régionaux et à davantage d’échanges économiques. L’IA, la cybersécurité, l’innovation numérique et les compétences figurent parmi les priorités citées.",
+      "source_name": "La Presse de Tunisie",
+      "source_url": "https://www.lapresse.tn/2026/12/20/cooperation-numerique-arabe-ben-amor-appelle-a-renforcer-le-soutien-de-la-tunisie-a-lorganisation-arabe-des-tic/",
+      "en": {
+        "title": "Arab digital cooperation: AICTO calls for stronger support from Tunisia",
+        "summary": "Mohamed Ben Amor, director general of the Arab ICT Organization (AICTO), welcomed the Tunisian authorities’ commitment to keep supporting the organisation. He is calling for closer institutional coordination, more participation by Tunisian universities and research centres in regional projects, and more business exchanges. AI, cybersecurity, digital innovation and skills are among the priorities he named."
+      },
+      "ar": {
+        "title": "التعاون الرقمي العربي: المنظمة العربية لتكنولوجيات الاتصال والمعلومات تدعو تونس إلى دعم أكبر",
+        "summary": "رحّب محمد بن عمر، المدير العام للمنظمة العربية لتكنولوجيات الاتصال والمعلومات بالتزام السلطات التونسية بمواصلة دعم المنظمة. ودعا إلى تنسيق مؤسساتي أوثق، وإلى مشاركة أوسع للجامعات ومراكز البحث التونسية في المشاريع الإقليمية، وإلى تبادل اقتصادي أكبر. ومن بين الأولويات التي ذكرها الذكاء الاصطناعي والأمن السيبراني والابتكار الرقمي وتنمية المهارات."
+      },
+      "tr": {
+        "title": "Arap dijital iş birliği: AICTO, Tunus’tan daha güçlü destek istedi",
+        "summary": "Arap Bilgi ve İletişim Teknolojileri Örgütü’nün (AICTO) genel direktörü Mohamed Ben Amor, Tunus makamlarının örgütü desteklemeyi sürdürme taahhüdünü memnuniyetle karşıladı. Daha sıkı kurumsal koordinasyon, Tunuslu üniversite ve araştırma merkezlerinin bölgesel projelere daha fazla katılımı ve daha çok ekonomik alışveriş çağrısında bulundu. Saydığı öncelikler arasında yapay zekâ, siber güvenlik, dijital inovasyon ve beceri geliştirme yer alıyor."
+      }
+    },
+    {
+      "id": "djibouti-liberalisation-telecoms",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Djibouti : Djibouti Telecom reste le seul opérateur mobile malgré l’ouverture du secteur",
+      "summary": "Douze ans après les premiers pas vers la libéralisation, Djibouti Telecom reste l’unique opérateur mobile du pays et le principal fournisseur de transit IP, selon un diagnostic 2026 de la Banque mondiale et de la SFI. La bande passante de gros y coûte environ 4 dollars par Mbit/s et par mois, contre 2 dollars à Mombasa, au Kenya. Quelques nouveaux acteurs, comme AfriFiber dans la fibre, sont arrivés sur le fixe.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/2012-144613-o-en-est-la-liberalisation-du-secteur-telecoms-a-djibouti-12-ans-apres-les-premices",
+      "en": {
+        "title": "Djibouti: Djibouti Telecom is still the only mobile operator despite market opening",
+        "summary": "Twelve years after the first steps towards liberalisation, Djibouti Telecom is still the country’s only mobile operator and its main IP transit provider, according to a 2026 World Bank and IFC diagnostic. Wholesale bandwidth costs about $4 per Mbit/s per month there, against $2 in Mombasa, Kenya. A few new players, such as fibre provider AfriFiber, have entered the fixed market."
+      },
+      "ar": {
+        "title": "جيبوتي: اتصالات جيبوتي لا تزال المشغّل الوحيد للهاتف الجوال رغم فتح القطاع",
+        "summary": "بعد اثني عشر عامًا من الخطوات الأولى نحو تحرير القطاع، لا تزال اتصالات جيبوتي المشغّل الوحيد للهاتف الجوال في البلاد والمزوّد الرئيسي لعبور الإنترنت، وفق تشخيص للبنك الدولي ومؤسسة التمويل الدولية صدر في 2026. ويبلغ سعر سعة الإنترنت بالجملة نحو 4 دولارات للميغابت في الثانية شهريًا، مقابل دولارين في مومباسا الكينية. ودخل عدد قليل من الفاعلين الجدد سوق الهاتف القار، مثل شركة الألياف AfriFiber."
+      },
+      "tr": {
+        "title": "Cibuti: Sektör açılmasına rağmen Djibouti Telecom tek mobil operatör olmayı sürdürüyor",
+        "summary": "Serbestleşmeye yönelik ilk adımların üzerinden on iki yıl geçmesine rağmen Djibouti Telecom, Dünya Bankası ve IFC’nin 2026 tarihli değerlendirmesine göre ülkenin tek mobil operatörü ve ana IP transit sağlayıcısı olmayı sürdürüyor. Toptan bant genişliği burada ayda Mbit/s başına yaklaşık 4 dolar, Kenya’nın Mombasa kentinde ise 2 dolar. Fiber sağlayıcı AfriFiber gibi birkaç yeni oyuncu sabit hat pazarına girdi."
+      }
+    },
+    {
+      "id": "turknet-hausse-prix-janvier-2027",
+      "region": "turkiye",
+      "vertical": "telecom",
+      "title": "Türkiye : TurkNet augmente de 949 à 1 199 livres son abonnement sur le réseau de Türk Telekom",
+      "summary": "Le fournisseur d’accès TurkNet a annoncé à ses clients raccordés via l’infrastructure de Türk Telekom une hausse de leur abonnement de 949 à 1 199 livres turques à partir du 1er janvier 2027. L’entreprise invoque la hausse du coût des services d’infrastructure qu’elle achète. Les clients de son propre réseau GigaFiber ne sont pas concernés.",
+      "source_name": "LOG",
+      "source_url": "https://log.com.tr/turknet-internet-ucretine-turk-telekom-altyapisindaki-aboneler-icin-zam-yapti",
+      "en": {
+        "title": "Türkiye: TurkNet raises its price on Türk Telekom’s network from 949 to 1,199 lira",
+        "summary": "Internet provider TurkNet has told customers connected through Türk Telekom’s infrastructure that their subscription will rise from 949 to 1,199 Turkish lira from 1 January 2027. The company cites the rising cost of the infrastructure services it buys. Customers on its own GigaFiber network are not affected."
+      },
+      "ar": {
+        "title": "تركيا: TurkNet ترفع اشتراكها على شبكة الاتصالات التركية من 949 إلى 1,199 ليرة",
+        "summary": "أعلن مزوّد الإنترنت TurkNet لحرفائه المرتبطين عبر البنية التحتية لشركة الاتصالات التركية (Türk Telekom) رفع الاشتراك من 949 إلى 1,199 ليرة تركية بداية من 1 جانفي 2027. وتُرجع الشركة هذه الزيادة إلى ارتفاع كلفة خدمات البنية التحتية التي تشتريها. ولا تشمل الزيادة حرفاء شبكتها الخاصة GigaFiber."
+      },
+      "tr": {
+        "title": "TurkNet, Türk Telekom altyapısındaki abonelerin ücretini 949 liradan 1.199 liraya çıkarıyor",
+        "summary": "İnternet sağlayıcısı TurkNet, Türk Telekom altyapısı üzerinden bağlanan müşterilerine abonelik ücretinin 1 Ocak 2027’den itibaren 949 TL’den 1.199 TL’ye yükseleceğini bildirdi. Şirket gerekçe olarak dışarıdan satın aldığı altyapı hizmetlerinin artan maliyetini gösteriyor. Kendi altyapısı GigaFiber’deki müşteriler zamdan etkilenmiyor."
+      }
+    },
+    {
+      "id": "senat-americain-controles-export-puces",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Puces d’IA : le Sénat américain adopte à l’unanimité de nouveaux contrôles à l’exportation",
+      "summary": "Le Sénat des États-Unis a adopté à l’unanimité un texte qui interdirait l’exportation des puces d’IA les plus puissantes vers des pays adversaires comme la Chine et l’Iran. Il bloquerait aussi la vente d’équipements de fabrication de puces aux entreprises de ces pays et obligerait les sociétés à suivre la localisation de leurs puces avancées. Le texte doit maintenant passer devant la Chambre des représentants.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "en": {
+        "title": "AI chips: US Senate unanimously passes new export controls",
+        "summary": "The US Senate unanimously passed a bill that would ban exports of the most powerful AI chips to adversaries such as China and Iran. It would also block sales of chipmaking equipment to companies in those countries and require businesses to track the location of their advanced chips. The bill now goes to the House of Representatives."
+      },
+      "ar": {
+        "title": "رقائق الذكاء الاصطناعي: مجلس الشيوخ الأمريكي يصادق بالإجماع على قيود جديدة على التصدير",
+        "summary": "صادق مجلس الشيوخ الأمريكي بالإجماع على نص يمنع تصدير أقوى رقائق الذكاء الاصطناعي إلى دول خصمة مثل الصين وإيران. كما يحظر النص بيع معدات تصنيع الرقائق لشركات هذه الدول، ويُلزم الشركات بتتبّع أماكن وجود رقائقها المتقدمة. وينتقل النص الآن إلى مجلس النواب."
+      },
+      "tr": {
+        "title": "Yapay zekâ çipleri: ABD Senatosu yeni ihracat kontrollerini oy birliğiyle kabul etti",
+        "summary": "ABD Senatosu, en güçlü yapay zekâ çiplerinin Çin ve İran gibi hasım ülkelere ihracatını yasaklayacak bir tasarıyı oy birliğiyle kabul etti. Tasarı ayrıca bu ülkelerdeki şirketlere çip üretim ekipmanı satışını engelleyecek ve şirketleri gelişmiş çiplerinin konumunu takip etmeye zorlayacak. Metin şimdi Temsilciler Meclisi’ne gidiyor."
+      }
+    },
+    {
+      "id": "mitel-micollab-huit-failles-exploitees",
+      "region": "world",
+      "vertical": "other",
+      "title": "Cybersécurité : huit failles de Mitel MiCollab exploitées, la CISA donne l’alerte",
+      "summary": "Mitel a publié le détail de huit vulnérabilités de sa plateforme de communication MiCollab exploitées par des attaquants, avec des scores de gravité allant de 6,5 à 9,9 sur 10. L’agence américaine de cybersécurité CISA les a ajoutées à son catalogue des failles exploitées et a demandé aux agences fédérales civiles de corriger avant le 21 décembre. Des correctifs sont disponibles dans MiCollab 10.3 HF1.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+      "en": {
+        "title": "Cybersecurity: eight exploited Mitel MiCollab flaws, CISA sounds the alarm",
+        "summary": "Mitel has detailed eight vulnerabilities in its MiCollab communications platform that attackers are exploiting, with severity scores from 6.5 to 9.9 out of 10. The US cybersecurity agency CISA added them to its catalogue of exploited flaws and told federal civilian agencies to patch by 21 December. Fixes are available in MiCollab 10.3 HF1."
+      },
+      "ar": {
+        "title": "الأمن السيبراني: استغلال ثماني ثغرات في منصة MiCollab من Mitel والوكالة الأمريكية CISA تحذّر",
+        "summary": "نشرت شركة Mitel تفاصيل ثماني ثغرات في منصة الاتصالات MiCollab يستغلّها مهاجمون، تتراوح درجة خطورتها بين 6.5 و9.9 من 10. وأضافتها وكالة الأمن السيبراني الأمريكية CISA إلى قائمة الثغرات المستغلّة، وطلبت من الوكالات الفدرالية المدنية سدّها قبل 21 ديسمبر. والإصلاحات متاحة في الإصدار MiCollab 10.3 HF1."
+      },
+      "tr": {
+        "title": "Siber güvenlik: Mitel MiCollab’daki sekiz açık istismar ediliyor, CISA alarm verdi",
+        "summary": "Mitel, MiCollab iletişim platformunda saldırganların istismar ettiği sekiz güvenlik açığının ayrıntılarını yayımladı; açıkların önem puanları 10 üzerinden 6,5 ile 9,9 arasında. ABD siber güvenlik ajansı CISA bu açıkları istismar edilen açıklar kataloğuna ekledi ve federal sivil kurumlardan 21 Aralık’a kadar yama yapmalarını istedi. Düzeltmeler MiCollab 10.3 HF1 sürümünde mevcut."
+      }
+    },
+    {
+      "id": "faa-lanceur-alerte-ia-controle-aerien",
+      "region": "americas",
+      "vertical": "ai",
+      "title": "États-Unis : un lanceur d’alerte dénonce le déploiement de l’IA dans le contrôle aérien",
+      "summary": "Le contrôleur aérien Michael Rejent a rendu publique une alerte transmise au Congrès américain sur l’outil d’IA SMART de la FAA, l’agence fédérale de l’aviation. Il affirme que son intégration précipitée crée de la confusion et du travail supplémentaire, et cite plusieurs incidents de l’automne 2026 où les recommandations du système contredisaient les experts locaux. Ces accusations n’ont pas été confirmées par la FAA.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "en": {
+        "title": "US: whistleblower criticises the rollout of AI in air traffic control",
+        "summary": "Air traffic controller Michael Rejent has made public a whistleblower disclosure to the US Congress about SMART, an AI tool used by the Federal Aviation Administration (FAA). He says its hasty integration is causing confusion and extra work, and cites several incidents in fall 2026 where the system’s recommendations contradicted local experts. The FAA has not confirmed these allegations."
+      },
+      "ar": {
+        "title": "الولايات المتحدة: مُبلّغ عن مخالفات ينتقد إدخال الذكاء الاصطناعي في المراقبة الجوية",
+        "summary": "كشف مراقب الحركة الجوية مايكل ريجنت عن بلاغ قدّمه إلى الكونغرس الأمريكي بشأن أداة الذكاء الاصطناعي SMART التابعة لإدارة الطيران الفدرالية. ويؤكّد أنّ إدماجها المتسرّع يسبّب الارتباك ويضاعف عبء العمل، مستشهدًا بعدة حوادث في خريف 2026 تعارضت فيها توصيات النظام مع آراء الخبراء المحليين. ولم تؤكّد إدارة الطيران هذه الاتهامات."
+      },
+      "tr": {
+        "title": "ABD: Bir muhbir, hava trafik kontrolünde yapay zekâ kullanımını eleştirdi",
+        "summary": "Hava trafik kontrolörü Michael Rejent, ABD Federal Havacılık İdaresi’nin (FAA) yapay zekâ aracı SMART hakkında Kongre’ye yaptığı ihbarı kamuoyuyla paylaştı. Aracın aceleyle devreye alınmasının kafa karışıklığına ve ek iş yüküne yol açtığını söylüyor ve sistemin önerilerinin yerel uzmanlarla çeliştiği 2026 sonbaharındaki birkaç olayı örnek gösteriyor. FAA bu iddiaları doğrulamadı."
+      }
+    },
+    {
+      "id": "new-york-veto-tarification-surveillance",
+      "region": "americas",
+      "vertical": "other",
+      "title": "New York : la gouverneure Hochul va mettre son veto à l’interdiction de la tarification par surveillance",
+      "summary": "La gouverneure de l’État de New York, Kathy Hochul, a annoncé son veto à une loi de l’État interdisant la « tarification par surveillance », qui ajuste les prix selon les données personnelles des clients. Les négociations sur ses amendements, qui auraient limité l’interdiction aux biens, ont échoué. L’interdiction propre à la ville de New York, adoptée le 12 décembre et prévue pour décembre 2027, devrait donc s’appliquer sans changement.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
+      "en": {
+        "title": "New York: Governor Hochul to veto the state ban on surveillance pricing",
+        "summary": "New York Governor Kathy Hochul has said she will veto a state law banning “surveillance pricing”, which adjusts prices based on customers’ personal data. Talks on her amendments, which would have limited the ban to goods, collapsed. New York City’s own ban, passed on 12 December and due to take effect in December 2027, should therefore go ahead unchanged."
+      },
+      "ar": {
+        "title": "نيويورك: الحاكمة هوكول تعترض على حظر “التسعير القائم على المراقبة”",
+        "summary": "أعلنت حاكمة ولاية نيويورك كاثي هوكول أنها ستستعمل حق النقض ضد قانون للولاية يحظر “التسعير القائم على المراقبة”، أي تعديل الأسعار وفق البيانات الشخصية للحرفاء. وفشلت المفاوضات حول تعديلاتها التي كانت ستقصر الحظر على السلع. ومن المنتظر بالتالي أن يُطبَّق حظر مدينة نيويورك، الذي صودق عليه في 12 ديسمبر ويدخل حيّز التنفيذ في ديسمبر 2027، دون تغيير."
+      },
+      "tr": {
+        "title": "New York: Vali Hochul, gözetime dayalı fiyatlandırma yasağını veto edecek",
+        "summary": "New York Valisi Kathy Hochul, fiyatları müşterilerin kişisel verilerine göre ayarlayan “gözetime dayalı fiyatlandırmayı” yasaklayan eyalet yasasını veto edeceğini açıkladı. Yasağı yalnızca mallarla sınırlayacak olan değişiklik önerileri üzerindeki müzakereler sonuçsuz kaldı. Bu nedenle New York şehrinin 12 Aralık’ta kabul edilen ve Aralık 2027’de yürürlüğe girmesi planlanan kendi yasağının değişmeden uygulanması bekleniyor."
+      }
+    }
+  ]
+}
