@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
 import { renderDataBlocks } from './scripts/charts.mjs';
-import { C as COUNTRIES, coverage } from './scripts/countries.mjs';
+import { C as COUNTRIES, coverage, COUNTRY_MIN } from './scripts/countries.mjs';
 
 const SRC = 'src', OUT = '_site', C = 'content';
 // Public address of the site: the povtech.org domain, served by GitHub Pages (before December 2026:
@@ -341,6 +341,18 @@ const ctaHTML = (h, p, btn, href) => `<div class="page-cta"><div>${T('h2', h)}${
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(SRC, OUT, { recursive: true });
 fs.cpSync('admin', path.join(OUT, 'admin'), { recursive: true });
+// country flags (flag-icons, MIT licence), for the African countries the site knows
+{
+  const FLAGS = 'node_modules/flag-icons/flags/4x3';
+  fs.mkdirSync(path.join(OUT, 'assets/flags'), { recursive: true });
+  for (const iso of Object.keys(COUNTRIES)) {
+    const f = path.join(FLAGS, iso.toLowerCase() + '.svg');
+    if (fs.existsSync(f)) fs.copyFileSync(f, path.join(OUT, 'assets/flags', iso.toLowerCase() + '.svg'));
+  }
+}
+// the interactive Africa map of the home page, reused on the country page (pays.html)
+const MAP_SVG = (() => { const h = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8'), i = h.indexOf('<svg class="map-svg"'); return i < 0 ? '' : h.slice(i, h.indexOf('</svg>', i) + 6); })();
+const flagImg = (iso, cls = 'flag') => `<img class="${cls}" src="assets/flags/${iso.toLowerCase()}.svg" width="20" height="15" alt="" loading="lazy" decoding="async">`;
 
 // 1. static pages: inject menu, footer, WhatsApp button
 for (const f of fs.readdirSync(OUT).filter(f => f.endsWith('.html'))) {
@@ -609,12 +621,11 @@ const shownArticles = published.concat(upcoming);
   const ip = path.join(OUT, 'index.html');
   fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace('<!--LATEST-->', latestHTML).replace('<!--SLIDER-->', sliderHTML)
     .replace('<!--TICKER-->', tickerHTML).replace('<!--REELS-->', reelsHTML).replace('<!--NEWSLETTER-->', newsletterHTML(''))
-    .replace(/<!--COUNT:(\w+)-->/g, (m, k) => countFor(k)).replace(/href="actualites\.html\?v=(\w+)"/g, (m, k) => pillars.includes(k) ? `href="${pillarFile(k)}"` : m).replace('</head>', homeLD + '\n</head>'));
+    .replace(/<!--COUNT:(\w+)-->/g, (m, k) => countFor(k)).replace(/href="actualites\.html\?v=(\w+)"/g, (m, k) => pillars.includes(k) ? `href="${pillarFile(k)}"` : m).replace('<div class="africa-shape">', `${T('a', t3('Explorer par pays →', 'Explore by country →', 'تصفّح حسب البلد ←', 'Ülkeye göre keşfet →'), 'class="map-link" href="pays.html#carte"')}<div class="africa-shape">`).replace('</head>', homeLD + '\n</head>'));
 }
 // Topic pages: one page per pillar (rubrique-<vertical>.html) and per African country with at least
 // COUNTRY_MIN stories (pays-<iso>.html), plus a country index (pays.html). Real pages with their own title,
 // description and address, so search engines and link previews can find them (the ?v= filter stays for the news page).
-const COUNTRY_MIN = 5;
 const VERTICAL_DESC = {
   ai: t3('Intelligence artificielle, données et recherche : ce que les startups, les États et les chercheurs construisent en Tunisie, en Afrique et ailleurs.', 'Artificial intelligence, data and research: what startups, governments and researchers are building in Tunisia, Africa and beyond.', 'الذكاء الاصطناعي والبيانات والبحث: ما تبنيه الشركات الناشئة والحكومات والباحثون في تونس وإفريقيا وخارجها.', 'Yapay zekâ, veri ve araştırma: Tunus’ta, Afrika’da ve ötesinde girişimlerin, devletlerin ve araştırmacıların geliştirdikleri.'),
   fintech: t3('Paiement mobile, banques, financement des startups : l’argent et la technologie, chiffres à l’appui.', 'Mobile payments, banks and startup funding: money and technology, backed by figures.', 'الدفع عبر الهاتف والبنوك وتمويل الشركات الناشئة: المال والتكنولوجيا بالأرقام.', 'Mobil ödeme, bankalar ve girişim finansmanı: rakamlarla para ve teknoloji.'),
@@ -633,11 +644,12 @@ const countryFile = iso => `pays-${iso.toLowerCase()}.html`;
 const topicNav = (current) => `<nav class="topic-nav" aria-label="Rubriques">
         ${T('h2', t3('Rubriques', 'Pillars', 'المجالات', 'Bölümler'), 'class="topic-nav-title"')}
         <div class="chips">${pillars.map(v => `<a class="chip${v === current ? ' active' : ''}" data-v="${v}" href="${pillarFile(v)}"${v === current ? ' aria-current="page"' : ''}>${T('span', VERTICALS[v])}</a>`).join('')}</div>
-        ${Object.keys(byCountry).length ? T('h2', t3('Par pays', 'By country', 'حسب البلد', 'Ülkeye göre'), 'class="topic-nav-title"') + `
-        <div class="chips">${Object.keys(byCountry).map(iso => `<a class="chip${iso === current ? ' active' : ''}" href="${countryFile(iso)}"${iso === current ? ' aria-current="page"' : ''}>${T('span', countryName(iso))} <span class="chip-n" dir="ltr">${byCountry[iso].length}</span></a>`).join('')}</div>` : ''}
+        ${Object.keys(byCountry).length ? `<div class="topic-nav-head">${T('h2', t3('Par pays', 'By country', 'حسب البلد', 'Ülkeye göre'), 'class="topic-nav-title"')}${T('a', t3('Voir la carte de l’Afrique →', 'See the map of Africa →', 'شاهد خريطة إفريقيا ←', 'Afrika haritasını gör →'), 'class="topic-map-link" href="pays.html#carte"')}</div>` + `
+        <div class="chips">${Object.keys(byCountry).map(iso => `<a class="chip${iso === current ? ' active' : ''}" href="${countryFile(iso)}"${iso === current ? ' aria-current="page"' : ''}>${flagImg(iso)}${T('span', countryName(iso))} <span class="chip-n" dir="ltr">${byCountry[iso].length}</span><span class="ios-badge" data-badge-iso="${iso}" hidden></span></a>`).join('')}</div>` : ''}
       </nav>`;
-const topicPage = ({ file, eyebrow, h1, desc, list, current, title }) => {
-  const body = pageHero(eyebrow, h1, desc, countN(list.length)) + `
+const topicPage = ({ file, eyebrow, h1, desc, list, current, title, flag = '' }) => {
+  const hero = pageHero(eyebrow, h1, desc, countN(list.length));
+  const body = (flag ? hero.replace('<h1 ', `<div class="hero-flag-row">${flag}<a class="hero-map-link" href="pays.html#carte">${T('span', t3('Carte de l’Afrique', 'Map of Africa', 'خريطة إفريقيا', 'Afrika haritası'))}</a></div>\n      <h1 `) : hero) + `
     <section class="section news-section"><div class="wrap">
       <div class="news-grid">
         ${list.map(a => articleCard(a)).join('\n        ')}
@@ -659,14 +671,21 @@ for (const [iso, list] of Object.entries(byCountry)) {
   topicPage({ file: countryFile(iso), current: iso, eyebrow: t3('POV Tech / Pays', 'POV Tech / Country', 'POV Tech / البلد', 'POV Tech / Ülke'),
     h1: t3(`La tech en ${n.fr}`, `Tech in ${n.en}`, `التكنولوجيا في ${n.ar}`, `${n.tr}’da teknoloji`),
     desc: t3(`Les articles et enquêtes de POV Tech qui parlent de ${n.fr} : télécoms, énergie, startups, numérique.`, `POV Tech stories and investigations about ${n.en}: telecoms, energy, startups, digital.`, `مقالات POV Tech وتحقيقاته عن ${n.ar}: الاتصالات والطاقة والشركات الناشئة والرقمنة.`, `POV Tech’in ${n.tr} hakkındaki haberleri ve araştırmaları: telekom, enerji, girişimler, dijital.`),
-    title: suffix(t3(`Tech — ${n.fr}`, `Tech — ${n.en}`, `التكنولوجيا — ${n.ar}`, `Teknoloji — ${n.tr}`)), list });
+    title: suffix(t3(`Tech — ${n.fr}`, `Tech — ${n.en}`, `التكنولوجيا — ${n.ar}`, `Teknoloji — ${n.tr}`)), list, flag: flagImg(iso, 'hero-flag') });
 }
 if (Object.keys(byCountry).length) {
-  const cards = Object.entries(byCountry).map(([iso, list]) => `<a class="country-card" href="${countryFile(iso)}">${T('strong', countryName(iso))}${T('span', countN(list.length))}</a>`).join('\n        ');
+  const cards = Object.entries(byCountry).map(([iso, list]) => `<a class="country-card" href="${countryFile(iso)}" data-iso="${iso}">${flagImg(iso, 'card-flag')}${T('strong', countryName(iso))}${T('span', countN(list.length))}<span class="ios-badge" data-badge-iso="${iso}" hidden></span></a>`).join('\n        ');
   const body = pageHero(t3('POV Tech / Pays', 'POV Tech / Countries', 'POV Tech / البلدان', 'POV Tech / Ülkeler'),
     t3('La tech africaine, pays par pays.', 'African tech, country by country.', 'التكنولوجيا الإفريقية، بلدًا بلدًا.', 'Ülke ülke Afrika teknolojisi.'),
     t3(`Les pays dont POV Tech parle dans au moins ${COUNTRY_MIN} articles.`, `Countries POV Tech covers in at least ${COUNTRY_MIN} stories.`, `البلدان التي تناولتها POV Tech في ${COUNTRY_MIN} مقالات على الأقل.`, `POV Tech’in en az ${COUNTRY_MIN} haberde ele aldığı ülkeler.`),
     t3(`${Object.keys(byCountry).length} pays`, `${Object.keys(byCountry).length} countries`, (k => k === 1 ? 'بلد واحد' : k === 2 ? 'بلدان' : k < 11 ? `${k} بلدان` : `${k} بلدًا`)(Object.keys(byCountry).length), `${Object.keys(byCountry).length} ülke`)) + `
+    <section class="country-map-sec" id="carte"><div class="wrap country-map-wrap">
+      <div class="hero-art country-map"><div class="africa-shape">${MAP_SVG}</div></div>
+      <div class="country-map-copy">
+        ${T('h2', t3('La carte des nouvelles', 'The news map', 'خريطة الأخبار', 'Haber haritası'))}
+        ${T('p', t3('Touchez un pays pour voir ce que POV Tech en a dit. Les pastilles rouges comptent les nouveautés des 7 derniers jours : articles, brèves « Tech du jour » et vidéos.', 'Tap a country to see what POV Tech has said about it. Red badges count what is new in the last 7 days: stories, “Tech today” briefs and videos.', 'المس أيّ بلد لترى ما نشرته POV Tech عنه. تحصي الشارات الحمراء الجديد خلال الأيام السبعة الأخيرة: مقالات وأخبار “تكنولوجيا اليوم” وفيديوهات.', 'Bir ülkeye dokunun, POV Tech’in o ülke hakkında ne yazdığını görün. Kırmızı rozetler son 7 gündeki yenilikleri sayar: haberler, “Günün teknolojisi” notları ve videolar.'))}
+      </div>
+    </div></section>
     <section class="section news-section"><div class="wrap">
       <div class="country-grid">
         ${cards}

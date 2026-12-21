@@ -269,29 +269,54 @@
   if(!art)setTimeout(check,20500);
 })();
 
-/* v17 — interactive Africa map (home): hover or tap a country, see its name and the POV Tech stories about it */
+/* v17 — interactive Africa map (home and country page): hover or tap a country, see its name and the POV Tech
+   stories about it. v18: flags, a link to the country page, red badges (iOS style) counting what is new about each
+   country in the last 7 days (stories, Tech du jour, videos), notification cards over the map. A badge goes once
+   the reader has opened the country or the item (remembered in this browser only). */
+var POVMAP=(function(){
+  var me=document.querySelector('script[src*="assets/site.js"]'),BASE=me?me.getAttribute('src').replace(/assets\/site\.js(\?.*)?$/,''):'';
+  var data=null,loading=null,KEY='povtech-seen',subs=[];
+  function seenList(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+  var seen={};seenList().forEach(function(id){seen[id]=1});
+  function markSeen(ids){var ch=false;ids.forEach(function(id){if(!seen[id]){seen[id]=1;ch=true}});if(!ch)return;
+    try{var l=Object.keys(seen);localStorage.setItem(KEY,JSON.stringify(l.slice(-400)))}catch(e){}subs.forEach(function(f){f()})}
+  function unseen(iso){return ((data&&data.nw&&data.nw[iso])||[]).filter(function(x){return !seen[x.id]})}
+  function load(){if(data)return Promise.resolve(data);if(!loading)loading=fetch(BASE+'assets/map-index.json').then(function(r){return r.json()}).then(function(d){data=d;d.nw=d.nw||{};subs.forEach(function(f){f()});return d}).catch(function(){data={names:{},cov:{},nw:{}};return data});return loading}
+  // badges outside the map (country cards and chips): <span class="ios-badge" data-badge-iso="GH">
+  function cards(){[].forEach.call(document.querySelectorAll('[data-badge-iso]'),function(b){var n=unseen(b.dataset.badgeIso).length;b.hidden=!n;b.textContent=n>9?'9+':n})}
+  subs.push(cards);if(document.querySelector('[data-badge-iso]'))load();
+  return {load:load,unseen:unseen,markSeen:markSeen,on:function(f){subs.push(f)},base:BASE,data:function(){return data}};
+})();
 (function(){
   var svg=document.querySelector('.map-svg');if(!svg||!svg.querySelector('[data-iso]'))return;
-  var art=svg.closest('.hero-art')||svg.parentNode,html=document.documentElement,data=null,loading=null,pinned=null;
-  var me=document.querySelector('script[src*="assets/site.js"]'),BASE=me?me.getAttribute('src').replace(/assets\/site\.js(\?.*)?$/,''):'';
-  var TX={fr:{n0:'Pas encore d’article',n1:'1 article',nn:' articles',more:'Toutes les actualités →',hint:'Touchez un pays',close:'Fermer'},
-          en:{n0:'No story yet',n1:'1 story',nn:' stories',more:'All news →',hint:'Tap a country',close:'Close'},
-          ar:{n0:'لا مقالات بعد',n1:'مقال واحد',nn:' مقالات',more:'← كل الأخبار',hint:'المس أي بلد',close:'إغلاق'},
-          tr:{n0:'Henüz haber yok',n1:'1 haber',nn:' haber',more:'Tüm haberler →',hint:'Bir ülkeye dokunun',close:'Kapat'}};
+  var art=svg.closest('.hero-art')||svg.parentNode,html=document.documentElement,data=null,pinned=null,BASE=POVMAP.base;
+  var TX={fr:{n0:'Pas encore d’article',n1:'1 article',nn:' articles',more:'Toutes les actualités →',page:'La page du pays →',hint:'Touchez un pays',close:'Fermer',nw:'Nouveau cette semaine',k:{a:'Article',f:'Tech du jour',v:'Vidéo'},now:'cette semaine'},
+          en:{n0:'No story yet',n1:'1 story',nn:' stories',more:'All news →',page:'Country page →',hint:'Tap a country',close:'Close',nw:'New this week',k:{a:'Story',f:'Tech today',v:'Video'},now:'this week'},
+          ar:{n0:'لا مقالات بعد',n1:'مقال واحد',nn:' مقالات',more:'← كل الأخبار',page:'← صفحة البلد',hint:'المس أي بلد',close:'إغلاق',nw:'جديد هذا الأسبوع',k:{a:'مقال',f:'تكنولوجيا اليوم',v:'فيديو'},now:'هذا الأسبوع'},
+          tr:{n0:'Henüz haber yok',n1:'1 haber',nn:' haber',more:'Tüm haberler →',page:'Ülke sayfası →',hint:'Bir ülkeye dokunun',close:'Kapat',nw:'Bu hafta yeni',k:{a:'Haber',f:'Günün teknolojisi',v:'Video'},now:'bu hafta'}};
   var L=function(){return TX[html.lang]?html.lang:'fr'};
-  function load(){if(data)return Promise.resolve(data);if(!loading)loading=fetch(BASE+'assets/map-index.json').then(function(r){return r.json()}).then(function(d){data=d;mark();return d}).catch(function(){data={names:{},cov:{}};return data});return loading}
+  function load(){return POVMAP.load().then(function(d){data=d;return d})}
   var tip=document.createElement('div');tip.className='map-tip';tip.hidden=true;tip.setAttribute('role','dialog');tip.setAttribute('aria-live','polite');document.body.appendChild(tip);
   var hint=document.createElement('span');hint.className='map-hint';hint.setAttribute('aria-hidden','true');art.appendChild(hint);
   function setHint(){hint.textContent=TX[L()].hint}setHint();
   var countries=[].slice.call(svg.querySelectorAll('[data-iso]')).filter(function(p){return p.dataset.iso!=='EH'});
   svg.setAttribute('role','group');
   function name(iso){var n=data&&data.names[iso];return n?(n[L()]||n.fr):iso}
-  function mark(){countries.forEach(function(p){var c=data.cov[p.dataset.iso];p.classList.toggle('has-cov',!!c);
-    if(c){p.setAttribute('tabindex','0');p.setAttribute('role','button')}p.setAttribute('aria-label',name(p.dataset.iso)+(c?' — '+count(c.n):''))})}
-  function count(n){var t=TX[L()];return !n?t.n0:n===1?t.n1:n+t.nn}
+  function flag(iso,cls){return '<img class="'+(cls||'mt-flag')+'" src="'+BASE+'assets/flags/'+iso.toLowerCase()+'.svg" width="20" height="15" alt="">'}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function count(n){var t=TX[L()];return !n?t.n0:n===1?t.n1:n+t.nn}
+  // red badges over the map
+  var NS='http://www.w3.org/2000/svg',layer=document.createElementNS(NS,'g');layer.setAttribute('class','map-badges');layer.setAttribute('aria-hidden','true');svg.appendChild(layer);
+  var centre={};
+  function centreOf(p){if(!centre[p.dataset.iso]){try{var b=p.getBBox();centre[p.dataset.iso]=[b.x+b.width*.62,b.y+b.height*.32]}catch(e){centre[p.dataset.iso]=null}}return centre[p.dataset.iso]}
+  function badges(){if(!data)return;while(layer.firstChild)layer.removeChild(layer.firstChild);
+    countries.forEach(function(p){var n=POVMAP.unseen(p.dataset.iso).length,c=n&&centreOf(p);if(!c)return;
+      var g=document.createElementNS(NS,'g');g.setAttribute('class','map-badge');g.setAttribute('transform','translate('+c[0].toFixed(1)+' '+c[1].toFixed(1)+')');
+      var r=document.createElementNS(NS,'circle');r.setAttribute('r',n>9?'8.5':'7');g.appendChild(r);
+      var t=document.createElementNS(NS,'text');t.setAttribute('y','.5');t.textContent=n>9?'9+':n;g.appendChild(t);layer.appendChild(g)})}
+  function mark(){countries.forEach(function(p){var iso=p.dataset.iso,c=data.cov[iso],nw=(data.nw[iso]||[]).length,live=!!(c||nw);p.classList.toggle('has-cov',live);
+    if(live){p.setAttribute('tabindex','0');p.setAttribute('role','button')}p.setAttribute('aria-label',name(iso)+(c?' — '+count(c.n):'')+(POVMAP.unseen(iso).length?' — '+TX[L()].nw+': '+POVMAP.unseen(iso).length:''))});badges();cards()}
   function place(p,ev){
-    // fixed to the screen, so nothing in the hero can cover or cut it
     var vw=innerWidth,vh=innerHeight,w=tip.offsetWidth,h=tip.offsetHeight,b=p.getBoundingClientRect(),x,y,left,top;
     if(ev&&ev.clientX!=null&&ev.pointerType!=='touch'){x=ev.clientX;y=ev.clientY}else{x=b.left+b.width/2;y=b.top+b.height/2}
     if(tip.classList.contains('is-full')){
@@ -299,14 +324,20 @@
       left=x+18+w<vw-8?x+18:x-18-w;top=Math.min(Math.max(8,y-h/2),vh-h-8)}
     else{left=Math.min(Math.max(8,x-w/2),vw-w-8);top=y-h-16;if(top<8)top=y+20}
     tip.style.left=Math.max(8,left)+'px';tip.style.top=top+'px'}
-  function render(p,full){var iso=p.dataset.iso,c=data.cov[iso],l=L(),h='<b class="mt-name">'+esc(name(iso))+'</b><span class="mt-count">'+count(c?c.n:0)+'</span>';
-    if(full&&c){h+='<ul>'+c.a.map(function(a){return '<li><a href="'+BASE+'articles/'+encodeURIComponent(a.s)+'.html">'+esc(a.t[l]||a.t.fr)+'</a></li>'}).join('')+'</ul>';
-      if(c.n>3)h+='<a class="mt-more" href="'+BASE+(c.n>=5?'pays-'+iso.toLowerCase()+'.html':'actualites.html')+'">'+TX[l].more+'</a>'}
-    if(full)h+='<button type="button" class="mt-close" aria-label="'+TX[l].close+'">×</button>';
+  function render(p,full){var iso=p.dataset.iso,c=data.cov[iso],nw=data.nw[iso]||[],l=L(),t=TX[l],u=POVMAP.unseen(iso).length;
+    var h='<b class="mt-name">'+flag(iso)+esc(name(iso))+(u?'<span class="ios-badge">'+(u>9?'9+':u)+'</span>':'')+'</b><span class="mt-count">'+count(c?c.n:0)+'</span>';
+    if(full&&nw.length){h+='<span class="mt-sub">'+t.nw+'</span><ul class="mt-new">'+nw.slice(0,4).map(function(x){return '<li><a href="'+BASE+x.h+'"><span class="mt-k mt-k-'+x.k+'">'+t.k[x.k]+'</span>'+esc(x.t[l]||x.t.fr)+'</a></li>'}).join('')+'</ul>'}
+    if(full&&c){var ids={};nw.forEach(function(x){ids[x.h]=1});var rest=c.a.filter(function(a){return !ids['articles/'+a.s+'.html']});
+      if(rest.length)h+='<ul>'+rest.map(function(a){return '<li><a href="'+BASE+'articles/'+encodeURIComponent(a.s)+'.html">'+esc(a.t[l]||a.t.fr)+'</a></li>'}).join('')+'</ul>';
+      if(c.p)h+='<a class="mt-more" href="'+BASE+'pays-'+iso.toLowerCase()+'.html">'+t.page+'</a>';else if(c.n>3)h+='<a class="mt-more" href="'+BASE+'actualites.html">'+t.more+'</a>'}
+    if(full)h+='<button type="button" class="mt-close" aria-label="'+t.close+'">×</button>';
     tip.innerHTML=h;tip.classList.toggle('is-full',!!full)}
-  function show(p,ev,full){load().then(function(){countries.forEach(function(q){q.classList.toggle('is-on',q===p)});render(p,full);tip.hidden=false;place(p,ev);art.classList.add('map-used')})}
+  function show(p,ev,full){load().then(function(){countries.forEach(function(q){q.classList.toggle('is-on',q===p)});render(p,full);tip.hidden=false;place(p,ev);art.classList.add('map-used');
+    // opening a country clears its badge, as on a phone
+    if(full)setTimeout(function(){POVMAP.markSeen((data.nw[p.dataset.iso]||[]).map(function(x){return x.id}))},1200)})}
   function hide(){if(pinned)return;tip.hidden=true;countries.forEach(function(q){q.classList.remove('is-on')})}
   function unpin(){pinned=null;hide()}
+  function cards(){}
   countries.forEach(function(p){
     p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!pinned)show(p,e,false)});
     p.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&!pinned&&!tip.hidden)place(p,e)});
@@ -316,13 +347,37 @@
     p.addEventListener('focus',function(){if(!pinned)show(p,null,false)});
     p.addEventListener('blur',function(){setTimeout(function(){if(!tip.contains(document.activeElement))hide()},0)});
   });
-  tip.addEventListener('click',function(e){if(e.target.closest('.mt-close')){unpin();e.stopPropagation()}});
+  tip.addEventListener('click',function(e){if(e.target.closest('.mt-close')){unpin();e.stopPropagation();return}var a=e.target.closest('a');if(a&&pinned)POVMAP.markSeen((data.nw[pinned.dataset.iso]||[]).map(function(x){return x.id}))});
   document.addEventListener('click',function(e){if(pinned&&!tip.contains(e.target))unpin()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pinned){var p=pinned;unpin();p.focus()}});
   addEventListener('scroll',function(){if(innerWidth>680&&!tip.hidden){if(pinned)unpin();else hide()}},{passive:true});
+
+  // notification cards over the map (iOS style): the newest unseen items, one after the other
+  var note=document.createElement('a');note.className='map-note';note.hidden=true;art.appendChild(note);
+  var queue=[],qi=0,timer=null,closed=false;
+  try{closed=sessionStorage.getItem('povtech-notes-off')==='1'}catch(e){}
+  function buildQueue(){var all=[],ids={};Object.keys(data.nw).forEach(function(iso){POVMAP.unseen(iso).forEach(function(x){if(ids[x.id])return;ids[x.id]=1;all.push({iso:iso,x:x})})});
+    all.sort(function(a,b){return b.x.d.localeCompare(a.x.d)});queue=all.slice(0,6)}
+  function ago(d){var days=Math.round((Date.now()-new Date(d+'T12:00:00').getTime())/864e5);
+    var l=L();if(days<=0)return {fr:'aujourd’hui',en:'today',ar:'اليوم',tr:'bugün'}[l];if(days===1)return {fr:'hier',en:'yesterday',ar:'أمس',tr:'dün'}[l];
+    return {fr:'il y a '+days+' j',en:days+'d ago',ar:'منذ '+days+' أيام',tr:days+' gün önce'}[l]}
+  function showNote(){if(closed||!queue.length){note.hidden=true;return}var q=queue[qi%queue.length],l=L(),t=TX[l];
+    note.href=BASE+q.x.h;note.dataset.id=q.x.id;
+    note.innerHTML='<span class="mn-head"><img class="mn-app" src="'+BASE+'assets/favicon.svg" width="16" height="16" alt="">POV Tech<span class="mn-time">'+ago(q.x.d)+'</span></span>'
+      +'<span class="mn-title">'+flag(q.iso,'mn-flag')+esc(name(q.iso))+' · '+t.k[q.x.k]+'</span><span class="mn-body">'+esc(q.x.t[l]||q.x.t.fr)+'</span>'
+      +'<button type="button" class="mn-close" aria-label="'+t.close+'">×</button>';
+    note.dir=html.dir||'ltr';note.hidden=false;note.classList.remove('is-in');void note.offsetWidth;note.classList.add('is-in')}
+  function cycle(){clearInterval(timer);buildQueue();qi=0;showNote();if(queue.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){qi++;showNote()},6000)}
+  note.addEventListener('click',function(e){if(e.target.closest('.mn-close')){e.preventDefault();closed=true;note.hidden=true;clearInterval(timer);try{sessionStorage.setItem('povtech-notes-off','1')}catch(x){}return}
+    POVMAP.markSeen([note.dataset.id])});
+  note.addEventListener('pointerenter',function(){clearInterval(timer)});
+  note.addEventListener('pointerleave',function(){if(queue.length>1&&!closed)timer=setInterval(function(){qi++;showNote()},6000)});
+
+  POVMAP.on(function(){if(data){mark()}});
   ['pointerenter','touchstart','focusin'].forEach(function(t){svg.addEventListener(t,load,{once:true,passive:true})});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){load();o.disconnect()}}).observe(svg);
-  new MutationObserver(function(){setHint();if(data)mark();if(!tip.hidden){var p=pinned||svg.querySelector('.is-on');if(p){render(p,!!pinned);place(p,null)}}}).observe(html,{attributes:true,attributeFilter:['lang']});
+  var started=false;function start(){if(started)return;started=true;load().then(function(){mark();setTimeout(cycle,900)})}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){start();o.disconnect()}}).observe(svg);else start();
+  new MutationObserver(function(){setHint();if(data){mark();if(!note.hidden)showNote()}if(!tip.hidden){var p=pinned||svg.querySelector('.is-on');if(p){render(p,!!pinned);place(p,null)}}}).observe(html,{attributes:true,attributeFilter:['lang']});
 })();
 
 /* v14 — Povi, the assistant (loaded after the page, from the same folder as this file) */

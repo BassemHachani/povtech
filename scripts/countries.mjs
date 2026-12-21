@@ -102,8 +102,44 @@ const pick = (o, l, k) => (l === 'fr' ? o[k] : o[l]?.[k]) || (l === 'tr' ? o.en?
 export function coverage(articles) {
   const cov = {};
   for (const a of articles) {
-    const text = norm(LANGS.flatMap(l => [pick(a, l, 'title'), pick(a, l, 'summary'), String(pick(a, l, 'body')).replace(/```[\s\S]*?```/g, ' ')]).join(' \n '));
-    for (const iso of Object.keys(C)) if (mentions(text, iso)) (cov[iso] ||= []).push(a);
+    const parts = l => [pick(a, l, 'title'), pick(a, l, 'summary'), String(pick(a, l, 'body')).replace(/```[\s\S]*?```/g, ' ')];
+    for (const iso of countriesIn(LANGS.flatMap(parts), LANGS.filter(l => l !== 'tr').flatMap(parts))) (cov[iso] ||= []).push(a);
   }
   return cov;
+}
+
+/** A country gets its own page (pays-<iso>.html) from this many published stories. */
+export const COUNTRY_MIN = 5;
+
+/** Mentions of each country in one piece of text (all languages joined). */
+// "mali" is also the Turkish word for "financial": Mali is looked for in the other languages only
+const NOT_IN_TURKISH = new Set(['ML']);
+export function countriesIn(textParts, partsWithoutTurkish = textParts) {
+  const text = norm(textParts.filter(Boolean).join(' \n ')), noTr = norm(partsWithoutTurkish.filter(Boolean).join(' \n '));
+  return Object.keys(C).filter(iso => mentions(NOT_IN_TURKISH.has(iso) ? noTr : text, iso));
+}
+
+/**
+ * What is new about each country: published stories, "Tech du jour" items and videos dated within the
+ * last `days` days. { ISO: [{ id, k: 'a'|'f'|'v', d: 'YYYY-MM-DD', t: {fr,en,ar,tr}, h: 'relative link' }] }, newest first.
+ */
+export function recentByCountry({ articles = [], flashDays = [], episodes = [], days = 7, today = new Date() }) {
+  const from = new Date(today.getTime() - days * 864e5).toISOString().slice(0, 10);
+  const tri = (o, k) => ({ fr: o[k] || '', en: o.en?.[k] || o[k] || '', ar: o.ar?.[k] || o[k] || '', tr: o.tr?.[k] || o.en?.[k] || o[k] || '' });
+  const items = [];
+  for (const a of articles) if (String(a.date).slice(0, 10) >= from)
+    items.push({ id: 'a:' + a.slug, k: 'a', d: String(a.date).slice(0, 10), t: tri(a, 'title'), h: `articles/${a.slug}.html`,
+      text: l => [pick(a, l, 'title'), pick(a, l, 'summary'), String(pick(a, l, 'body')).replace(/```[\s\S]*?```/g, ' ')] });
+  for (const day of flashDays) if (String(day.date) >= from) for (const it of day.items || [])
+    items.push({ id: `f:${day.date}-${it.id}`, k: 'f', d: String(day.date), t: tri(it, 'title'), h: `flash.html#f-${day.date}-${it.id}`,
+      text: l => [pick(it, l, 'title'), pick(it, l, 'summary')] });
+  for (const e of episodes) if (String(e.date).slice(0, 10) >= from)
+    items.push({ id: 'v:' + e.slug, k: 'v', d: String(e.date).slice(0, 10), t: tri(e, 'title'), h: `episodes.html#ep-${e.slug}`,
+      text: l => [pick(e, l, 'title'), pick(e, l, 'description')] });
+  const out = {};
+  for (const it of items.sort((a, b) => b.d.localeCompare(a.d))) {
+    const { text, ...rest } = it;
+    for (const iso of countriesIn(LANGS.flatMap(text), LANGS.filter(l => l !== 'tr').flatMap(text))) (out[iso] ||= []).push(rest);
+  }
+  return out;
 }
