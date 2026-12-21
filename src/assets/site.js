@@ -271,7 +271,7 @@
 
 /* v17 — interactive Africa map (home and country page): hover or tap a country, see its name and the POV Tech
    stories about it. v18: flags, a link to the country page, red badges (iOS style) counting what is new about each
-   country in the last 7 days (stories, Tech du jour, videos), notification cards over the map. A badge goes once
+   country in the last 7 days (stories, Tech du jour, videos). A badge goes once
    the reader has opened the country or the item (remembered in this browser only). */
 var POVMAP=(function(){
   var me=document.querySelector('script[src*="assets/site.js"]'),BASE=me?me.getAttribute('src').replace(/assets\/site\.js(\?.*)?$/,''):'';
@@ -352,32 +352,15 @@ var POVMAP=(function(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pinned){var p=pinned;unpin();p.focus()}});
   addEventListener('scroll',function(){if(innerWidth>680&&!tip.hidden){if(pinned)unpin();else hide()}},{passive:true});
 
-  // notification cards over the map (iOS style): the newest unseen items, one after the other
-  var note=document.createElement('a');note.className='map-note';note.hidden=true;art.appendChild(note);
-  var queue=[],qi=0,timer=null,closed=false;
-  try{closed=sessionStorage.getItem('povtech-notes-off')==='1'}catch(e){}
-  function buildQueue(){var all=[],ids={};Object.keys(data.nw).forEach(function(iso){POVMAP.unseen(iso).forEach(function(x){if(ids[x.id])return;ids[x.id]=1;all.push({iso:iso,x:x})})});
-    all.sort(function(a,b){return b.x.d.localeCompare(a.x.d)});queue=all.slice(0,6)}
-  function ago(d){var days=Math.round((Date.now()-new Date(d+'T12:00:00').getTime())/864e5);
-    var l=L();if(days<=0)return {fr:'aujourd’hui',en:'today',ar:'اليوم',tr:'bugün'}[l];if(days===1)return {fr:'hier',en:'yesterday',ar:'أمس',tr:'dün'}[l];
-    return {fr:'il y a '+days+' j',en:days+'d ago',ar:'منذ '+days+' أيام',tr:days+' gün önce'}[l]}
-  function showNote(){if(closed||!queue.length){note.hidden=true;return}var q=queue[qi%queue.length],l=L(),t=TX[l];
-    note.href=BASE+q.x.h;note.dataset.id=q.x.id;
-    note.innerHTML='<span class="mn-head"><img class="mn-app" src="'+BASE+'assets/favicon.svg" width="16" height="16" alt="">POV Tech<span class="mn-time">'+ago(q.x.d)+'</span></span>'
-      +'<span class="mn-title">'+flag(q.iso,'mn-flag')+esc(name(q.iso))+' · '+t.k[q.x.k]+'</span><span class="mn-body">'+esc(q.x.t[l]||q.x.t.fr)+'</span>'
-      +'<button type="button" class="mn-close" aria-label="'+t.close+'">×</button>';
-    note.dir=html.dir||'ltr';note.hidden=false;note.classList.remove('is-in');void note.offsetWidth;note.classList.add('is-in')}
-  function cycle(){clearInterval(timer);buildQueue();qi=0;showNote();if(queue.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){qi++;showNote()},6000)}
-  note.addEventListener('click',function(e){if(e.target.closest('.mn-close')){e.preventDefault();closed=true;note.hidden=true;clearInterval(timer);try{sessionStorage.setItem('povtech-notes-off','1')}catch(x){}return}
-    POVMAP.markSeen([note.dataset.id])});
-  note.addEventListener('pointerenter',function(){clearInterval(timer)});
-  note.addEventListener('pointerleave',function(){if(queue.length>1&&!closed)timer=setInterval(function(){qi++;showNote()},6000)});
-
+  // the country list of pays.html opens a country on the map: <button data-open-iso="ML">
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-open-iso]');if(!b)return;var p=countries.filter(function(q){return q.dataset.iso===b.dataset.openIso})[0];if(!p)return;
+    e.preventDefault();e.stopPropagation();svg.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+    setTimeout(function(){pinned=p;show(p,null,true)},450)});
   POVMAP.on(function(){if(data){mark()}});
   ['pointerenter','touchstart','focusin'].forEach(function(t){svg.addEventListener(t,load,{once:true,passive:true})});
-  var started=false;function start(){if(started)return;started=true;load().then(function(){mark();setTimeout(cycle,900)})}
+  var started=false;function start(){if(started)return;started=true;load().then(function(){mark()})}
   if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){start();o.disconnect()}}).observe(svg);else start();
-  new MutationObserver(function(){setHint();if(data){mark();if(!note.hidden)showNote()}if(!tip.hidden){var p=pinned||svg.querySelector('.is-on');if(p){render(p,!!pinned);place(p,null)}}}).observe(html,{attributes:true,attributeFilter:['lang']});
+  new MutationObserver(function(){setHint();if(data)mark();if(!tip.hidden){var p=pinned||svg.querySelector('.is-on');if(p){render(p,!!pinned);place(p,null)}}}).observe(html,{attributes:true,attributeFilter:['lang']});
 })();
 
 /* v14 — Povi, the assistant (loaded after the page, from the same folder as this file) */

@@ -674,7 +674,19 @@ for (const [iso, list] of Object.entries(byCountry)) {
     title: suffix(t3(`Tech — ${n.fr}`, `Tech — ${n.en}`, `التكنولوجيا — ${n.ar}`, `Teknoloji — ${n.tr}`)), list, flag: flagImg(iso, 'hero-flag') });
 }
 if (Object.keys(byCountry).length) {
-  const cards = Object.entries(byCountry).map(([iso, list]) => `<a class="country-card" href="${countryFile(iso)}" data-iso="${iso}">${flagImg(iso, 'card-flag')}${T('strong', countryName(iso))}${T('span', countN(list.length))}<span class="ios-badge" data-badge-iso="${iso}" hidden></span></a>`).join('\n        ');
+  // every African country, in a list the reader can search: a country with its own page opens it,
+  // the others open on the map (what POV Tech has said about them, or nothing yet)
+  const allCov = coverage(published);
+  const isoList = Object.keys(COUNTRIES).filter(iso => iso !== 'EH').sort((x, y) => COUNTRIES[x][0].localeCompare(COUNTRIES[y][0], 'fr'));
+  const rows = isoList.map(iso => {
+    const n = (allCov[iso] || []).length, nm = countryName(iso), page = byCountry[iso];
+    const names = [nm.fr, nm.en, nm.ar, nm.tr, iso].join(' ').toLowerCase();
+    const inner = `${flagImg(iso, 'cl-flag')}${T('span', nm, 'class="cl-name"')}${T('span', n ? countN(n) : t3('Pas encore d’article', 'No story yet', 'لا مقالات بعد', 'Henüz haber yok'), `class="cl-count${n ? '' : ' is-zero'}"`)}<span class="ios-badge" data-badge-iso="${iso}" hidden></span><span class="cl-go" aria-hidden="true">${page ? '→' : '◎'}</span>`;
+    return page
+      ? `<li data-names="${esc(names)}" data-sort-fr="${esc(nm.fr)}" data-sort-en="${esc(nm.en)}" data-sort-ar="${esc(nm.ar)}" data-sort-tr="${esc(nm.tr)}"><a class="cl-row has-page" href="${countryFile(iso)}">${inner}</a></li>`
+      : `<li data-names="${esc(names)}" data-sort-fr="${esc(nm.fr)}" data-sort-en="${esc(nm.en)}" data-sort-ar="${esc(nm.ar)}" data-sort-tr="${esc(nm.tr)}"><button type="button" class="cl-row" data-open-iso="${iso}">${inner}</button></li>`;
+  }).join('\n          ');
+  const cards = '';
   const body = pageHero(t3('POV Tech / Pays', 'POV Tech / Countries', 'POV Tech / البلدان', 'POV Tech / Ülkeler'),
     t3('La tech africaine, pays par pays.', 'African tech, country by country.', 'التكنولوجيا الإفريقية، بلدًا بلدًا.', 'Ülke ülke Afrika teknolojisi.'),
     t3(`Les pays dont POV Tech parle dans au moins ${COUNTRY_MIN} articles.`, `Countries POV Tech covers in at least ${COUNTRY_MIN} stories.`, `البلدان التي تناولتها POV Tech في ${COUNTRY_MIN} مقالات على الأقل.`, `POV Tech’in en az ${COUNTRY_MIN} haberde ele aldığı ülkeler.`),
@@ -686,12 +698,41 @@ if (Object.keys(byCountry).length) {
         ${T('p', t3('Touchez un pays pour voir ce que POV Tech en a dit. Les pastilles rouges comptent les nouveautés des 7 derniers jours : articles, brèves « Tech du jour » et vidéos.', 'Tap a country to see what POV Tech has said about it. Red badges count what is new in the last 7 days: stories, “Tech today” briefs and videos.', 'المس أيّ بلد لترى ما نشرته POV Tech عنه. تحصي الشارات الحمراء الجديد خلال الأيام السبعة الأخيرة: مقالات وأخبار “تكنولوجيا اليوم” وفيديوهات.', 'Bir ülkeye dokunun, POV Tech’in o ülke hakkında ne yazdığını görün. Kırmızı rozetler son 7 gündeki yenilikleri sayar: haberler, “Günün teknolojisi” notları ve videolar.'))}
       </div>
     </div></section>
-    <section class="section news-section"><div class="wrap">
-      <div class="country-grid">
-        ${cards}
+    <section class="section news-section" id="liste"><div class="wrap country-list-wrap">
+      <div class="country-list-head">
+        ${T('h2', t3('Tous les pays d’Afrique', 'Every African country', 'كل بلدان إفريقيا', 'Tüm Afrika ülkeleri'))}
+        ${T('p', t3('Cherchez un pays. Ceux qui ont leur page s’ouvrent directement (→) ; les autres s’ouvrent sur la carte (◎).', 'Search for a country. Those with their own page open it (→); the others open on the map (◎).', 'ابحث عن بلد. البلدان التي لها صفحة تُفتح مباشرة (←)، والبقية تُفتح على الخريطة (◎).', 'Bir ülke arayın. Kendi sayfası olanlar doğrudan açılır (→); diğerleri haritada açılır (◎).'), 'class="country-list-note"')}
+        <label class="cl-search"><span class="sr-only" data-fr="Rechercher un pays" data-en="Search for a country" data-ar="ابحث عن بلد" data-tr="Ülke ara">Rechercher un pays</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="country-q" autocomplete="off" placeholder="Rechercher un pays…" data-fr-placeholder="Rechercher un pays…" data-en-placeholder="Search for a country…" data-ar-placeholder="ابحث عن بلد…" data-tr-placeholder="Ülke ara…"></label>
+        <div class="cl-filters" role="group">
+          <button type="button" class="chip active" data-cl-filter="all" aria-pressed="true">${T('span', t3('Tous', 'All', 'الكل', 'Tümü'))} <span class="chip-n" dir="ltr">${isoList.length}</span></button>
+          <button type="button" class="chip" data-cl-filter="cov" aria-pressed="false">${T('span', t3('Avec des articles', 'With stories', 'لها مقالات', 'Haberi olanlar'))} <span class="chip-n" dir="ltr">${isoList.filter(i => allCov[i]).length}</span></button>
+          <button type="button" class="chip" data-cl-filter="new" aria-pressed="false">${T('span', t3('Nouveau cette semaine', 'New this week', 'جديد هذا الأسبوع', 'Bu hafta yeni'))}</button>
+        </div>
       </div>
+      <ul class="country-list" id="country-list">
+          ${rows}
+      </ul>
+      ${T('p', t3('Aucun pays ne correspond.', 'No country matches.', 'لا يوجد بلد مطابق.', 'Eşleşen ülke yok.'), 'class="empty" id="country-none" hidden')}
     </div></section>`;
-  write('pays.html', layout({ file: 'pays.html', title: t3('Pays — POV Tech', 'Countries — POV Tech', 'البلدان — POV Tech', 'Ülkeler — POV Tech'),
+  const listJS = `
+  <script>
+  {const q=document.getElementById('country-q'),ul=document.getElementById('country-list'),none=document.getElementById('country-none');
+   const rows=[...ul.children],chips=[...document.querySelectorAll('[data-cl-filter]')];let mode='all';
+   const fold=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[إأآ]/g,'ا').toLowerCase();
+   rows.forEach(r=>r._n=fold(r.dataset.names));
+   const apply=()=>{const v=fold(q.value.trim());let k=0;rows.forEach(r=>{const b=r.querySelector('.ios-badge');
+     const ok=(!v||r._n.includes(v))&&(mode==='all'||(mode==='cov'&&!r.querySelector('.cl-count.is-zero'))||(mode==='new'&&b&&!b.hidden));r.hidden=!ok;if(ok)k++});none.hidden=k>0};
+   const sort=()=>{const l=document.documentElement.lang||'fr';rows.slice().sort((a,b)=>(a.dataset['sort'+l[0].toUpperCase()+l.slice(1)]||'').localeCompare(b.dataset['sort'+l[0].toUpperCase()+l.slice(1)]||'',l)).forEach(r=>ul.appendChild(r))};
+   q.addEventListener('input',apply);
+   chips.forEach(c=>c.addEventListener('click',()=>{mode=c.dataset.clFilter;chips.forEach(x=>{x.classList.toggle('active',x===c);x.setAttribute('aria-pressed',String(x===c))});apply()}));
+   q.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=rows.find(r=>!r.hidden);if(r){e.preventDefault();r.firstElementChild.click()}}});
+   const ph=()=>{const l=document.documentElement.lang||'fr';q.placeholder=q.getAttribute('data-'+l+'-placeholder')||q.placeholder};
+   sort();ph();new MutationObserver(()=>{sort();ph()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+   new MutationObserver(ms=>{if(ms.some(m=>m.target.classList&&m.target.classList.contains('ios-badge')))apply()}).observe(ul,{subtree:true,attributes:true,attributeFilter:['hidden']})}
+  </script>`;
+  write('pays.html', layout({ file: 'pays.html', script: listJS, title: t3('Pays — POV Tech', 'Countries — POV Tech', 'البلدان — POV Tech', 'Ülkeler — POV Tech'),
     desc: t3('La tech en Tunisie et en Afrique, pays par pays : les articles de POV Tech classés par pays.', 'Tech in Tunisia and Africa, country by country: POV Tech stories sorted by country.', 'التكنولوجيا في تونس وإفريقيا، بلدًا بلدًا: مقالات POV Tech مصنّفة حسب البلد.', 'Ülke ülke Tunus ve Afrika’da teknoloji: ülkelere göre POV Tech haberleri.'), body }));
 }
 

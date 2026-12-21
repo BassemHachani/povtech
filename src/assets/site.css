@@ -946,15 +946,26 @@ a.chip .flag{margin-inline-end:7px}
 .map-tip ul.mt-new{margin-top:6px}
 .map-tip ul.mt-new li a{border-inline-start-color:#ff3b30}
 .mt-k{display:block;font-size:10px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
-.map-note{position:absolute;z-index:5;top:-6px;right:0;width:min(290px,92%);display:block;padding:10px 12px 11px;padding-inline-end:34px;border-radius:18px;background:rgba(245,247,251,.86);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);color:#111;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.35);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"IBM Plex Sans Arabic",sans-serif;opacity:0}
-.map-note.is-in{animation:note-in .55s cubic-bezier(.2,1.2,.3,1) forwards}
-@keyframes note-in{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
-.mn-head{display:flex;align-items:center;gap:6px;font-size:11px;color:#6b6b70;text-transform:uppercase;letter-spacing:.02em}
-.mn-app{width:16px;height:16px;border-radius:4px;background:var(--night)}
-.mn-time{margin-inline-start:auto;text-transform:none}
-.mn-title{display:block;margin-top:5px;font-size:13.5px;font-weight:700}
-.mn-flag{width:16px;height:12px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px;object-fit:cover}
-.mn-body{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.35;color:#222;margin-top:2px}
-.mn-close{position:absolute;top:7px;inset-inline-end:7px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(0,0,0,.08);color:#333;font-size:15px;line-height:1;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.map-note.is-in{animation:none;opacity:1}.map-badge{animation:none}}
-@media(max-width:680px){.map-note{top:-14px;right:2%;width:min(280px,96%)}.map-link{bottom:-30px}}
+@media(prefers-reduced-motion:reduce){.map-badge{animation:none}}
+@media(max-width:680px){.map-link{bottom:-30px}}
+/* pays.html: list of every African country, searchable */
+.country-list-wrap{max-width:860px}
+.country-list-head h2{margin:0 0 8px}
+.country-list-note{color:var(--muted);margin:0 0 18px}
+.cl-search{display:flex;align-items:center;gap:10px;padding:0 16px;height:52px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--muted)}
+.cl-search:focus-within{border-color:var(--night);box-shadow:0 0 0 3px rgba(85,227,235,.25)}
+.cl-search input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink);min-width:0}
+.cl-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.country-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.country-list li+li{border-top:1px solid var(--line)}
+.cl-row{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 16px;border:0;background:none;font:inherit;color:var(--ink);text-align:start;text-decoration:none;cursor:pointer}
+.cl-row:hover,.cl-row:focus-visible{background:#eef4f8}
+.cl-flag{width:30px;height:22.5px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08);object-fit:cover;flex:none}
+.cl-name{font-weight:750;font-size:15.5px}
+.cl-count{margin-inline-start:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.cl-count.is-zero{opacity:.65}
+.cl-row .ios-badge{margin-inline-start:4px;box-shadow:none}
+.cl-go{width:20px;text-align:center;color:var(--teal-ink);font-weight:800}
+html[dir="rtl"] .cl-row.has-page .cl-go{transform:scaleX(-1)}
+.cl-row:not(.has-page) .cl-go{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
