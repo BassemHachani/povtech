@@ -32,3 +32,5 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-18 | tunisie-algerie-500-mw-electricite-ete-2027 | Facebook | AR | 08:15 |
 | 2026-12-18 | pme-tunisiennes-potentiel-solaire-1818-gwh-674-millions-dinars | Facebook | FR | 21:32 |
 | 2026-12-18 | pme-tunisiennes-potentiel-solaire-1818-gwh-674-millions-dinars | Facebook | AR | 21:37 |
+| 2026-12-21 | tunisie-redevance-gaz-algerien-moins-17-pourcent-deficit-energie | Facebook | FR | 09:31 |
+| 2026-12-21 | tunisie-redevance-gaz-algerien-moins-17-pourcent-deficit-energie | Facebook | AR | 09:36 |
