@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '75 Md$': ['$75bn', '75 مليار $', '75 milyar $'], 'sur dix ans pour les lignes': ['over ten years for power lines', 'لخطوط النقل خلال عشر سنوات', 'on yılda hatlar için'],
+  '2,5 Md$': ['$2.5bn', '2.5 مليار $', '2,5 milyar $'], 'investis par an': ['invested a year', 'استثمار سنوي', 'yıllık yatırım'],
+  '220 km': ['220 km', '220 كم', '220 km'], 'de lignes par million d’habitants': ['of lines per million people', 'من الخطوط لكل مليون ساكن', 'milyon kişi başına hat'],
+  'Afrique · AIE · décembre 2026': ['Africa · IEA · December 2026', 'إفريقيا · الوكالة الدولية للطاقة · ديسمبر 2026', 'Afrika · IEA · Aralık 2026'],
   '−17 %': ['−17%', '−17%', '−%17'], 'redevance sur le gaz algérien': ['Algerian gas transit fee', 'إتاوة عبور الغاز الجزائري', 'Cezayir gazı transit bedeli'],
   '−7 %': ['−7%', '−7%', '−%7'], 'de ressources nationales en gaz': ['in national gas resources', 'من الموارد الوطنية للغاز', 'ulusal gaz kaynaklarında'],
   '12 978 MDT': ['TND 12,978M', '12,978 مليون دينار', '12.978 milyon TND'], 'de déficit énergétique': ['energy trade deficit', 'عجز تجاري طاقي', 'enerji ticaret açığı'],
@@ -157,6 +161,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'afrique-reseaux-electriques-75-milliards-aie': { t: 'diag',
+    photo: 'f:wide-angle-shot-many-electric-posts-dry-landscape-cloudy-sky_181624-12178',
+    stats: [['75 Md$', 'sur dix ans pour les lignes'], ['2,5 Md$', 'investis par an'], ['220 km', 'de lignes par million d’habitants']], source: 'Afrique · AIE · décembre 2026' },
   'tunisie-redevance-gaz-algerien-moins-17-pourcent-deficit-energie': { t: 'diag',
     photo: 'f:yellow-gas-pipe-with-valve_169016-4330',
     stats: [['−17 %', 'redevance sur le gaz algérien'], ['−7 %', 'de ressources nationales en gaz'], ['12 978 MDT', 'de déficit énergétique']], source: 'Tunisie · fin octobre 2026 · ONEM' },
