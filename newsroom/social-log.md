@@ -34,3 +34,5 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-18 | pme-tunisiennes-potentiel-solaire-1818-gwh-674-millions-dinars | Facebook | AR | 21:37 |
 | 2026-12-21 | tunisie-redevance-gaz-algerien-moins-17-pourcent-deficit-energie | Facebook | FR | 09:31 |
 | 2026-12-21 | tunisie-redevance-gaz-algerien-moins-17-pourcent-deficit-energie | Facebook | AR | 09:36 |
+| 2026-12-22 | afrique-reseaux-electriques-75-milliards-aie | Facebook | FR | 13:31 |
+| 2026-12-22 | afrique-reseaux-electriques-75-milliards-aie | Facebook | AR | 13:36 |
