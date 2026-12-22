@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-22",
+  "status": "published",
+  "items": [
+    {
+      "id": "ghana-essai-5g-un-mois",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Ghana : un essai 5G d’un mois sur tous les réseaux mobiles avant le lancement commercial",
+      "summary": "Le ministre ghanéen des Communications, Samuel Nartey George, a demandé le 19 décembre au régulateur de lancer un essai 5G d’un mois sur l’ensemble des réseaux mobiles. Le lancement commercial est prévu en 2027, avec l’objectif de couvrir 70 % de la population d’ici mars 2027. La fin de l’exclusivité de Next Gen Infraco, en juillet, et la nouvelle attribution de fréquences ont rapporté environ 240 millions de dollars à l’État, selon le ministre.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/2112-144618-ghana-apres-deux-ans-d-attente-la-5g-grand-public-se-precise",
+      "en": {
+        "title": "Ghana: a one-month 5G trial on all mobile networks before commercial launch",
+        "summary": "Ghana’s Communications minister, Samuel Nartey George, asked the regulator on 19 December to run a one-month 5G trial on all mobile networks. Commercial launch is planned for 2027, with a goal of covering 70% of the population by March 2027. The end of Next Gen Infraco’s exclusivity in July and the new frequency allocation brought the state about $240 million, according to the minister."
+      },
+      "ar": {
+        "title": "غانا: تجربة للجيل الخامس لمدة شهر على كل شبكات الهاتف قبل الإطلاق التجاري",
+        "summary": "طلب وزير الاتصالات الغاني صامويل نارتي جورج يوم 19 ديسمبر من الهيئة التعديلية إطلاق تجربة للجيل الخامس لمدة شهر على جميع شبكات الهاتف المحمول. ومن المنتظر أن يكون الإطلاق التجاري في 2027، بهدف تغطية 70% من السكان بحلول مارس 2027. وبحسب الوزير، درّ إنهاء احتكار شركة Next Gen Infraco في جويلية وإعادة توزيع الترددات نحو 240 مليون دولار على الدولة."
+      },
+      "tr": {
+        "title": "Gana: Ticari lansman öncesinde tüm mobil şebekelerde bir aylık 5G denemesi",
+        "summary": "Gana İletişim Bakanı Samuel Nartey George, 19 Aralık’ta düzenleyici kurumdan tüm mobil şebekelerde bir aylık 5G denemesi başlatmasını istedi. Ticari lansman 2027 için planlanıyor ve hedef, Mart 2027’ye kadar nüfusun yüzde 70’ini kapsamak. Bakana göre Next Gen Infraco’nun temmuzda sona eren tekel hakkı ve yeni frekans tahsisi devlete yaklaşık 240 milyon dolar kazandırdı."
+      }
+    },
+    {
+      "id": "centrafrique-bande-passante-prix-divise",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Centrafrique : le régulateur divise par deux le prix plafond de la bande passante internationale",
+      "summary": "L’ARCEP centrafricaine a réduit de moitié le prix plafond de la bande passante Internet internationale pour les grandes capacités, ramené à 20 000 francs CFA (environ 33 dollars) par mégabit par seconde et par mois. Selon le régulateur, les prix de détail des appels et des forfaits ont baissé de 30 à 50 % depuis fin novembre. En 2024, moins d’un habitant sur sept utilisait Internet dans le pays.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/2112-144622-centrafrique-une-baisse-des-tarifs-de-gros-pour-rendre-internet-plus-abordable",
+      "en": {
+        "title": "Central African Republic: regulator halves the price cap on international bandwidth",
+        "summary": "The Central African Republic’s regulator, ARCEP, has halved the price cap on international Internet bandwidth for large capacities, to 20,000 CFA francs (about $33) per megabit per second per month. According to the regulator, retail prices for calls and bundles have fallen 30 to 50% since late November. In 2024, fewer than one in seven people in the country used the Internet."
+      },
+      "ar": {
+        "title": "إفريقيا الوسطى: الهيئة التعديلية تخفّض سقف سعر السعة الدولية للإنترنت إلى النصف",
+        "summary": "خفّضت الهيئة التعديلية للاتصالات في جمهورية إفريقيا الوسطى (ARCEP) سقف سعر السعة الدولية للإنترنت بالنسبة إلى السعات الكبيرة إلى النصف، ليبلغ 20,000 فرنك إفريقي (نحو 33 دولارًا) للميغابت في الثانية شهريًا. وبحسب الهيئة، تراجعت أسعار المكالمات والباقات للعموم بنسبة تتراوح بين 30% و50% منذ أواخر نوفمبر. وفي 2024، كان أقل من ساكن واحد من كل سبعة يستخدم الإنترنت في البلاد."
+      },
+      "tr": {
+        "title": "Orta Afrika Cumhuriyeti: Düzenleyici, uluslararası bant genişliği tavan fiyatını yarıya indirdi",
+        "summary": "Orta Afrika Cumhuriyeti’nin düzenleyici kurumu ARCEP, büyük kapasiteler için uluslararası internet bant genişliğinin tavan fiyatını yarıya indirerek saniyede megabit başına aylık 20.000 CFA frangına (yaklaşık 33 dolar) düşürdü. Kuruma göre aramaların ve paketlerin perakende fiyatları kasım sonundan bu yana yüzde 30 ile 50 arasında geriledi. 2024’te ülkede her yedi kişiden birinden azı internet kullanıyordu."
+      }
+    },
+    {
+      "id": "seychelles-internet-95-pourcent-2031",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Les Seychelles visent plus de 95 % d’internautes d’ici 2031",
+      "summary": "Le gouvernement seychellois veut porter la part de la population qui utilise Internet au-delà de 95 % d’ici 2031, contre 88 % en 2024, dans le cadre de sa stratégie numérique et IA 2026-2031. Sur les 50 millions de dollars nécessaires à la stratégie, 15 millions iraient aux infrastructures et à la connectivité. Le plan prévoit notamment une liaison en fibre entre Mahé, Praslin et La Digue d’ici 2028.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/2112-144621-internet-les-seychelles-visent-un-taux-de-penetration-superieur-a-95-d-ici-2031",
+      "en": {
+        "title": "Seychelles aims for more than 95% Internet use by 2031",
+        "summary": "The Seychelles government wants to raise the share of the population using the Internet above 95% by 2031, from 88% in 2024, under its Digital and AI Strategy 2026-2031. Of the $50 million the strategy needs, $15 million would go to infrastructure and connectivity. The plan includes a fibre link between Mahé, Praslin and La Digue by 2028."
+      },
+      "ar": {
+        "title": "سيشل تطمح إلى تجاوز 95% من مستخدمي الإنترنت بحلول 2031",
+        "summary": "تسعى حكومة سيشل إلى رفع نسبة السكان الذين يستخدمون الإنترنت إلى أكثر من 95% بحلول 2031، مقابل 88% في 2024، في إطار استراتيجيتها للرقمنة والذكاء الاصطناعي 2026-2031. ومن أصل 50 مليون دولار تحتاجها الاستراتيجية، يُخصَّص 15 مليونًا للبنية التحتية والربط. وتشمل الخطة ربط جزر ماهي وبراسلين ولا ديغ بالألياف البصرية بحلول 2028."
+      },
+      "tr": {
+        "title": "Seyşeller, 2031’e kadar internet kullanımını yüzde 95’in üzerine çıkarmayı hedefliyor",
+        "summary": "Seyşeller hükümeti, 2026-2031 Dijital ve Yapay Zekâ Stratejisi kapsamında internet kullanan nüfusun oranını 2024’teki yüzde 88’den 2031’e kadar yüzde 95’in üzerine çıkarmak istiyor. Stratejinin ihtiyaç duyduğu 50 milyon doların 15 milyonu altyapı ve bağlantıya ayrılacak. Plan, 2028’e kadar Mahé, Praslin ve La Digue arasında bir fiber bağlantıyı da içeriyor."
+      }
+    },
+    {
+      "id": "mena-startups-104-millions-semaine",
+      "region": "mena",
+      "vertical": "fintech",
+      "title": "Startups arabes : plus de 104 millions de dollars levés en une semaine, l’Arabie saoudite en tête",
+      "summary": "Les startups de la région arabe ont levé plus de 104,26 millions de dollars entre le 12 et le 19 décembre, selon le rapport hebdomadaire d’entARABI. La plateforme saoudienne de logement de travailleurs Manzil a levé à elle seule 61,4 millions de dollars, et la fintech égyptienne Axis 34,5 millions. L’Arabie saoudite concentre 59,81 % du volume, devant l’Égypte.",
+      "source_name": "entARABI",
+      "source_url": "https://entarabi.com/en/2026/12/startup-investments-reach-104-26-million-in-third-week-of-december-2026/",
+      "en": {
+        "title": "Arab startups raise more than $104 million in one week, led by Saudi Arabia",
+        "summary": "Startups in the Arab region raised more than $104.26 million between 12 and 19 December, according to entARABI’s weekly report. Saudi worker-housing platform Manzil alone raised $61.4 million, and Egyptian fintech Axis $34.5 million. Saudi Arabia took 59.81% of the total, ahead of Egypt."
+      },
+      "ar": {
+        "title": "الشركات الناشئة العربية تجمع أكثر من 104 ملايين دولار في أسبوع والسعودية في الصدارة",
+        "summary": "جمعت الشركات الناشئة في المنطقة العربية أكثر من 104.26 مليون دولار بين 12 و19 ديسمبر، بحسب التقرير الأسبوعي لمنصة entARABI. واستأثرت منصة “منزل” السعودية لسكن العمال وحدها بـ61.4 مليون دولار، فيما جمعت شركة التكنولوجيا المالية المصرية Axis نحو 34.5 مليون دولار. وحازت السعودية 59.81% من إجمالي الاستثمارات، متقدّمة على مصر."
+      },
+      "tr": {
+        "title": "Arap girişimleri bir haftada 104 milyon doların üzerinde yatırım aldı, Suudi Arabistan önde",
+        "summary": "entARABI’nin haftalık raporuna göre Arap bölgesindeki girişimler 12-19 Aralık arasında 104,26 milyon doların üzerinde yatırım topladı. Suudi işçi konaklama platformu Manzil tek başına 61,4 milyon dolar, Mısırlı fintek Axis ise 34,5 milyon dolar aldı. Toplam hacmin yüzde 59,81’i Suudi Arabistan’a giderken Mısır ikinci sırada yer aldı."
+      }
+    },
+    {
+      "id": "anthropic-claude-opus-sonnet-5-6",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Anthropic lance Claude Opus 5.6 et Sonnet 5.6, capables de créer des modèles 3D",
+      "summary": "Anthropic a mis à jour ses modèles Sonnet et Opus en version 5.6, environ trois mois après les versions 5.5 sorties en septembre, sans changer leurs prix. Une nouvelle fonction permet à Claude de générer des modèles 3D modifiables, partageables ou exportables vers un logiciel de CAO. L’entreprise a aussi renforcé les garde-fous dans la cybersécurité, la biologie, la recherche en cryptographie et le pré-entraînement des grands modèles de langage.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+      "en": {
+        "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6, able to create 3D models",
+        "summary": "Anthropic has updated its Sonnet and Opus models to version 5.6, about three months after the 5.5 versions released in September, with no change in price. A new feature lets Claude generate 3D models that can be edited, shared or exported to CAD software. The company has also strengthened safeguards in cybersecurity, biology, cryptography research and the pre-training of large language models."
+      },
+      "ar": {
+        "title": "Anthropic تطلق Claude Opus 5.6 وSonnet 5.6 القادرين على إنشاء نماذج ثلاثية الأبعاد",
+        "summary": "حدّثت Anthropic نموذجيها Sonnet وOpus إلى الإصدار 5.6، بعد نحو ثلاثة أشهر من صدور الإصدار 5.5 في سبتمبر، دون تغيير في الأسعار. وتتيح ميزة جديدة لـClaude إنشاء نماذج ثلاثية الأبعاد يمكن تعديلها أو مشاركتها أو تصديرها إلى برامج التصميم بمساعدة الحاسوب. كما عزّزت الشركة ضوابط الحماية في مجالات الأمن السيبراني والبيولوجيا وأبحاث التشفير والتدريب المسبق للنماذج اللغوية الكبيرة."
+      },
+      "tr": {
+        "title": "Anthropic, 3D model oluşturabilen Claude Opus 5.6 ve Sonnet 5.6’yı kullanıma sundu",
+        "summary": "Anthropic, eylülde çıkan 5.5 sürümlerinden yaklaşık üç ay sonra Sonnet ve Opus modellerini fiyatlarını değiştirmeden 5.6 sürümüne güncelledi. Yeni bir özellik, Claude’un düzenlenebilen, paylaşılabilen ya da CAD yazılımına aktarılabilen 3D modeller üretmesini sağlıyor. Şirket ayrıca siber güvenlik, biyoloji, kriptografi araştırmaları ve büyük dil modellerinin ön eğitimi alanlarındaki güvenlik önlemlerini güçlendirdi."
+      }
+    },
+    {
+      "id": "nadella-laboratoires-ia-cybersecurite",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Satya Nadella reproche aux laboratoires d’IA de créer la crise de cybersécurité et d’en profiter",
+      "summary": "Dans un texte publié dimanche sur son blog personnel, le patron de Microsoft accuse les laboratoires d’IA de pointe d’avoir créé la crise de cybersécurité tout en en tirant profit. Il leur demande de consacrer plus d’efforts aux avancées défensives plutôt qu’à la recherche de failles. Il propose aussi un système de modèles de cyberdéfense vendu aux défenseurs au prix du calcul, et appelle les fournisseurs d’infrastructures, Microsoft compris, à coopérer pour bloquer les attaques lancées depuis leurs réseaux.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+      "en": {
+        "title": "Satya Nadella accuses AI labs of creating the cybersecurity crisis and profiting from it",
+        "summary": "In an essay posted on Sunday on his personal blog, Microsoft’s chief executive accused frontier AI labs of creating the cybersecurity crisis while profiting from it. He urged them to put more effort into defensive advances rather than hunting for exploits. He also proposed a system of cyber-defence models sold to defenders at the cost of compute, and called on infrastructure providers, Microsoft included, to work together to stop attacks launched from their networks."
+      },
+      "ar": {
+        "title": "ساتيا ناديلا يتّهم مختبرات الذكاء الاصطناعي بصنع أزمة الأمن السيبراني والتربّح منها",
+        "summary": "في نصّ نشره يوم الأحد على مدوّنته الشخصية، اتّهم الرئيس التنفيذي لمايكروسوفت مختبرات الذكاء الاصطناعي المتقدّمة بأنها تسبّبت في أزمة الأمن السيبراني وتجني الأرباح منها في الوقت نفسه. ودعاها إلى بذل جهد أكبر في تطوير وسائل الدفاع بدل البحث عن الثغرات. كما اقترح منظومة نماذج للدفاع السيبراني تُباع للمدافعين بسعر كلفة الحوسبة، ودعا مزوّدي البنية التحتية، ومنهم مايكروسوفت، إلى التعاون لصدّ الهجمات المنطلقة من شبكاتهم."
+      },
+      "tr": {
+        "title": "Satya Nadella, yapay zekâ laboratuvarlarını siber güvenlik krizini yaratıp ondan kazanç sağlamakla suçladı",
+        "summary": "Microsoft’un CEO’su, pazar günü kişisel blogunda yayımladığı yazıda, öncü yapay zekâ laboratuvarlarını siber güvenlik krizini yaratırken bundan kâr elde etmekle suçladı. Laboratuvarları açık aramak yerine savunma alanındaki gelişmelere daha fazla emek vermeye çağırdı. Ayrıca savunuculara hesaplama maliyetine satılacak bir siber savunma modelleri sistemi önerdi ve Microsoft dahil altyapı sağlayıcılarını kendi ağlarından başlatılan saldırıları durdurmak için iş birliğine davet etti."
+      }
+    },
+    {
+      "id": "chambre-americaine-puces-331-voix",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Puces d’IA : la Chambre américaine adopte à son tour les restrictions d’exportation, par 331 voix contre zéro",
+      "summary": "La Chambre des représentants des États-Unis a voté par 331 voix contre zéro un ensemble de lois visant à limiter l’accès de la Chine aux puces d’IA avancées et aux équipements de fabrication de semi-conducteurs. Le texte, adopté à l’unanimité par le Sénat le 20 décembre, part maintenant à la signature du président Donald Trump. Il rend obligatoires des mécanismes de sécurité dans les puces et alourdit les sanctions en cas de violation des contrôles à l’exportation.",
+      "source_name": "Dünya",
+      "source_url": "https://www.dunya.com/dunya/abdden-cine-yeni-teknoloji-hamlesi-cip-kisitlamalari-trumpin-onunde-haberi-851803",
+      "en": {
+        "title": "AI chips: the US House also passes export restrictions, by 331 votes to zero",
+        "summary": "The US House of Representatives voted 331 to zero for a package of bills to restrict China’s access to advanced AI chips and semiconductor manufacturing equipment. The package, passed unanimously by the Senate on 20 December, now goes to President Donald Trump for signature. It makes security mechanisms in chips mandatory and raises penalties for breaking export controls."
+      },
+      "ar": {
+        "title": "رقائق الذكاء الاصطناعي: مجلس النواب الأمريكي يقرّ بدوره قيود التصدير بـ331 صوتًا مقابل لا شيء",
+        "summary": "صوّت مجلس النواب الأمريكي بأغلبية 331 صوتًا مقابل لا شيء على حزمة قوانين تهدف إلى تقييد وصول الصين إلى رقائق الذكاء الاصطناعي المتقدّمة ومعدّات تصنيع أشباه الموصلات. وبعد أن أقرّها مجلس الشيوخ بالإجماع يوم 20 ديسمبر، تُحال الحزمة الآن إلى الرئيس دونالد ترامب للتوقيع. وتفرض الحزمة آليات أمان إلزامية داخل الرقائق وتشدّد العقوبات على مخالفة ضوابط التصدير."
+      },
+      "tr": {
+        "title": "Yapay zekâ çipleri: ABD Temsilciler Meclisi de ihracat kısıtlamalarını 331’e karşı sıfır oyla kabul etti",
+        "summary": "ABD Temsilciler Meclisi, Çin’in gelişmiş yapay zekâ çiplerine ve yarı iletken üretim ekipmanlarına erişimini kısıtlamayı amaçlayan yasa paketini 331’e karşı sıfır oyla kabul etti. 20 Aralık’ta Senato’da oy birliğiyle geçen paket, şimdi imza için Başkan Donald Trump’a gönderilecek. Paket, çiplerde güvenlik mekanizmalarını zorunlu kılıyor ve ihracat kontrollerini ihlal edenlere yönelik cezaları artırıyor."
+      }
+    }
+  ]
+}
