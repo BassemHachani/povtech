@@ -108,6 +108,17 @@ for (const f of files) {
     if (/^\d{4}-\d{2}-\d{2}$/.test(day) && headline && Date.now() - Date.parse(day + 'T00:00:00Z') <= NEWS_WINDOW) news.push({ loc: urlOf(l), lang: l, day, headline });
     made++;
   }
+  // the plain address opens in Arabic (site.js): write it in Arabic from the first byte, so the page does not
+  // jump when the language changes after loading. Every language stays in it for a visitor who chose another one.
+  let plain = fr.replace(/<html lang="fr" dir="ltr"/, '<html lang="ar" dir="rtl"');
+  const arTitle = attr(titleTag, 'ar'), arDesc = attr(descTag, 'ar');
+  if (arTitle != null) plain = metaContent(plain, /<meta property="og:title"[^>]*>/, arTitle);
+  if (arDesc != null) {
+    plain = plain.replace(/(<meta name="description" content=")[^"]*"/, (m, a) => `${a}${arDesc}"`);
+    plain = metaContent(plain, /<meta property="og:description"[^>]*>/, arDesc);
+  }
+  plain = metaContent(plain, /<meta property="og:locale"[^>]*>/, LOCALE.ar);
+  fs.writeFileSync(path.join(dir, f), prerender(plain, 'ar'));
 }
 
 // Google News sitemap (news-sitemap.xml, listed in robots.txt): written at every build, empty when nothing is recent

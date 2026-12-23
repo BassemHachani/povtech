@@ -65,6 +65,23 @@ function languageCopy(s, f, l) {
   return prerender(s, l);
 }
 
+/** The plain address of a page (/, /actualites.html…) written in Arabic, the site's main language, from the first byte.
+ *  site.js used to switch the French HTML to Arabic after loading, which made the whole page jump (layout shift).
+ *  The page keeps every language's text, so a visitor who chose another language still gets it from site.js. */
+function plainArabic(s) {
+  s = s.replace(/<html lang="[a-z]+" dir="(ltr|rtl)"/, '<html lang="ar" dir="rtl"');
+  s = setMeta(s, /<meta property="og:locale"[^>]*>/, LOCALE.ar);
+  const titleTag = s.match(/<title [^>]*>/)?.[0], descTag = s.match(/<meta name="description"[^>]*>/)?.[0];
+  const title = titleTag && (attrOf(titleTag, 'data-ar') ?? attrOf(titleTag, 'data-en'));
+  const desc = descTag && (attrOf(descTag, 'data-ar') ?? attrOf(descTag, 'data-en'));
+  if (title) s = setMeta(s, /<meta property="og:title"[^>]*>/, title);
+  if (desc) {
+    s = s.replace(/(<meta name="description" content=")[^"]*"/, (m, a) => `${a}${desc}"`);
+    s = setMeta(s, /<meta property="og:description"[^>]*>/, desc);
+  }
+  return prerender(s, 'ar');
+}
+
 /** A new page built on the frame (header, menu, footer) of an existing one */
 function framePage(frame, mainHtml, { title, desc, noindex = true, base = null }) {
   let s = frame.replace(/<main\b[^>]*>[\s\S]*<\/main>/, () => `<main id="main">\n${mainHtml}\n  </main>`);
@@ -93,6 +110,7 @@ for (const f of sections) {
   s = withFeed(withHreflang(s, f, plain), 'ar');
   write(f, s);
   for (const l of LANGS) { write(`${l}/${f}`, languageCopy(s, f, l)); copies++; }
+  write(f, plainArabic(s));
 }
 
 // ---------------------------------------------------------------- 2. search page

@@ -19,9 +19,22 @@ for (const f of FILES) {
   if (fs.existsSync(p)) ver[f] = crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0, 10);
 }
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (['admin', 'pagefind'].includes(e.name) ? [] : walk(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+// the fonts of the first screen start loading with the CSS instead of after it: the text is drawn once,
+// in its own font, instead of jumping when the font arrives (Arabic pages: IBM Plex Sans Arabic; others: Inter)
+const FONTS = {
+  ar: ['ibm-plex-sans-arabic-arabic-400-normal', 'ibm-plex-sans-arabic-arabic-700-normal'],
+  other: ['inter-latin-wght-normal'],
+};
+const hasFont = n => fs.existsSync(path.join(OUT, 'assets/fonts', n + '.woff2'));
 let pages = 0;
 for (const file of walk(OUT)) {
   let s = fs.readFileSync(file, 'utf8'), t = s;
+  if (!/<link rel="preload"[^>]*as="font"/.test(t)) {
+    const lang = t.match(/<html[^>]*\slang="([a-z]{2})"/)?.[1];
+    const fonts = (lang === 'ar' ? FONTS.ar : FONTS.other).filter(hasFont);
+    t = t.replace(/(\n\s*)<link rel="stylesheet" href="([^"]*?)assets\/site\.css[^"]*">/, (m, sp, pre) =>
+      m + fonts.map(n => `${sp}<link rel="preload" href="${pre}assets/fonts/${n}.woff2" as="font" type="font/woff2" crossorigin>`).join(''));
+  }
   for (const [f, v] of Object.entries(ver)) {
     const name = f.replace(/[.]/g, '\\.');
     t = t.replace(new RegExp(`((?:href|src)="[^"]*${name})(?:\\?v=[0-9a-f]+)?"`, 'g'), (m, a) => `${a}?v=${v}"`);
