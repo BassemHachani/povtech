@@ -40,6 +40,9 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '1 200 MW': ['1,200 MW', '1,200 ميغاواط', '1.200 MW'], 'manquants à la pointe': ['short at the peak', 'ناقصة في الذروة', 'zirvede eksik'],
+  '5 089 MW': ['5,089 MW', '5,089 ميغاواط', '5.089 MW'], 'pointe record 2026': ['record 2026 peak', 'ذروة قياسية في 2026', '2026 rekor zirvesi'],
+  'Tunisie · STEG · ONEM': ['Tunisia · STEG · ONEM', 'تونس · الستاغ · المرصد الوطني للطاقة', 'Tunus · STEG · ONEM'],
   '75 Md$': ['$75bn', '75 مليار $', '75 milyar $'], 'sur dix ans pour les lignes': ['over ten years for power lines', 'لخطوط النقل خلال عشر سنوات', 'on yılda hatlar için'],
   '2,5 Md$': ['$2.5bn', '2.5 مليار $', '2,5 milyar $'], 'investis par an': ['invested a year', 'استثمار سنوي', 'yıllık yatırım'],
   '220 km': ['220 km', '220 كم', '220 km'], 'de lignes par million d’habitants': ['of lines per million people', 'من الخطوط لكل مليون ساكن', 'milyon kişi başına hat'],
@@ -161,6 +164,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'steg-deficit-1200-mw-pointe-ete-2027-2028': { t: 'diag',
+    photo: 'f:apartment-building-with-many-windows-air-conditioners_181624-3696',
+    stats: [['1 200 MW', 'manquants à la pointe'], ['5 089 MW', 'pointe record 2026'], ['11 %', 'd’électricité importée']], source: 'Tunisie · STEG · ONEM' },
   'afrique-reseaux-electriques-75-milliards-aie': { t: 'diag',
     photo: 'f:wide-angle-shot-many-electric-posts-dry-landscape-cloudy-sky_181624-12178',
     stats: [['75 Md$', 'sur dix ans pour les lignes'], ['2,5 Md$', 'investis par an'], ['220 km', 'de lignes par million d’habitants']], source: 'Afrique · AIE · décembre 2026' },
