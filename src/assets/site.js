@@ -222,7 +222,10 @@
   var SITE=(document.querySelector('link[rel="canonical"]')||{}).href||location.href;
   var INVITE={fr:'Je lis POV Tech, la tech de Tunis vers l’Afrique, en 4 langues :',en:'I read POV Tech, tech news from Tunis to Africa, in 4 languages:',ar:'أتابع POV Tech، أخبار التكنولوجيا من تونس نحو إفريقيا بأربع لغات:',tr:'POV Tech’i okuyorum: Tunus’tan Afrika’ya teknoloji haberleri, 4 dilde:'};
   function home(){try{return new URL('./',SITE).href.replace(/articles\/$/,'')}catch(e){return SITE}}
-  function tag(u,src){try{var x=new URL(u);var l=html.lang||'fr';if(l!=='fr')x.searchParams.set('lang',l);x.searchParams.set('utm_source',src);x.searchParams.set('utm_medium','share');return x.href}catch(e){return u}}
+  // the address to share: the page's own address in the language shown (…-ar.html, /ar/…), which tells Facebook,
+  // WhatsApp and LinkedIn the title, summary and cover in that language; otherwise the plain address with ?lang=
+  function own(u){try{var p=JSON.parse(html.dataset.langPages||'null'),l=html.lang;if(p&&p[l])return new URL(p[l],location.href).href}catch(e){}return ''}
+  function tag(u,src,mine){try{var o=mine?own(u):'';var x=new URL(o||u);var l=html.lang||'fr';if(!o)x.searchParams.set('lang',l);x.searchParams.set('utm_source',src);x.searchParams.set('utm_medium','share');return x.href}catch(e){return u}}
   function title(){return (document.querySelector('.article-hero h1')||{}).textContent||document.title.replace(/\s*\|\s*POV Tech\s*$/,'')}
   function href(net,u,t){var e=encodeURIComponent;switch(net){
     case 'whatsapp':return 'https://wa.me/?text='+e(t+' — '+u);
@@ -232,7 +235,7 @@
     case 'telegram':return 'https://t.me/share/url?url='+e(u)+'&text='+e(t);}}
   function refresh(){
     document.querySelectorAll('.share[data-share-url]').forEach(function(box){
-      box.querySelectorAll('a[data-net]').forEach(function(a){a.href=href(a.dataset.net,tag(box.dataset.shareUrl,a.dataset.net),title())});
+      box.querySelectorAll('a[data-net]').forEach(function(a){a.href=href(a.dataset.net,tag(box.dataset.shareUrl,a.dataset.net,true),title())});
     });
     document.querySelectorAll('a[data-net="invite"]').forEach(function(a){a.href='https://wa.me/?text='+encodeURIComponent((INVITE[html.lang]||INVITE.fr)+' '+tag(home(),'whatsapp_invite'))});
   }
@@ -241,10 +244,10 @@
   document.querySelectorAll('.share').forEach(function(box){
     var done=box.querySelector('.share-done'),copy=box.querySelector('[data-net="copy"]'),nat=box.querySelector('[data-net="native"]');
     if(nat&&canNative)nat.hidden=false;
-    if(copy)copy.addEventListener('click',function(){var u=tag(box.dataset.shareUrl,'copy');
+    if(copy)copy.addEventListener('click',function(){var u=tag(box.dataset.shareUrl,'copy',true);
       var ok=function(){if(done){done.hidden=false;clearTimeout(done._t);done._t=setTimeout(function(){done.hidden=true},2200)}};
       if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('',u)});else prompt('',u)});
-    if(nat)nat.addEventListener('click',function(){navigator.share({title:title(),url:tag(box.dataset.shareUrl,'native')}).catch(function(){})});
+    if(nat)nat.addEventListener('click',function(){navigator.share({title:title(),url:tag(box.dataset.shareUrl,'native',true)}).catch(function(){})});
   });
 
   // the panel
