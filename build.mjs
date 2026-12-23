@@ -183,7 +183,8 @@ function footerHTML(base, onIndex) {
       <div class="footer-meta">${[
         site.email ? `<a href="mailto:${esc(site.email)}" dir="ltr">${esc(site.email)}</a>` : '',
         site.phone ? `<a href="tel:${esc(site.phone)}" dir="ltr">${esc(site.phone_display || site.phone)}</a>` : '', // empty phone = not shown
-        site.whatsapp ? `<a href="https://wa.me/${esc(site.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : '',
+        site.whatsapp ? `<a href="https://wa.me/${esc(site.whatsapp)}" target="_blank" rel="noopener noreferrer">${T('span', t3('WhatsApp Tunisie', 'WhatsApp Tunisia', 'واتساب تونس', 'WhatsApp Tunus'))}</a>` : '',
+        site.whatsapp_tr ? `<a href="https://wa.me/${esc(site.whatsapp_tr)}" target="_blank" rel="noopener noreferrer">${T('span', t3('WhatsApp Türkiye', 'WhatsApp Türkiye', 'واتساب تركيا', 'WhatsApp Türkiye'))}</a>` : '',
       ].filter(Boolean).join('<br>')}</div>
     </div>
     <div class="footer-legal">
