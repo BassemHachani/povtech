@@ -27,6 +27,7 @@ C'est la seule chose que les agents publient eux-mêmes : le fichier est écrit 
 - `summary` : **2 à 3 phrases**, ce qui s'est passé, le chiffre clé, pourquoi ça compte. Écrit avec ses propres mots, sans citation.
 - Les mêmes règles d'écriture s'appliquent : rien d'inventé, chaque chiffre vient de la source liée, la source est un média ou un document qui a publié l'information (ouvrir la page, ne pas se fier à un extrait de recherche), pas d'agrégateur quand l'original est trouvable, pas de rumeur ni d'annonce non confirmée.
 - Pas de doublon avec les nouvelles des 3 jours précédents (`content/flash/`).
+- Résultats de vote : en arabe, « بـ331 صوتًا دون أي صوت معارض » (jamais « مقابل لا شيء ») ; en turc, le plus petit nombre d'abord : « sıfıra karşı 331 oyla » (jamais « 331’e karşı sıfır »).
 - Commit séparé : `Tech du jour : <AAAA-MM-JJ>`.
 
 ### Facebook après publication (décision de Bassem, 8 décembre 2026)

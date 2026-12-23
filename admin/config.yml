@@ -418,7 +418,8 @@ collections:
           - {label: "E-mail", name: email, widget: string}
           - {label: "Téléphone (format international)", name: phone, widget: string, hint: "Ex. +21650699075"}
           - {label: "Téléphone (affiché)", name: phone_display, widget: string}
-          - {label: "Numéro WhatsApp (chiffres seulement)", name: whatsapp, widget: string, hint: "Ex. 21650699075"}
+          - {label: "Numéro WhatsApp Tunisie (chiffres seulement, sans 00 ni +)", name: whatsapp, widget: string, hint: "Ex. 21650699075. Utilisé aussi par le bouton WhatsApp flottant et le formulaire de contact."}
+          - {label: "Numéro WhatsApp Türkiye (chiffres seulement, sans 00 ni +)", name: whatsapp_tr, widget: string, required: false, hint: "Ex. 905825508279"}
           - {label: "Ligne du pied de page (français)", name: footer_line_fr, widget: string, required: false}
           - {label: "Ligne du pied de page (anglais)", name: footer_line_en, widget: string, required: false}
           - {label: "Ligne du pied de page (arabe)", name: footer_line_ar, widget: string, required: false}

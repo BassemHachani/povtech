@@ -183,7 +183,8 @@ function footerHTML(base, onIndex) {
       <div class="footer-meta">${[
         site.email ? `<a href="mailto:${esc(site.email)}" dir="ltr">${esc(site.email)}</a>` : '',
         site.phone ? `<a href="tel:${esc(site.phone)}" dir="ltr">${esc(site.phone_display || site.phone)}</a>` : '', // empty phone = not shown
-        site.whatsapp ? `<a href="https://wa.me/${esc(site.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : '',
+        site.whatsapp ? `<a href="https://wa.me/${esc(site.whatsapp)}" target="_blank" rel="noopener noreferrer">${T('span', t3('WhatsApp Tunisie', 'WhatsApp Tunisia', 'واتساب تونس', 'WhatsApp Tunus'))}</a>` : '',
+        site.whatsapp_tr ? `<a href="https://wa.me/${esc(site.whatsapp_tr)}" target="_blank" rel="noopener noreferrer">${T('span', t3('WhatsApp Türkiye', 'WhatsApp Türkiye', 'واتساب تركيا', 'WhatsApp Türkiye'))}</a>` : '',
       ].filter(Boolean).join('<br>')}</div>
     </div>
     <div class="footer-legal">
@@ -458,7 +459,7 @@ const newsletterHTML = (base = '') => `<section class="section newsletter" id="n
         : site.newsletter_form_action
         ? `<form class="nl-form" data-brevo action="${esc(site.newsletter_form_action)}" method="post" novalidate>
         <label class="nl-label" for="nl-email-${base ? 'a' : 'h'}">${T('span', t3('Votre e-mail', 'Your email', 'بريدك الإلكتروني', 'E-posta adresiniz'))}</label>
-        <div class="nl-row"><input id="nl-email-${base ? 'a' : 'h'}" name="EMAIL" type="email" autocomplete="email" required placeholder="nom@exemple.com" dir="ltr"><button class="btn btn-primary" type="submit">${T('span', t3('Je m’abonne', 'Subscribe', 'اشترك', 'Abone ol'))}</button></div>
+        <div class="nl-row"><input id="nl-email-${base ? 'a' : 'h'}" name="EMAIL" type="email" autocomplete="email" required placeholder="nom@exemple.com" data-fr-ph="nom@exemple.com" data-en-ph="name@example.com" data-ar-ph="name@example.com" data-tr-ph="ad@ornek.com" dir="ltr"><button class="btn btn-primary" type="submit">${T('span', t3('Je m’abonne', 'Subscribe', 'اشترك', 'Abone ol'))}</button></div>
         <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
         ${T('p', t3('Gratuit. Un e-mail de confirmation vous est envoyé ; désinscription en un clic.', 'Free. We send you a confirmation email; unsubscribe in one click.', 'مجانًا. تصلك رسالة تأكيد عبر البريد، ويمكنك إلغاء الاشتراك بنقرة واحدة.', 'Ücretsiz. Size bir onay e-postası gönderilir; tek tıkla abonelikten çıkabilirsiniz.'), 'class="form-note" data-nl-note')}
@@ -469,7 +470,7 @@ const newsletterHTML = (base = '') => `<section class="section newsletter" id="n
         ? `<div class="nl-form"><a class="btn btn-primary" href="${esc(site.newsletter_url)}" target="_blank" rel="noopener noreferrer">${T('span', t3('Je m’abonne', 'Subscribe', 'اشترك', 'Abone ol'))}<span aria-hidden="true">↗</span></a></div>`
         : `<form class="nl-form" data-newsletter="${esc(site.email)}">
         <label class="nl-label" for="nl-email-${base ? 'a' : 'h'}">${T('span', t3('Votre e-mail', 'Your email', 'بريدك الإلكتروني', 'E-posta adresiniz'))}</label>
-        <div class="nl-row"><input id="nl-email-${base ? 'a' : 'h'}" name="email" type="email" autocomplete="email" required placeholder="nom@exemple.com" dir="ltr"><button class="btn btn-primary" type="submit">${T('span', t3('Je m’abonne', 'Subscribe', 'اشترك', 'Abone ol'))}</button></div>
+        <div class="nl-row"><input id="nl-email-${base ? 'a' : 'h'}" name="email" type="email" autocomplete="email" required placeholder="nom@exemple.com" data-fr-ph="nom@exemple.com" data-en-ph="name@example.com" data-ar-ph="name@example.com" data-tr-ph="ad@ornek.com" dir="ltr"><button class="btn btn-primary" type="submit">${T('span', t3('Je m’abonne', 'Subscribe', 'اشترك', 'Abone ol'))}</button></div>
         ${T('p', t3('Votre demande s’ouvre dans votre messagerie, prête à envoyer.', 'Your request opens in your email app, ready to send.', 'يُفتح طلبك في تطبيق البريد، جاهزًا للإرسال.', 'Talebiniz e-posta uygulamanızda gönderilmeye hazır açılır.'), 'class="form-note"')}
       </form>`}
     </div></div></section>`;
@@ -988,7 +989,7 @@ ${newsletterHTML('')}`;
 }
 
 // ---------------------------------------------------------------- Partners page + media kit
-// partenaires.html: what a sponsor, NGO or company can do with POV Tech. media-kit.html: the same, printable (PDF in assets/docs).
+// partenaires.html: what a sponsor, NGO or company can do with POV Tech. media-kit.html: the same, printable (print to PDF from the browser).
 {
   const nArt = published.length, nVid = (typeof episodes !== 'undefined' ? episodes.length : 0);
   const ic = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -1046,7 +1047,7 @@ ${newsletterHTML('')}`;
       ${T('div', t3('Partenaires · ONG · Entreprises', 'Partners · NGOs · Companies', 'الشركاء · المنظمات · الشركات', 'Ortaklar · STK’lar · Şirketler'), 'class="eyebrow"')}
       ${T('h1', t3('Racontons ensemble la tech qui change l’Afrique.', 'Let’s tell the story of the tech changing Africa, together.', 'لنروِ معًا قصة التكنولوجيا التي تغيّر إفريقيا.', 'Afrika’yı değiştiren teknolojiyi birlikte anlatalım.'))}
       ${T('p', t3('POV Tech est un média tech né à Tunis, publié en quatre langues et tourné vers l’Afrique et la Türkiye. Nous proposons aux ONG, bailleurs et entreprises des formats éditoriaux clairs, signalés et mesurés.', 'POV Tech is a tech media outlet born in Tunis, published in four languages and focused on Africa and Türkiye. We offer NGOs, funders and companies clear, labelled and measured editorial formats.', 'POV Tech وسيلة إعلام تقنية وُلدت في تونس، تصدر بأربع لغات وتتّجه نحو إفريقيا وتركيا. نقترح على المنظمات والمانحين والشركات صيغًا تحريرية واضحة ومُعلَنة وقابلة للقياس.', 'POV Tech, Tunus’ta doğmuş, dört dilde yayımlanan ve Afrika ile Türkiye’ye odaklanan bir teknoloji medyası. STK’lara, fon sağlayıcılara ve şirketlere net, etiketli ve ölçülebilir editoryal formatlar sunuyoruz.'), 'class="hero-copy"')}
-      <div class="pt-hero-cta">${T('a', t3('Parler d’un partenariat →', 'Discuss a partnership →', 'لنتحدث عن شراكة ←', 'Ortaklık için görüşelim →'), `class="btn btn-primary" href="${mail}"`)}${T('a', t3('Télécharger le media kit (PDF)', 'Download the media kit (PDF)', 'تحميل الملف الإعلامي (PDF)', 'Medya kitini indir (PDF)'), 'class="btn pt-ghost" href="assets/docs/pov-tech-media-kit-fr.pdf" download')}${T('a', t3('English version', 'English version', 'النسخة الإنجليزية', 'İngilizce sürüm'), 'class="pt-alt" href="assets/docs/pov-tech-media-kit-en.pdf" download')}</div>
+      <div class="pt-hero-cta">${T('a', t3('Parler d’un partenariat →', 'Discuss a partnership →', 'لنتحدث عن شراكة ←', 'Ortaklık için görüşelim →'), `class="btn btn-primary" href="${mail}"`)}${T('a', t3('Voir le media kit (à imprimer en PDF)', 'View the media kit (print to PDF)', 'الملف الإعلامي (للطباعة بصيغة PDF)', 'Medya kitini görüntüle (PDF olarak yazdır)'), 'class="btn pt-ghost" href="media-kit.html" target="_blank" rel="noopener"')}${T('a', t3('English version', 'English version', 'النسخة الإنجليزية', 'İngilizce sürüm'), 'class="pt-alt" href="media-kit-en.html" target="_blank" rel="noopener"')}</div>
       ${facts}
     </div></section>
     <section class="section pt-offers-wrap"><div class="wrap">
