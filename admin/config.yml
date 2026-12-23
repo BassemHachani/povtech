@@ -124,6 +124,7 @@ collections:
           - {label: Title, name: title, widget: string, required: false}
           - {label: Summary, name: summary, widget: text, required: false}
           - {label: Text, name: body, widget: markdown, required: false}
+          - {label: "Image description", name: image_alt, widget: string, required: false, hint: "What the image shows, in English. Empty: the French text is used."}
       - label: "العربية"
         name: ar
         widget: object
@@ -135,6 +136,7 @@ collections:
           - {label: "العنوان", name: title, widget: string, required: false}
           - {label: "الملخص", name: summary, widget: text, required: false}
           - {label: "النص", name: body, widget: markdown, required: false}
+          - {label: "وصف الصورة", name: image_alt, widget: string, required: false, hint: "ما تُظهره الصورة بالعربية. إن تُرك فارغًا يُستعمل النص الفرنسي."}
       - label: "Türkçe"
         name: tr
         widget: object
@@ -146,6 +148,7 @@ collections:
           - {label: "Başlık", name: title, widget: string, required: false}
           - {label: "Özet", name: summary, widget: text, required: false}
           - {label: "Metin", name: body, widget: markdown, required: false}
+          - {label: "Görsel açıklaması", name: image_alt, widget: string, required: false, hint: "Görselin Türkçe açıklaması. Boş bırakılırsa İngilizce metin kullanılır."}
 
   # ------------------------------------------------------------------ TECH DU JOUR (bandeau défilant)
   - name: flash

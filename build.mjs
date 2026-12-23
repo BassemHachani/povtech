@@ -16,6 +16,9 @@ const LANGS = ['fr', 'en', 'ar', 'tr'];
 // ---------------------------------------------------------------- helpers
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// image description in four languages: the French one, and en / ar / tr from the CMS when filled (French, or English for Turkish, otherwise)
+const altOf = a => { const fr = a.image_alt || '', en = a.en?.image_alt || fr; return { fr, en, ar: a.ar?.image_alt || fr, tr: a.tr?.image_alt || en }; };
+const altAttrs = a => { const t = altOf(a); return `alt="${esc(t.fr)}"` + (t.fr ? ` data-fr-alt="${esc(t.fr)}" data-en-alt="${esc(t.en)}" data-ar-alt="${esc(t.ar)}" data-tr-alt="${esc(t.tr)}"` : ''); };
 const listJSON = dir => fs.existsSync(dir)
   ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({ slug: f.replace(/\.json$/, ''), ...readJSON(path.join(dir, f)) }))
   : [];
@@ -192,6 +195,7 @@ function footerHTML(base, onIndex) {
       ${T('span', t3('Tous droits réservés', 'All rights reserved', 'جميع الحقوق محفوظة'))}
       ${T('a', t3('Une marque média de Chillout Prod, Istanbul', 'A media brand of Chillout Prod, Istanbul', 'علامة إعلامية تابعة لـ Chillout Prod، إسطنبول'), 'href="https://bassemhachani.github.io/chilloutprod/" target="_blank" rel="noopener"')}
       ${T('a', t3('Mentions légales & confidentialité', 'Legal notice & privacy', 'الإشعار القانوني والخصوصية'), `href="${base}mentions-legales.html"`)}
+      ${pageFileBySlug['charte-editoriale'] ? T('a', t3('Charte éditoriale', 'Editorial charter', 'الميثاق التحريري', 'Yayın ilkeleri'), `href="${base}${pageFileBySlug['charte-editoriale']}"`) : ''}
     </div>
   </div></footer>`;
 }
@@ -425,7 +429,7 @@ function articleCard(a, base = '') {
   const v = VERTICALS[a.vertical] || VERTICALS.other;
   const live = a.status === 'published';
   const href = `${base}articles/${a.slug}.html`;
-  const img = a.image ? `<img src="${esc(imgSrc(a.image, base))}" width="800" height="500" alt="${esc(a.image_alt || '')}" loading="lazy" decoding="async"${fallback(a.image, a.vertical, base)}>`
+  const img = a.image ? `<img src="${esc(imgSrc(a.image, base))}" width="800" height="500" ${altAttrs(a)} loading="lazy" decoding="async"${fallback(a.image, a.vertical, base)}>`
     : `<img src="${base}assets/media-${VERTICAL_ART[a.vertical] || 'articles'}.svg" width="800" height="500" alt="" loading="lazy" decoding="async">`;
   const hasAudio = live && Object.values(a.audio || {}).some(f => f && fs.existsSync(path.join(OUT, String(f).replace(/^\//, ''))));
   const badge = (live ? '' : T('span', t3('Bientôt', 'Coming soon', 'قريبًا'), 'class="soon"'))
@@ -484,7 +488,7 @@ for (const [idx, a] of published.entries()) {
   const bodies = { fr: md(a.body, 'fr'), en: md(a.en?.body || a.body, 'en'), ar: md(a.ar?.body || a.body, 'ar'), tr: md(a.tr?.body || a.en?.body || a.body, 'tr') };
   const url = `${SITE_URL}/articles/${a.slug}.html`;
   const enc = encodeURIComponent(url);
-  const cover = a.image ? `<figure><img src="${esc(imgSrc(a.image, base))}" alt="${esc(a.image_alt || '')}" fetchpriority="high"${fallback(a.image, a.vertical, base)}>${a.image_alt ? `<figcaption>${esc(a.image_alt)}</figcaption>` : ''}</figure>` : '';
+  const cover = a.image ? `<figure><img src="${esc(imgSrc(a.image, base))}" ${altAttrs(a)} fetchpriority="high"${fallback(a.image, a.vertical, base)}>${a.image_alt ? T('figcaption', altOf(a)) : ''}</figure>` : '';
   const vid = a.video ? `<div class="article-player">${player(a.video, a.video_format, '', 'Lire la vidéo', base)}</div>` : '';
   // what to read next: the next older story (or the newest one), then up to 3 more, same vertical first
   const next = published[idx + 1] || (published[0] !== a ? published[0] : null);
@@ -562,7 +566,7 @@ const shownArticles = published.concat(upcoming);
           const v = VERTICALS[a.vertical] || VERTICALS.other;
           return `<div class="ts-slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="diapositive" aria-label="${i + 1} / ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
           <a class="ts-link" href="articles/${a.slug}.html"${i ? ' tabindex="-1"' : ''}>
-            <img src="${esc(imgSrc(a.image, ''))}" alt="${esc(a.image_alt || '')}" width="1280" height="720"${i === 0 ? '' : ' loading="lazy"'} decoding="async"${fallback(a.image, a.vertical)}>
+            <img src="${esc(imgSrc(a.image, ''))}" ${altAttrs(a)} width="1280" height="720"${i === 0 ? '' : ' loading="lazy"'} decoding="async"${fallback(a.image, a.vertical)}>
             <span class="ts-copy">
               <span class="news-meta">${T('span', v, `class="pill" data-v="${esc(a.vertical || 'other')}"`)}${T('span', kindT(a.kind))}${T('span', fmtDate(a.date))}</span>
               ${T('span', tri(a, 'title'), 'class="ts-title"')}
@@ -856,7 +860,9 @@ for (const p of pages) {
 // 5. sitemap
 const urls = ['', 'partenaires.html', 'media.html', 'studio.html', 'actualites.html', 'flash.html', 'episodes.html', 'gallery.html', 'mentions-legales.html']
   .concat(published.map(a => `articles/${a.slug}.html`), pages.map(p => p.file), pillars.map(pillarFile), Object.keys(byCountry).map(countryFile), Object.keys(byCountry).length ? ['pays.html'] : []);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE_URL}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+// articles carry their last change date (updated, or else the publication date)
+const lastmod = Object.fromEntries(published.map(a => [`articles/${a.slug}.html`, String(a.updated || a.date || '').slice(0, 10)]).filter(([, d]) => /^\d{4}-\d{2}-\d{2}$/.test(d)));
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE_URL}/${u}</loc>${lastmod[u] ? `<lastmod>${lastmod[u]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 
 console.log(`Built: ${published.length} published + ${upcoming.length} upcoming articles, ${episodes.length} episodes, ${pages.length} pages, ${menu.length} menu items.`);
 

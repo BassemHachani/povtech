@@ -76,6 +76,18 @@ for (const f of files) {
       s = s.replace(/(<meta name="description" content=")[^"]*"/, (m, a) => `${a}${desc}"`);
       s = metaContent(s, /<meta property="og:description"[^>]*>/, desc);
     }
+    // structured data in the page's own language: headline, summary, language and address (Google reads it as is)
+    s = s.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (m, j) => {
+      let o;
+      try { o = JSON.parse(j); } catch { return m; }
+      if (o['@type'] !== 'NewsArticle') return m;
+      const hl = attr(fr.match(/<h1\b[^>]*>/)?.[0] || '', l);
+      if (hl) o.headline = unesc(hl);
+      if (desc != null) o.description = unesc(desc);
+      o.inLanguage = l;
+      o.mainEntityOfPage = urlOf(l);
+      return `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+    });
     s = metaContent(s, /<meta property="og:locale"[^>]*>/, LOCALE[l]);
     s = metaContent(s, /<meta property="og:url"[^>]*>/, urlOf(l));
     s = s.replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="${urlOf(l)}">`);
@@ -93,7 +105,7 @@ for (const f of files) {
 const sm = path.join(OUT, 'sitemap.xml');
 if (fs.existsSync(sm)) {
   let x = fs.readFileSync(sm, 'utf8');
-  x = x.replace(/  <url><loc>([^<]*\/articles\/[^<]+)\.html<\/loc><\/url>\n/g, (m, u) => m + COPIES.map(l => `  <url><loc>${u}-${l}.html</loc></url>\n`).join(''));
+  x = x.replace(/  <url><loc>([^<]*\/articles\/[^<]+)\.html<\/loc>(<lastmod>[^<]*<\/lastmod>)?<\/url>\n/g, (m, u, lm = '') => m + COPIES.map(l => `  <url><loc>${u}-${l}.html</loc>${lm}</url>\n`).join(''));
   fs.writeFileSync(sm, x);
 }
 
