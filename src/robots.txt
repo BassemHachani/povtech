@@ -3,4 +3,5 @@ Allow: /
 Disallow: /modele-article.html
 Disallow: /merci.html
 
-Sitemap: https://povtech.netlify.app/sitemap.xml
+Sitemap: https://povtech.org/sitemap.xml
+Sitemap: https://povtech.org/news-sitemap.xml

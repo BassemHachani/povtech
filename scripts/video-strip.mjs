@@ -57,5 +57,7 @@ const section = `<section class="vstrip" aria-labelledby="vstrip-h">
 // right under the news ticker; if there is none, at the start of <main>
 if (/<section class="ticker[\s\S]*?<\/section>/.test(home)) home = home.replace(/(<section class="ticker[\s\S]*?<\/section>)/, m => `${m}\n    ${section}`); // a function: "$" in titles must stay text
 else home = home.replace(/(<main[^>]*>)/, m => `${m}\n    ${section}`);
+// the strip already shows these videos: drop the second video section lower on the page (build.mjs, « Une minute pour comprendre »)
+home = home.replace(/\s*<section class="section reels-section"[\s\S]*?<\/section>/, '');
 fs.writeFileSync(file, home);
 console.log(`Video strip: ${eps.length} videos on the home page.`);

@@ -1,6 +1,6 @@
 # POV Tech — site et panneau de contrôle
 
-Site : https://bassemhachani.github.io/povtech/ · Panneau : https://bassemhachani.github.io/povtech/admin/
+Site : https://povtech.org/ · Panneau : https://povtech.org/admin/
 
 ## Utiliser le panneau
 
