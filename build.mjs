@@ -488,7 +488,7 @@ for (const [idx, a] of published.entries()) {
   const bodies = { fr: md(a.body, 'fr'), en: md(a.en?.body || a.body, 'en'), ar: md(a.ar?.body || a.body, 'ar'), tr: md(a.tr?.body || a.en?.body || a.body, 'tr') };
   const url = `${SITE_URL}/articles/${a.slug}.html`;
   const enc = encodeURIComponent(url);
-  const cover = a.image ? `<figure><img src="${esc(imgSrc(a.image, base))}" ${altAttrs(a)} fetchpriority="high"${fallback(a.image, a.vertical, base)}>${a.image_alt ? T('figcaption', altOf(a)) : ''}</figure>` : '';
+  const cover = a.image ? `<figure><img src="${esc(imgSrc(a.image, base))}" ${altAttrs(a)}${/\/covers\//.test(a.image) ? ' width="1600" height="1000"' : ''} sizes="(max-width:804px) calc(100vw - 44px), 760px" fetchpriority="high"${fallback(a.image, a.vertical, base)}>${a.image_alt ? T('figcaption', altOf(a)) : ''}</figure>` : '';
   const vid = a.video ? `<div class="article-player">${player(a.video, a.video_format, '', 'Lire la vidéo', base)}</div>` : '';
   // what to read next: the next older story (or the newest one), then up to 3 more, same vertical first
   const next = published[idx + 1] || (published[0] !== a ? published[0] : null);
@@ -566,7 +566,7 @@ const shownArticles = published.concat(upcoming);
           const v = VERTICALS[a.vertical] || VERTICALS.other;
           return `<div class="ts-slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="diapositive" aria-label="${i + 1} / ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
           <a class="ts-link" href="articles/${a.slug}.html"${i ? ' tabindex="-1"' : ''}>
-            <img src="${esc(imgSrc(a.image, ''))}" ${altAttrs(a)} width="1280" height="720"${i === 0 ? '' : ' loading="lazy"'} decoding="async"${fallback(a.image, a.vertical)}>
+            <img src="${esc(imgSrc(a.image, ''))}" ${altAttrs(a)} width="1280" height="720" sizes="(max-width:900px) calc(100vw - 44px), 650px"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${fallback(a.image, a.vertical)}>
             <span class="ts-copy">
               <span class="news-meta">${T('span', v, `class="pill" data-v="${esc(a.vertical || 'other')}"`)}${T('span', kindT(a.kind))}${T('span', fmtDate(a.date))}</span>
               ${T('span', tri(a, 'title'), 'class="ts-title"')}

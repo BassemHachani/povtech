@@ -8,7 +8,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const OUT = process.argv[2] || '_site';
-const WIDTHS = [480, 960, 1600];
+const WIDTHS = [320, 480, 720, 960, 1600]; // 320: video thumbnails, 720: article cards on phones
 const variants = new Map(); // "assets/uploads/x.jpg" -> [[width, "assets/uploads/x.w480.webp"], …] or null
 
 async function variantsOf(rel) {
@@ -64,14 +64,17 @@ for (const file of walk(OUT)) {
     if (!vs) continue;
     const prefix = src.slice(0, k);
     const srcset = vs.map(([w, v]) => `${prefix}${v.split('/').map(encodeURIComponent).join('/')} ${w}w`).join(', ');
-    repl.set(tag, tag.replace(/\ssrc="[^"]+"/, ` src="${src}"`).replace(/<img\b/, `<img srcset="${srcset}" sizes="${sizesFor(tag)}"`));
+    // an image that already says how wide it is shown (sizes=…, set in build.mjs) keeps it
+    const sizes = /\ssizes="/.test(tag) ? '' : ` sizes="${sizesFor(tag)}"`;
+    repl.set(tag, tag.replace(/\ssrc="[^"]+"/, ` src="${src}"`).replace(/<img\b/, `<img srcset="${srcset}"${sizes}`));
   }
   // video posters (the Daqiqa Tech strip): the 480 px WebP is enough for a 180 px thumbnail
   for (const m of s.matchAll(/<video\b[^>]*\sposter="([^"]*assets\/uploads\/[^"]+\.(?:jpe?g|png))"/gi)) {
     const k = m[1].indexOf('assets/uploads/'), vs = await variantsOf(decodeURIComponent(m[1].slice(k)));
     if (vs && vs.length > 1) s = s.split(`poster="${m[1]}"`).join(`poster="${m[1].slice(0, k)}${vs[0][1]}"`);
   }
-  let first = true;
+  // a page whose main image already has high priority (the home slider, an article cover) keeps it the only one
+  let first = !/\sfetchpriority="high"/.test(s);
   s = s.replace(/<img\b[^>]*>/g, t => {
     let r = repl.get(t) || t;
     if (repl.has(t)) tags++;

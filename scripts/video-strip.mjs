@@ -29,7 +29,7 @@ const cards = eps.map((e, i) => {
   const fresh = (today - new Date(String(e.date).slice(0, 10))) / 864e5 <= 7;
   const video = e.video.replace(/^\//, ''), poster = (e.thumbnail || '').replace(/^\//, '');
   return `<li><button type="button" class="vs-card" data-i="${i}" data-video="${esc(video)}" data-poster="${esc(poster)}" data-article="${esc(article)}" data-ep="${esc(e.id)}"${e.format === '16:9' ? ' data-wide' : ''}>
-        ${poster ? `<img src="${esc(poster)}" alt="" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" width="180" height="320">` : ''}
+        ${poster ? `<img src="${esc(poster)}" alt="" loading="lazy" decoding="async" width="180" height="320">` : ''}
         <span class="vs-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
         ${fresh ? i18n({ fr: 'Nouveau', en: 'New', ar: 'جديد', tr: 'Yeni' }, 'span', 'class="vs-new"') : ''}
         <span class="vs-dur" dir="ltr">${esc(e.duration || '')}</span>
