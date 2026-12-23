@@ -98,6 +98,8 @@ for (const f of files) {
     s = metaContent(s, /<meta property="og:locale"[^>]*>/, LOCALE[l]);
     s = metaContent(s, /<meta property="og:url"[^>]*>/, urlOf(l));
     s = s.replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="${urlOf(l)}">`);
+    // share buttons point at this language's own address, so Facebook and the others show its title and cover
+    s = s.split(`data-share-url="${frUrl}"`).join(`data-share-url="${urlOf(l)}"`).split(encodeURIComponent(frUrl)).join(encodeURIComponent(urlOf(l)));
     // cover drawn in the reader's language, when it exists (scripts/covers.mjs)
     const m = ogImage.match(/\/(assets\/uploads\/covers\/[^/]+)\.jpg$/);
     if (m && fs.existsSync(path.join(OUT, `${m[1]}-${l}.jpg`))) s = metaContent(s, /<meta property="og:image"[^>]*>/, ogImage.replace(/\.jpg$/, `-${l}.jpg`));
@@ -118,6 +120,9 @@ for (const f of files) {
     plain = metaContent(plain, /<meta property="og:description"[^>]*>/, arDesc);
   }
   plain = metaContent(plain, /<meta property="og:locale"[^>]*>/, LOCALE.ar);
+  plain = plain.split(`data-share-url="${frUrl}"`).join(`data-share-url="${urlOf('ar')}"`).split(encodeURIComponent(frUrl)).join(encodeURIComponent(urlOf('ar')));
+  const pm = ogImage.match(/\/(assets\/uploads\/covers\/[^/]+)\.jpg$/);
+  if (pm && fs.existsSync(path.join(OUT, `${pm[1]}-ar.jpg`))) plain = metaContent(plain, /<meta property="og:image"[^>]*>/, ogImage.replace(/\.jpg$/, '-ar.jpg'));
   fs.writeFileSync(path.join(dir, f), prerender(plain, 'ar'));
 }
 
