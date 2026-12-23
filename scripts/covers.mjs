@@ -156,7 +156,9 @@ const COVER_I18N = {
   'box 5G en 17 mois': ['5G home boxes in 17 months', 'موزّع 5G في 17 شهرًا', '17 ayda 5G modem'], '−178 000': ['−178,000', '−178 000', '−178.000'], 'abonnés ADSL': ['ADSL subscriptions', 'اشتراك ADSL', 'ADSL aboneliği'],
   '9,2 %': ['9.2%', '9,2 %', '%9,2'], 'de renouvelables': ['renewables', 'طاقات متجددة', 'yenilenebilir'], '35 %': ['35%', '35 %', '%35'], 'objectif 2030': ['2030 target', 'هدف 2030', '2030 hedefi'],
 };
-const PHOTO_KEYS = new Set(['t', 'a', 'b', 'photo', 'bg', 'lens', 'portrait']);
+const PHOTO_KEYS = new Set(['t', 'a', 'b', 'photo', 'bg', 'lens', 'portrait', 'logo', 'illus']);
+// credit line when the photo only illustrates the subject (a stock photo, not a news photo of the place or company named)
+const CREDIT_ILLUS = { fr: 'Photo d’illustration : Freepik', en: 'Illustrative photo: Freepik', ar: 'صورة توضيحية Freepik', tr: 'Temsili fotoğraf: Freepik' };
 const trS = (s, lang) => (lang === 'fr' || typeof s !== 'string') ? s : (COVER_I18N[s]?.[['en', 'ar', 'tr'].indexOf(lang)] ?? s);
 const trC = (v, lang, key) => PHOTO_KEYS.has(key) ? v : Array.isArray(v) ? v.map(x => trC(x, lang)) : trS(v, lang);
 let CUR = 'fr';
@@ -165,7 +167,7 @@ let CUR = 'fr';
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
   'steg-deficit-1200-mw-pointe-ete-2027-2028': { t: 'diag',
-    photo: 'f:apartment-building-with-many-windows-air-conditioners_181624-3696',
+    photo: 'f:shot-part-high-voltage-electric-power-station_181624-19111', illus: true, logo: 'l:logos/steg.png',
     stats: [['1 200 MW', 'manquants à la pointe'], ['5 089 MW', 'pointe record 2026'], ['11 %', 'd’électricité importée']], source: 'Tunisie · STEG · ONEM' },
   'afrique-reseaux-electriques-75-milliards-aie': { t: 'diag',
     photo: 'f:wide-angle-shot-many-electric-posts-dry-landscape-cloudy-sky_181624-12178',
@@ -421,6 +423,16 @@ async function placed(src, { left = 0, top = 0, w = W, h = H, shape = null, brig
   return { input: await img.png().toBuffer(), left, top };
 }
 const creditOf = (...srcs) => srcs.every(s => s.startsWith('f:')) ? CREDIT[CUR][srcs.length > 1 ? 1 : 0] : srcs.some(s => s.startsWith('f:')) ? CREDIT[CUR][2] : '';
+/** A company's own logo (file in src/assets/uploads, never redrawn) on a white rounded panel; nothing if the file is missing. */
+async function logoPanel(src, { left, top, w, h, pad = 26 }) {
+  if (!src) return [];
+  const file = path.join('src/assets/uploads', src.replace(/^l:/, ''));
+  if (!fs.existsSync(file)) { console.warn('Cover logo missing:', file); return []; }
+  const logo = await sharp(fs.readFileSync(file)).resize(w - 2 * pad, h - 2 * pad, { fit: 'inside' }).png().toBuffer();
+  const m = await sharp(logo).metadata();
+  const panel = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="22" fill="#fff"/></svg>`);
+  return [{ input: panel, left, top }, { input: logo, left: left + Math.round((w - m.width) / 2), top: top + Math.round((h - m.height) / 2) }];
+}
 
 // ---------- the five compositions ----------
 const T = {
@@ -495,7 +507,8 @@ const T = {
     return [
       await placed(c.photo, { left: 760, w: 840, h: H, shape: '<polygon points="200,0 840,0 840,1000 0,1000"/>', brightness: 0.95 }),
       layer(svg(`<polygon points="960,0 972,0 772,1000 760,1000" fill="${a.acc}"/>`)),
-      layer(svg(k.svg + t.svg + block + (c.source ? txt(F.semi, c.source, 90, 845, fit(F.semi, c.source, 16, 640), 'rgba(255,255,255,.6)') : '') + footer(a.acc, creditOf(c.photo)))),
+      ...await logoPanel(c.logo, { left: 1190, top: 70, w: 340, h: 190 }),
+      layer(svg(k.svg + t.svg + block + (c.source ? txt(F.semi, c.source, 90, 845, fit(F.semi, c.source, 16, 640), 'rgba(255,255,255,.6)') : '') + footer(a.acc, c.illus ? CREDIT_ILLUS[CUR] : creditOf(c.photo)))),
     ];
   },
   // the photo full frame, framed by corner marks in the pillar colour, the title at the bottom
