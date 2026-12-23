@@ -47,6 +47,9 @@ function searchable(s, slug, l) {
 const dir = path.join(OUT, 'articles');
 const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html') && !/-(fr|en|ar|tr)\.html$/.test(f)) : [];
 let made = 0;
+// Google News sitemap: Google reads only articles published in the last two days (48 h, plus the day the build runs)
+const NEWS_WINDOW = 3 * 864e5;
+const news = [];
 for (const f of files) {
   const slug = f.replace(/\.html$/, '');
   let fr = fs.readFileSync(path.join(dir, f), 'utf8');
@@ -62,6 +65,9 @@ for (const f of files) {
   fr = fr.replace(/<html lang="fr" dir="ltr">/, `<html lang="fr" dir="ltr" data-lang-pages='${JSON.stringify(Object.fromEntries(COPIES.map(l => [l, fileOf(l)])))}'>`);
   fs.writeFileSync(path.join(dir, f), fr);
 
+  let art = {};
+  try { art = JSON.parse(fs.readFileSync(path.join('content', 'articles', `${slug}.json`), 'utf8')); } catch {}
+  const h1Tag = fr.match(/<h1\b[^>]*>/)?.[0] || '';
   const titleTag = fr.match(/<title [^>]*>/)?.[0] || '';
   const descTag = fr.match(/<meta name="description"[^>]*>/)?.[0] || '';
   const ogImage = fr.match(/<meta property="og:image" content="([^"]+)">/)?.[1] || '';
@@ -81,10 +87,11 @@ for (const f of files) {
       let o;
       try { o = JSON.parse(j); } catch { return m; }
       if (o['@type'] !== 'NewsArticle') return m;
-      const hl = attr(fr.match(/<h1\b[^>]*>/)?.[0] || '', l);
+      const hl = attr(h1Tag, l);
       if (hl) o.headline = unesc(hl);
       if (desc != null) o.description = unesc(desc);
       o.inLanguage = l;
+      if (VERT[art.vertical]) o.articleSection = VERT[art.vertical][LI[l]];
       o.mainEntityOfPage = urlOf(l);
       return `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
     });
@@ -97,9 +104,17 @@ for (const f of files) {
     // the page's text is written in its language, not only switched by JavaScript (scripts/i18n.mjs)
     s = searchable(keepLanguageBlocks(prerender(s, l), l), slug, l);
     fs.writeFileSync(path.join(dir, fileOf(l)), s);
+    const day = String(art.date || '').slice(0, 10), headline = attr(h1Tag, l);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day) && headline && Date.now() - Date.parse(day + 'T00:00:00Z') <= NEWS_WINDOW) news.push({ loc: urlOf(l), lang: l, day, headline });
     made++;
   }
 }
+
+// Google News sitemap (news-sitemap.xml, listed in robots.txt): written at every build, empty when nothing is recent
+fs.writeFileSync(path.join(OUT, 'news-sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+${news.map(n => `  <url><loc>${n.loc}</loc><news:news><news:publication><news:name>POV Tech</news:name><news:language>${n.lang}</news:language></news:publication><news:publication_date>${n.day}</news:publication_date><news:title>${n.headline}</news:title></news:news></url>`).join('\n')}${news.length ? '\n' : ''}</urlset>
+`);
 
 // sitemap: list the language pages too
 const sm = path.join(OUT, 'sitemap.xml');
