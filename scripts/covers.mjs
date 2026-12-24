@@ -40,6 +40,8 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '910 GWh': ['910 GWh', '910 غيغاواط ساعة', '910 GWh'], 'solaire autoproduit en 10 mois': ['self-generated solar in 10 months', 'إنتاج ذاتي شمسي في 10 أشهر', '10 ayda öz üretim güneş'],
+  '+46 %': ['+46%', '+46%', '+%46'], '557 MW': ['557 MW', '557 ميغاواط', '557 MW'], 'sur les toits des ménages': ['on household rooftops', 'على أسطح المساكن', 'hane çatılarında'],
   '1 200 MW': ['1,200 MW', '1,200 ميغاواط', '1.200 MW'], 'manquants à la pointe': ['short at the peak', 'ناقصة في الذروة', 'zirvede eksik'],
   '5 089 MW': ['5,089 MW', '5,089 ميغاواط', '5.089 MW'], 'pointe record 2026': ['record 2026 peak', 'ذروة قياسية في 2026', '2026 rekor zirvesi'],
   'Tunisie · STEG · ONEM': ['Tunisia · STEG · ONEM', 'تونس · الستاغ · المرصد الوطني للطاقة', 'Tunus · STEG · ONEM'],
@@ -166,6 +168,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'autoproduction-solaire-910-gwh-plus-46-pourcent-eolien-steg-divise-par-deux': { t: 'diag',
+    photo: 'f:aerial-view-private-houses-with-solar-panels-roofs_181624-14567', illus: true,
+    stats: [['910 GWh', 'solaire autoproduit en 10 mois'], ['+46 %', 'en un an'], ['557 MW', 'sur les toits des ménages']], source: 'Tunisie · fin octobre 2026 · ONEM' },
   'steg-deficit-1200-mw-pointe-ete-2027-2028': { t: 'diag',
     photo: 'f:shot-part-high-voltage-electric-power-station_181624-19111', illus: true, logo: 'l:logos/steg.png',
     stats: [['1 200 MW', 'manquants à la pointe'], ['5 089 MW', 'pointe record 2026'], ['11 %', 'd’électricité importée']], source: 'Tunisie · STEG · ONEM' },
