@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-24",
+  "status": "published",
+  "items": [
+    {
+      "id": "tunisie-steg-deficit-1200-mw",
+      "region": "tunisia",
+      "vertical": "green",
+      "green_topic": "energy",
+      "title": "Électricité : la STEG prévoit un déficit de 1 000 à 1 200 MW aux pics des étés 2027 et 2028",
+      "summary": "Devant la commission des finances de l’ARP, le PDG de la STEG, Faycel Trifa, a estimé que la Tunisie pourrait manquer de 1 000 à 1 200 MW de capacité lors des pointes de consommation des étés 2027 et 2028. Les projets prévus n’apporteront pas de solution immédiate, et certains équipements renouvelables ne seraient pas disponibles avant 2029 ou 2030. Environ 200 000 compteurs intelligents sont installés, pour un objectif de 400 000 en 2027.",
+      "source_name": "La Presse de Tunisie",
+      "source_url": "https://www.lapresse.tn/2026/12/23/electricite-la-tunisie-risque-un-deficit-de-1-200-mw-durant-les-etes-2027-et-2028/",
+      "en": {
+        "title": "Electricity: STEG expects a 1,000 to 1,200 MW shortfall at peak in summers 2027 and 2028",
+        "summary": "Speaking to the finance committee of the Tunisian parliament, STEG chief executive Faycel Trifa said the country could lack 1,000 to 1,200 MW of capacity during peak demand in the summers of 2027 and 2028. Planned projects will not bring an immediate fix, and some renewable equipment may not be available before 2029 or 2030. About 200,000 smart meters are installed, with a target of 400,000 by 2027."
+      },
+      "ar": {
+        "title": "الستاغ تتوقّع عجزًا بين 1,000 و1,200 ميغاواط في ذروة صيفي 2027 و2028",
+        "summary": "قدّر الرئيس المدير العام للستاغ فيصل الطريفة، أمام لجنة المالية بمجلس نواب الشعب، أنّ تونس قد تفتقر إلى ما بين 1,000 و1,200 ميغاواط من القدرة الإنتاجية خلال ذروة الاستهلاك في صيفي 2027 و2028. ولن توفّر المشاريع المبرمجة حلًا فوريًا، إذ قد لا تتوفّر بعض تجهيزات الطاقات المتجدّدة قبل 2029 أو 2030. وقد رُكّز نحو 200 ألف عدّاد ذكي، مع هدف بلوغ 400 ألف عدّاد في 2027."
+      },
+      "tr": {
+        "title": "Elektrik: STEG, 2027 ve 2028 yazlarının zirve dönemlerinde 1.000-1.200 MW açık bekliyor",
+        "summary": "Tunus elektrik şirketi STEG’in genel müdürü Faycel Trifa, meclisin maliye komisyonunda ülkenin 2027 ve 2028 yazlarındaki tüketim zirvelerinde 1.000 ila 1.200 MW kapasite açığıyla karşılaşabileceğini söyledi. Planlanan projeler hemen çözüm getirmeyecek; bazı yenilenebilir enerji ekipmanları 2029 veya 2030’dan önce hazır olmayabilir. Yaklaşık 200 bin akıllı sayaç kuruldu, hedef 2027’de 400 bine ulaşmak."
+      }
+    },
+    {
+      "id": "maroc-telecom-benin-sbin-61",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Bénin : Maroc Telecom signe pour fusionner Moov Africa Bénin et la SBIN",
+      "summary": "Maroc Telecom a signé avec l’État béninois un contrat permettant à sa filiale Moov Africa Bénin d’acquérir la SBIN, l’opérateur public connu sous la marque Celtiis, en vue de fusionner les deux sociétés. Le groupe marocain détiendra 61 % de la nouvelle entité, qui réunira plus de 11 millions d’abonnements mobiles et deviendrait le premier opérateur du pays. L’opération doit encore recevoir les autorisations réglementaires.",
+      "source_name": "H24Info",
+      "source_url": "https://h24info.ma/economie/maroc-telecom-benin-moov-1035131/",
+      "en": {
+        "title": "Benin: Maroc Telecom signs deal to merge Moov Africa Bénin with SBIN",
+        "summary": "Maroc Telecom has signed a contract with the state of Benin allowing its subsidiary Moov Africa Bénin to acquire SBIN, the state-backed operator behind the Celtiis brand, with a view to merging the two. The Moroccan group will hold 61% of the new entity, which will have more than 11 million mobile subscriptions and would become the country’s largest operator. The deal still needs regulatory approval."
+      },
+      "ar": {
+        "title": "بنين: اتصالات المغرب توقّع اتفاقًا لدمج موف أفريكا بنين وSBIN",
+        "summary": "وقّعت اتصالات المغرب مع دولة بنين عقدًا يتيح لفرعها موف أفريكا بنين الاستحواذ على الشركة البنينية للبنى التحتية الرقمية SBIN، المشغّل العمومي الذي يعمل بعلامة Celtiis، تمهيدًا لدمج الشركتين. وستمتلك المجموعة المغربية 61% من رأس مال الكيان الجديد الذي سيضمّ أكثر من 11 مليون اشتراك في الهاتف المحمول ليصبح أوّل مشغّل في البلاد. ولا تزال الصفقة في انتظار الموافقات التنظيمية."
+      },
+      "tr": {
+        "title": "Benin: Maroc Telecom, Moov Africa Bénin ile SBIN’i birleştirmek için anlaşma imzaladı",
+        "summary": "Maroc Telecom, Benin devletiyle bağlı şirketi Moov Africa Bénin’in Celtiis markasıyla hizmet veren kamu operatörü SBIN’i satın almasını sağlayan bir sözleşme imzaladı; amaç iki şirketi birleştirmek. Faslı grup, 11 milyonu aşkın mobil aboneliği bir araya getirecek ve ülkenin en büyük operatörü olacak yeni yapının yüzde 61’ine sahip olacak. Anlaşmanın tamamlanması için düzenleyici onaylar gerekiyor."
+      }
+    },
+    {
+      "id": "trellix-hx-failles-exploitees",
+      "region": "world",
+      "vertical": "other",
+      "title": "Cybersécurité : des failles critiques de Trellix HX exploitées, le Canada donne l’alerte",
+      "summary": "Le Centre canadien pour la cybersécurité a signalé des attaques visant les appareils Trellix HX, une plateforme de protection des postes de travail. Trellix dit avoir confirmé le 5 décembre l’exploitation d’une faille inconnue qui permet de prendre le contrôle à distance, sans authentification, des appareils exposés sur internet. Trois failles critiques ont été corrigées ; l’éditeur ne dit ni combien de clients sont touchés ni qui sont les attaquants.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+      "en": {
+        "title": "Cybersecurity: critical Trellix HX flaws exploited, Canada warns",
+        "summary": "The Canadian Centre for Cyber Security has flagged attacks on Trellix HX appliances, an endpoint security platform. Trellix says it confirmed on 5 December the exploitation of a zero-day that lets attackers take over internet-facing appliances remotely without authentication. Three critical flaws have been patched; the vendor has not said how many customers were hit or who the attackers are."
+      },
+      "ar": {
+        "title": "الأمن السيبراني: استغلال ثغرات حرجة في أجهزة Trellix HX وكندا تحذّر",
+        "summary": "نبّه المركز الكندي للأمن السيبراني إلى هجمات تستهدف أجهزة Trellix HX، وهي منصّة لحماية الحواسيب والخوادم داخل المؤسسات. وتقول Trellix إنّها تأكّدت في 5 ديسمبر من استغلال ثغرة لم تكن معروفة تتيح السيطرة عن بُعد ودون مصادقة على الأجهزة المتّصلة بالإنترنت. وقد أُصلحت ثلاث ثغرات مصنّفة حرجة، في حين لم تكشف الشركة عدد الحرفاء المتضرّرين ولا هوية المهاجمين."
+      },
+      "tr": {
+        "title": "Siber güvenlik: Trellix HX’teki kritik açıklar istismar edildi, Kanada uyardı",
+        "summary": "Kanada Siber Güvenlik Merkezi, uç nokta güvenlik platformu Trellix HX cihazlarını hedef alan saldırılara dikkat çekti. Trellix, internete açık cihazların kimlik doğrulama olmadan uzaktan ele geçirilmesine olanak tanıyan sıfırıncı gün açığının istismar edildiğini 5 Aralık’ta doğruladığını açıkladı. Üç kritik açık kapatıldı; şirket kaç müşterinin etkilendiğini ve saldırganların kim olduğunu açıklamadı."
+      }
+    },
+    {
+      "id": "ivanti-itsm-cloud-suspendu",
+      "region": "world",
+      "vertical": "other",
+      "title": "Ivanti suspend ses services ITSM dans le cloud après une cyberattaque assistée par l’IA",
+      "summary": "Ivanti a mis en pause tous ses environnements cloud de gestion des services informatiques (ITSM) face à une campagne lancée le 17 décembre. L’attaquant a accédé à une base contenant des identifiants confiés par les clients, et au moins un environnement client a été compromis, selon l’entreprise. Ivanti estime que l’attaque a été automatisée avec des outils d’IA ; Microsoft l’attribue à un acteur qu’il nomme Storm-3429.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/",
+      "en": {
+        "title": "Ivanti suspends its ITSM cloud services after an AI-assisted cyberattack",
+        "summary": "Ivanti has paused all its IT service management (ITSM) cloud environments in response to a campaign that began on 17 December. The attacker reached a database holding credentials shared by customers, and at least one customer environment was compromised, according to the company. Ivanti believes the attack was automated with AI tools; Microsoft attributes it to an actor it tracks as Storm-3429."
+      },
+      "ar": {
+        "title": "Ivanti تعلّق خدمات ITSM السحابية إثر هجوم سيبراني بمساعدة الذكاء الاصطناعي",
+        "summary": "علّقت Ivanti جميع بيئاتها السحابية لإدارة خدمات تكنولوجيا المعلومات (ITSM) في مواجهة حملة انطلقت في 17 ديسمبر. ووفق الشركة، تمكّن المهاجم من الوصول إلى قاعدة بيانات تضمّ بيانات دخول أودعها الحرفاء لديها، وتعرّضت بيئة حريف واحد على الأقل للاختراق. وترجّح Ivanti أنّ الهجوم نُفّذ آليًا بأدوات ذكاء اصطناعي، في حين تنسبه Microsoft إلى جهة تسمّيها Storm-3429."
+      },
+      "tr": {
+        "title": "Ivanti, yapay zekâ destekli siber saldırının ardından ITSM bulut hizmetlerini durdurdu",
+        "summary": "Ivanti, 17 Aralık’ta başlayan bir kampanya nedeniyle tüm BT hizmet yönetimi (ITSM) bulut ortamlarını askıya aldı. Şirkete göre saldırgan, müşterilerin paylaştığı kimlik bilgilerini içeren bir veritabanına erişti ve en az bir müşteri ortamı ele geçirildi. Ivanti saldırının yapay zekâ araçlarıyla otomatikleştirildiğini düşünüyor; Microsoft ise saldırıyı Storm-3429 adını verdiği bir gruba bağlıyor."
+      }
+    },
+    {
+      "id": "openai-gpt-6-2-cyber",
+      "region": "world",
+      "vertical": "ai",
+      "title": "OpenAI lance GPT-6.2 Cyber, un modèle qui trouve et corrige des failles sans code source",
+      "summary": "OpenAI a présenté GPT-6.2 Cyber, conçu pour analyser des logiciels et micrologiciels compilés afin d’y repérer des failles, d’écrire des exploits et de produire des correctifs. Selon OpenAI, le modèle obtient l’exécution de code dans 83 % des cas sur le test ExploitBench Plus, un résultat non vérifié de façon indépendante. L’entreprise juge ses capacités de niveau critique et en réserve l’accès à des membres choisis de son programme Daybreak.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/",
+      "en": {
+        "title": "OpenAI launches GPT-6.2 Cyber, a model that finds and patches flaws without source code",
+        "summary": "OpenAI has unveiled GPT-6.2 Cyber, built to analyse compiled software and firmware to spot flaws, write exploits and produce patches. According to OpenAI, the model achieved code execution in 83% of cases on the ExploitBench Plus test, a result not independently verified. The company rates its capabilities as critical and limits access to selected members of its Daybreak programme."
+      },
+      "ar": {
+        "title": "OpenAI تطلق GPT-6.2 Cyber، نموذجًا يكتشف الثغرات ويصلحها دون الشيفرة المصدرية",
+        "summary": "كشفت OpenAI عن GPT-6.2 Cyber، وهو نموذج مصمَّم لتحليل البرمجيات والبرامج الثابتة المُجمَّعة بهدف رصد الثغرات وكتابة برامج استغلالها وإنتاج الإصلاحات. وبحسب OpenAI، نجح النموذج في تنفيذ الشيفرة في 83% من الحالات في اختبار ExploitBench Plus، وهي نتيجة لم يتحقّق منها طرف مستقل. وتصنّف الشركة قدراته في المستوى الحرج، وتحصر استخدامه في أعضاء مختارين من برنامجها Daybreak."
+      },
+      "tr": {
+        "title": "OpenAI, kaynak kodu olmadan açık bulup yamalayan GPT-6.2 Cyber’ı tanıttı",
+        "summary": "OpenAI, derlenmiş yazılım ve donanım yazılımlarını analiz ederek açık bulmak, istismar kodu yazmak ve yama üretmek için tasarlanan GPT-6.2 Cyber’ı tanıttı. OpenAI’ye göre model, ExploitBench Plus testinde vakaların yüzde 83’ünde kod çalıştırmayı başardı; bu sonuç bağımsız olarak doğrulanmadı. Şirket modelin yeteneklerini kritik düzeyde değerlendiriyor ve erişimi Daybreak programının seçilmiş üyeleriyle sınırlıyor."
+      }
+    },
+    {
+      "id": "yazio-fuite-26-5-millions",
+      "region": "europe",
+      "vertical": "other",
+      "title": "Allemagne : la fuite chez l’application Yazio concerne 26,5 millions d’utilisateurs",
+      "summary": "L’éditeur allemand de l’application de suivi des calories Yazio a informé ses utilisateurs d’une intrusion survenue les 15 et 16 novembre grâce à des identifiants techniques compromis. Noms, adresses e-mail, dates de naissance et profils nutritionnels ont pu être exposés ; les mots de passe et numéros de carte ne sont pas concernés, selon l’entreprise. L’autorité de protection des données de Thuringe évoque environ 26,5 millions d’utilisateurs, un chiffre que Yazio présente comme celui des personnes prévenues par précaution.",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/",
+      "en": {
+        "title": "Germany: the Yazio app breach involves 26.5 million users",
+        "summary": "The German maker of the calorie-tracking app Yazio has notified users of an intrusion on 15 and 16 November carried out with compromised technical credentials. Names, email addresses, dates of birth and nutrition profiles may have been exposed; passwords and card numbers were not affected, the company says. The Thuringia data protection authority puts the number at about 26.5 million users, which Yazio describes as the number of people notified as a precaution."
+      },
+      "ar": {
+        "title": "ألمانيا: اختراق تطبيق Yazio يشمل 26.5 مليون مستخدم",
+        "summary": "أبلغت الشركة الألمانية المطوّرة لتطبيق Yazio لتتبّع السعرات الحرارية مستخدميها بعملية اختراق جرت يومي 15 و16 نوفمبر باستعمال بيانات دخول تقنية مسروقة. وقد تكون الأسماء والعناوين الإلكترونية وتواريخ الميلاد وملفات التغذية قد كُشفت، في حين لم تتأثّر كلمات المرور وأرقام البطاقات وفق الشركة. وتتحدّث هيئة حماية البيانات في ولاية تورينغن عن نحو 26.5 مليون مستخدم، وهو رقم تقدّمه Yazio على أنّه عدد من أُبلغوا من باب الاحتياط."
+      },
+      "tr": {
+        "title": "Almanya: Yazio uygulamasındaki veri ihlali 26,5 milyon kullanıcıyı kapsıyor",
+        "summary": "Kalori takip uygulaması Yazio’nun Alman geliştiricisi, ele geçirilmiş teknik kimlik bilgileriyle 15-16 Kasım’da gerçekleşen bir sızma konusunda kullanıcılarını bilgilendirdi. Şirkete göre adlar, e-posta adresleri, doğum tarihleri ve beslenme profilleri açığa çıkmış olabilir; şifreler ve kart numaraları etkilenmedi. Thüringen veri koruma kurumu yaklaşık 26,5 milyon kullanıcıdan söz ediyor; Yazio bu rakamı önlem amacıyla bilgilendirilen kişi sayısı olarak tanımlıyor."
+      }
+    },
+    {
+      "id": "australie-cyberattaques-groupes-criminels",
+      "region": "world",
+      "vertical": "other",
+      "title": "Australie : la vague de cyberattaques attribuée à des groupes criminels, pas à des États",
+      "summary": "Le Centre australien de cybersécurité estime que les intrusions qui ont touché ce mois-ci des dizaines d’entreprises et d’institutions sont l’œuvre de réseaux criminels étrangers motivés par l’argent. Parmi les cibles figurent Woolworths, dont les données d’environ 14 millions de clients ont été exposées, ainsi qu’Australia Post et Bunnings. Le Premier ministre Anthony Albanese a jugé l’ampleur des attaques sans précédent.",
+      "source_name": "SecurityWeek (Associated Press)",
+      "source_url": "https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/",
+      "en": {
+        "title": "Australia: wave of cyberattacks blamed on criminal groups, not states",
+        "summary": "The Australian Cyber Security Centre says the breaches that hit dozens of businesses and institutions this month were carried out by overseas criminal syndicates driven by money. Targets include Woolworths, where records of about 14 million customers were exposed, as well as Australia Post and Bunnings. Prime Minister Anthony Albanese called the scale of the attacks unprecedented."
+      },
+      "ar": {
+        "title": "أستراليا: موجة الهجمات السيبرانية من فعل عصابات إجرامية لا دول",
+        "summary": "يرى المركز الأسترالي للأمن السيبراني أنّ عمليات الاختراق التي طالت هذا الشهر عشرات الشركات والمؤسسات تقف وراءها شبكات إجرامية أجنبية تبحث عن الربح المالي. ومن بين المستهدَفين سلسلة Woolworths التي كُشفت بيانات نحو 14 مليون من حرفائها، إلى جانب Australia Post وBunnings. ووصف رئيس الوزراء أنتوني ألبانيزي حجم الهجمات بأنّه غير مسبوق."
+      },
+      "tr": {
+        "title": "Avustralya: siber saldırı dalgası devletlere değil suç örgütlerine bağlandı",
+        "summary": "Avustralya Siber Güvenlik Merkezi, bu ay onlarca şirket ve kurumu etkileyen sızmaların para peşindeki yabancı suç örgütlerince gerçekleştirildiğini değerlendiriyor. Hedefler arasında yaklaşık 14 milyon müşterisinin kayıtları açığa çıkan Woolworths’ün yanı sıra Australia Post ve Bunnings de yer alıyor. Başbakan Anthony Albanese saldırıların boyutunu benzeri görülmemiş olarak nitelendirdi."
+      }
+    },
+    {
+      "id": "mistral-discovery-recherche",
+      "region": "europe",
+      "vertical": "ai",
+      "title": "Mistral AI crée Mistral Discovery, une équipe dédiée à la recherche scientifique",
+      "summary": "La société française a présenté Mistral Discovery, une équipe de 12 scientifiques chargée de rendre ses modèles plus utiles à la recherche, qu’elle compte agrandir nettement en 2027. Selon Mistral, son modèle Mistral 5 Flash a répondu juste à toutes les questions de l’Olympiade internationale de mathématiques 2026 pour moins d’un dollar. L’entreprise prépare aussi un modèle entraîné sur des simulations de collisions du LHC, après une lettre d’intention signée avec le CERN en octobre.",
+      "source_name": "Webrazzi",
+      "source_url": "https://webrazzi.com/2026/12/23/mistral-ai-bilimsel-arastirmalara-odaklanan-yeni-ekibi-mistral-discoveryyi-duyurdu/",
+      "en": {
+        "title": "Mistral AI sets up Mistral Discovery, a team dedicated to scientific research",
+        "summary": "The French company has unveiled Mistral Discovery, a team of 12 scientists tasked with making its models more useful for research, which it plans to expand significantly in 2027. According to Mistral, its Mistral 5 Flash model answered every question of the 2026 International Mathematical Olympiad correctly for less than one dollar. The company is also preparing a model trained on simulations of LHC collisions, following a letter of intent signed with CERN in October."
+      },
+      "ar": {
+        "title": "Mistral AI تؤسّس Mistral Discovery، فريقًا مخصّصًا للبحث العلمي",
+        "summary": "كشفت الشركة الفرنسية عن Mistral Discovery، وهو فريق يضمّ 12 عالمًا مكلّفًا بجعل نماذجها أنفع للبحث العلمي، وتعتزم توسيعه بشكل كبير في 2027. وبحسب Mistral، أجاب نموذجها Mistral 5 Flash إجابة صحيحة عن جميع أسئلة الأولمبياد الدولي للرياضيات 2026 بكلفة تقلّ عن دولار واحد. كما تُعِدّ الشركة نموذجًا يُدرَّب على محاكاة تصادمات مصادم الهدرونات الكبير، إثر خطاب نوايا وُقّع مع CERN في أكتوبر."
+      },
+      "tr": {
+        "title": "Mistral AI, bilimsel araştırmaya odaklanan Mistral Discovery ekibini kurdu",
+        "summary": "Fransız şirket, modellerini araştırma için daha yararlı hâle getirmekle görevli 12 bilim insanından oluşan Mistral Discovery ekibini tanıttı ve ekibi 2027’de önemli ölçüde büyütmeyi planlıyor. Mistral’e göre Mistral 5 Flash modeli, 2026 Uluslararası Matematik Olimpiyatı’nın tüm sorularını bir dolardan az maliyetle doğru yanıtladı. Şirket ayrıca ekimde CERN ile imzalanan niyet mektubunun ardından LHC çarpışma simülasyonlarıyla eğitilecek bir model hazırlıyor."
+      }
+    },
+    {
+      "id": "grammarly-accord-3-5-millions",
+      "region": "americas",
+      "vertical": "ai",
+      "title": "Grammarly paiera jusqu’à 3,5 millions de dollars pour avoir utilisé des noms d’auteurs sans accord",
+      "summary": "Superhuman, maison mère de Grammarly, a conclu un accord dans une action collective visant la fonction Expert Review, qui affichait sans autorisation des noms de journalistes, d’écrivains et d’universitaires. L’entreprise versera entre 3 et 3,5 millions de dollars, sous réserve de l’approbation du tribunal. Selon les documents judiciaires, la fonction a servi dans 802 000 sessions et a affiché environ 279 000 noms différents.",
+      "source_name": "Webrazzi",
+      "source_url": "https://webrazzi.com/2026/12/23/grammarly-yazarlarin-isimlerini-izinsiz-kullandigi-icin-35-milyon-dolara-kadar-odeme-yapacak/",
+      "en": {
+        "title": "Grammarly to pay up to $3.5 million for using authors’ names without consent",
+        "summary": "Superhuman, Grammarly’s parent company, has reached a settlement in a class action over its Expert Review feature, which displayed the names of journalists, writers and academics without permission. The company will pay between $3 million and $3.5 million, subject to court approval. According to court documents, the feature was used in 802,000 sessions and showed about 279,000 different names."
+      },
+      "ar": {
+        "title": "Grammarly تدفع حتى 3.5 مليون دولار لاستعمالها أسماء كتّاب دون إذن",
+        "summary": "توصّلت Superhuman، الشركة الأم لـGrammarly، إلى تسوية في دعوى جماعية تخصّ ميزة “Expert Review” التي كانت تعرض أسماء صحفيين وكتّاب وأكاديميين دون إذنهم. وستدفع الشركة ما بين 3 و3.5 مليون دولار، شرط موافقة المحكمة. وبحسب وثائق المحكمة، استُعملت الميزة في 802 ألف جلسة وعرضت نحو 279 ألف اسم مختلف."
+      },
+      "tr": {
+        "title": "Grammarly, yazarların adlarını izinsiz kullandığı için 3,5 milyon dolara kadar ödeyecek",
+        "summary": "Grammarly’nin çatı şirketi Superhuman, gazeteci, yazar ve akademisyenlerin adlarını izinsiz gösteren Expert Review özelliğine karşı açılan toplu davada uzlaşmaya vardı. Şirket, mahkemenin onayına bağlı olarak 3 ila 3,5 milyon dolar ödeyecek. Mahkeme belgelerine göre özellik 802 bin oturumda kullanıldı ve yaklaşık 279 bin farklı ad gösterdi."
+      }
+    }
+  ]
+}
