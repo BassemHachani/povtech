@@ -40,6 +40,39 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  // weekly review (template 'week')
+  'La semaine tech': ['The week in tech', 'أسبوع التكنولوجيا', 'Teknoloji haftası'],
+  'en Afrique': ['in Africa', 'في إفريقيا', 'Afrika’da'],
+  'N°': ['No.', 'العدد', 'Sayı'],
+  '19 – 25 déc. 2026': ['19 – 25 Dec 2026', 'من 19 إلى 25 ديسمبر 2026', '19 – 25 Aralık 2026'],
+  '12 – 18 déc. 2026': ['12 – 18 Dec 2026', 'من 12 إلى 18 ديسمبر 2026', '12 – 18 Aralık 2026'],
+  '5 – 11 déc. 2026': ['5 – 11 Dec 2026', 'من 5 إلى 11 ديسمبر 2026', '5 – 11 Aralık 2026'],
+  '28 nov. – 4 déc. 2026': ['28 Nov – 4 Dec 2026', 'من 28 نوفمبر إلى 4 ديسمبر 2026', '28 Kasım – 4 Aralık 2026'],
+  'Fin novembre 2026': ['Late November 2026', 'موفّى نوفمبر 2026', 'Kasım 2026 sonu'],
+  'paie dans 3 pays voisins': ['pays in 3 neighbouring countries', 'يدفع في 3 بلدان مجاورة', '3 komşu ülkede ödeme'],
+  '50 M€': ['€50M', '50 مليون €', '50 milyon €'],
+  'pour les réseaux de Yas': ['for Yas networks', 'لشبكات Yas', 'Yas şebekeleri için'],
+  '400 M$': ['$400M', '400 مليون $', '400 milyon $'],
+  'pour les mini-réseaux solaires': ['for solar mini-grids', 'للشبكات الشمسية الصغرى', 'güneş mini şebekeleri için'],
+  '100 M$': ['$100M', '100 مليون $', '100 milyon $'],
+  'pour le solaire Energy Valley': ['for Energy Valley solar', 'لمشروع وادي الطاقة الشمسي', 'Energy Valley güneş projesi'],
+  '34,5 M$': ['$34.5M', '34.5 مليون $', '34,5 milyon $'],
+  'levés par la fintech Axis': ['raised by fintech Axis', 'جمعتها شركة Axis المالية', 'fintek Axis’in yatırımı'],
+  'Darija': ['Darija', 'الدارجة', 'Darija'],
+  'transcrite par l’IA de Mistral': ['transcribed by Mistral’s AI', 'تفرّغها نماذج Mistral', 'Mistral yapay zekâsıyla yazıya'],
+  '16 MW': ['16 MW', '16 ميغاواط', '16 MW'],
+  'un data center change de mains': ['a data centre changes hands', 'مركز بيانات يغيّر مالكه', 'veri merkezi el değiştirdi'],
+  'levés en 11 mois en Afrique': ['raised in 11 months in Africa', 'جُمعت في إفريقيا خلال 11 شهرًا', 'Afrika’da 11 ayda yatırım'],
+  'de fibre optique en chantier': ['of fibre under way', 'من الألياف البصرية قيد الإنجاز', 'fiber hattı yapımda'],
+  '−85 %': ['−85%', '−85%', '−%85'],
+  'sur le prix de l’interconnexion': ['off interconnection fees', 'في كلفة الربط البيني', 'ara bağlantı ücretinde'],
+  '737 M ZAR': ['ZAR 737M', '737 مليون راند', '737 milyon rand'],
+  'pour les VTC électriques': ['for electric ride-hailing', 'للنقل الكهربائي عبر التطبيقات', 'elektrikli araç çağırma için'],
+  'loués en livres égyptiennes': ['rented in Egyptian pounds', 'تُؤجَّر بالجنيه المصري', 'Mısır lirasıyla kiralık'],
+  'Satellites': ['Satellites', 'أقمار صناعية', 'Uydular'],
+  'des règles claires en Zambie': ['clear rules in Zambia', 'قواعد واضحة في زامبيا', 'Zambiya’da net kurallar'],
+  'Zéro chèque': ['Zero cheques', 'بلا شيكات', 'Çeksiz devlet'],
+  'pour l’État au Soudan du Sud': ['for South Sudan’s government', 'لدى الدولة في جنوب السودان', 'Güney Sudan’da ödemeler'],
   'GHANA · TEST 5G': ['GHANA · 5G TEST', 'غانا · اختبار الجيل الخامس', 'GANA · 5G TESTİ'], 'KENYA · M-PESA SANS FRONTIÈRES': ['KENYA · M-PESA ACROSS BORDERS', 'كينيا · M-Pesa عابر للحدود', 'KENYA · SINIR ÖTESİ M-PESA'],
   '240 M$': ['$240M', '240 مليون $', '240 milyon $'], 'de fréquences 5G au Ghana': ['of 5G spectrum in Ghana', 'من ترددات الجيل الخامس في غانا', 'Gana’da 5G frekansı'],
   'de douane sur les panneaux': ['customs duty on panels', 'رسوم ديوانية على الألواح', 'panellerde gümrük vergisi'], '10 000 DT': ['10,000 TND', '10,000 دينار', '10.000 TND'], 'de déduction par installation': ['deduction per installation', 'طرح لكلّ تركيز', 'kurulum başına indirim'], '10 %': ['10%', '10%', '%10'],
@@ -161,7 +194,7 @@ const COVER_I18N = {
   'box 5G en 17 mois': ['5G home boxes in 17 months', 'موزّع 5G في 17 شهرًا', '17 ayda 5G modem'], '−178 000': ['−178,000', '−178 000', '−178.000'], 'abonnés ADSL': ['ADSL subscriptions', 'اشتراك ADSL', 'ADSL aboneliği'],
   '9,2 %': ['9.2%', '9,2 %', '%9,2'], 'de renouvelables': ['renewables', 'طاقات متجددة', 'yenilenebilir'], '35 %': ['35%', '35 %', '%35'], 'objectif 2030': ['2030 target', 'هدف 2030', '2030 hedefi'],
 };
-const PHOTO_KEYS = new Set(['t', 'a', 'b', 'photo', 'bg', 'lens', 'portrait', 'logo', 'illus']);
+const PHOTO_KEYS = new Set(['t', 'a', 'b', 'photo', 'bg', 'lens', 'portrait', 'logo', 'illus', 'on', 'no', 'color']);
 // credit line when the photo only illustrates the subject (a stock photo, not a news photo of the place or company named)
 const CREDIT_ILLUS = { fr: 'Photo d’illustration : Freepik', en: 'Illustrative photo: Freepik', ar: 'صورة توضيحية Freepik', tr: 'Temsili fotoğraf: Freepik' };
 const trS = (s, lang) => (lang === 'fr' || typeof s !== 'string') ? s : (COVER_I18N[s]?.[['en', 'ar', 'tr'].indexOf(lang)] ?? s);
@@ -171,10 +204,8 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
-  'la-semaine-tech-en-afrique-25-decembre-2026': { t: 'split',
-    a: 'f:cellphone-tower-with-clouds-background_1353-96', labelA: 'GHANA · TEST 5G',
-    b: 'f:high-angle-shot-buildings-cloudy-sky-captured-kenya-nairobi-samburu_181624-8111', labelB: 'KENYA · M-PESA SANS FRONTIÈRES',
-    badge: ['240 M$', 'de fréquences 5G au Ghana'] },
+  'la-semaine-tech-en-afrique-25-decembre-2026': { t: 'week', no: 5, color: '#d8ff48', dates: '19 – 25 déc. 2026', on: ['GH', 'SN', 'KE', 'NG', 'ET', 'ZA'],
+    facts: [['gh', '240 M$', 'de fréquences 5G au Ghana'], ['ke', 'M-Pesa', 'paie dans 3 pays voisins'], ['sn', '50 M€', 'pour les réseaux de Yas']] },
   'solaire-loi-de-finances-2027-douane-10-pourcent-deduction-10000-dinars': { t: 'diag',
     photo: 'f:solar-panels-roof-solar-cell_335224-1312', illus: true,
     stats: [['10 %', 'de douane sur les panneaux'], ['10 000 DT', 'de déduction par installation'], ['1er janv. 2027', 'entrée en vigueur']], source: 'Tunisie · loi de finances 2027' },
@@ -190,10 +221,8 @@ const COVERS = {
   'tunisie-redevance-gaz-algerien-moins-17-pourcent-deficit-energie': { t: 'diag',
     photo: 'f:yellow-gas-pipe-with-valve_169016-4330',
     stats: [['−17 %', 'redevance sur le gaz algérien'], ['−7 %', 'de ressources nationales en gaz'], ['12 978 MDT', 'de déficit énergétique']], source: 'Tunisie · fin octobre 2026 · ONEM' },
-  'la-semaine-tech-en-afrique-18-decembre-2026': { t: 'split',
-    a: 'f:pyramids-giza-oldest-funerary-monument-world-cairo-egypt_181624-35688', labelA: 'ÉGYPTE · SOLAIRE + BATTERIES',
-    b: 'f:post-with-solar-panels-middle-nowhere_657883-712', labelB: 'NIGERIA · MINI-RÉSEAUX',
-    badge: ['500 M$', 'de la BAD en 2 jours'] },
+  'la-semaine-tech-en-afrique-18-decembre-2026': { t: 'week', no: 4, color: '#3ddc97', dates: '12 – 18 déc. 2026', on: ['EG', 'NG', 'ET', 'GH', 'KE'],
+    facts: [['ng', '400 M$', 'pour les mini-réseaux solaires'], ['eg', '100 M$', 'pour le solaire Energy Valley'], ['eg', '34,5 M$', 'levés par la fintech Axis']] },
   'pme-tunisiennes-potentiel-solaire-1818-gwh-674-millions-dinars': { t: 'diag',
     photo: 'f:solar-panels-roof-solar-cell_335224-1324',
     stats: [['1 818 GWh', 'par an sur les toits des PME'], ['674 MDT', 'd’économies possibles'], ['3,45 ans', 'de retour sur investissement']], source: 'Tunisie · étude Chams, ANME · BAD' },
@@ -225,10 +254,8 @@ const COVERS = {
     a: 'f:aerial-view-solar-power-plant_661209-40', labelA: 'SOLAIRE · 50 MW',
     b: 'f:date-palms-oasis-sahara-desert_268835-1300', labelB: 'PUITS · 43 MDT DE DETTES',
     badge: ['−12 %', 'de dattes à Tozeur'] },
-  'la-semaine-tech-en-afrique-11-decembre-2026': { t: 'split',
-    a: 'f:beautiful-shot-hassan-tower-rabat-morocco_181624-44514', labelA: 'MAROC · IA EN DARIJA',
-    b: 'f:corridor-server-room-data-center_181624-61663', labelB: 'JOHANNESBURG · DATA CENTER',
-    badge: ['3,28 Md$', 'levés en 11 mois'] },
+  'la-semaine-tech-en-afrique-11-decembre-2026': { t: 'week', no: 3, color: '#b79bff', dates: '5 – 11 déc. 2026', on: ['MA', 'ZA', 'KE', 'NG', 'GH', 'UG'],
+    facts: [['ma', 'Darija', 'transcrite par l’IA de Mistral'], ['za', '16 MW', 'un data center change de mains'], ['', '3,28 Md$', 'levés en 11 mois en Afrique']] },
   'fwa-tunisie-orange-depasse-tunisie-telecom-456-000-abonnements': { t: 'diag',
     photo: 'f:5g-snap-cubes-near-wireless-router_23-2148295868',
     stats: [['456 224', 'box 5G · oct. 2026'], ['+183 %', 'en un an'], ['Orange 2e', 'devant Tunisie Telecom']], source: 'Tunisie · données INT' },
@@ -286,14 +313,10 @@ const COVERS = {
   'l-ia-dans-les-medias-comment-pov-tech-l-utilise': { t: 'diag',
     photo: 'l:female-journalist-taking-interview-her-cameraman.jpg',
     chips: ['Recherche', 'Rédaction', 'Traduction', 'Illustration'], source: 'Nos règles : pas de fausses citations, pas de fausses images' },
-  'la-semaine-tech-en-afrique-04-decembre-2026': { t: 'split',
-    a: 'f:beautiful-optical-fiber-detail_23-2149182565', labelA: 'FIBRE · NIGERIA',
-    b: 'f:two-charging-electric-cars-charge-station-city_1268-17712', labelB: 'VTC ÉLECTRIQUES · AFRIQUE DU SUD',
-    badge: ['90 000 km', 'de fibre optique'] },
-  'la-semaine-tech-en-afrique-28-novembre-2026': { t: 'split',
-    a: 'f:pyramids-giza-oldest-funerary-monument-world-cairo-egypt_181624-35688', labelA: 'LE CAIRE · GPU',
-    b: 'f:wide-angle-shot-white-satellite-dishes-roof-building_181624-11451', labelB: 'ZAMBIE · SATELLITES',
-    badge: ['5 pays', 'à la une'] },
+  'la-semaine-tech-en-afrique-04-decembre-2026': { t: 'week', no: 2, color: '#ffb547', dates: '28 nov. – 4 déc. 2026', on: ['NG', 'KE', 'ZA', 'GH', 'EG', 'DZ'],
+    facts: [['ng', '90 000 km', 'de fibre optique en chantier'], ['ke', '−85 %', 'sur le prix de l’interconnexion'], ['za', '737 M ZAR', 'pour les VTC électriques']] },
+  'la-semaine-tech-en-afrique-28-novembre-2026': { t: 'week', no: 1, color: '#55e3eb', dates: 'Fin novembre 2026', on: ['EG', 'ZM', 'SS', 'NG', 'ZA', 'GH'],
+    facts: [['eg', 'GPU', 'loués en livres égyptiennes'], ['zm', 'Satellites', 'des règles claires en Zambie'], ['ss', 'Zéro chèque', 'pour l’État au Soudan du Sud']] },
   'proverdy-mesurer-le-carbone-des-entreprises-tunisiennes': { t: 'full',
     photo: 'f:aerial-view-dense-green-coniferous-forest_84443-73794',
     badge: ['Startup', 'de l’année 2026'], sub: 'Tunisie · bilan carbone · IA' },
@@ -449,8 +472,53 @@ async function logoPanel(src, { left, top, w, h, pad = 26 }) {
   return [{ input: panel, left, top }, { input: logo, left: left + Math.round((w - m.width) / 2), top: top + Math.round((h - m.height) / 2) }];
 }
 
-// ---------- the five compositions ----------
+// ---------- map of Africa for the weekly review (same outlines as the home page) ----------
+const MAP = (() => {
+  const g = fs.readFileSync(path.join(here, '../src/index.html'), 'utf8').match(/<g class="map-countries"[\s\S]*?<\/g>/)?.[0] || '';
+  return Object.fromEntries([...g.matchAll(/<path[^>]*data-iso="([A-Z]+)"[^>]*>/g)].map(m => [m[1], m[0].match(/ d="([^"]+)"/)[1]]));
+})();
+
+// ---------- the compositions ----------
 const T = {
+  // the weekly review: no photo, a map of Africa with the countries of the week lit up, the dates and three key facts.
+  // One colour and one issue number per week, so each cover is unique and the series stays recognisable.
+  // `tall` draws the same cover in 9:16 (1080×1920) for the reel, the stories and the video thumbnail.
+  async week(c, a, tall = false) {
+    const w = tall ? 1080 : W, h = tall ? 1920 : H, acc = c.color, rtl = CUR === 'ar';
+    // map box and text column: the text is on the reading side (right in Arabic), the map on the other
+    const m = tall ? { x: 150, y: 470, s: 1.86 } : { x: rtl ? 40 : 800, y: 70, s: 1.86 };
+    const tx = tall ? 84 : rtl ? 860 : 90, tw = tall ? 912 : 650;
+    const X = tx + (rtl ? tw : 0), anchor = rtl ? 'end' : 'start', dir = rtl ? -1 : 1;
+    const land = Object.entries(MAP).map(([k, d]) => `<path d="${d}" fill="${c.on.includes(k) ? acc : '#17305a'}" stroke="${c.on.includes(k) ? C.night : '#3f6c92'}" stroke-width="${c.on.includes(k) ? 1.2 : 0.6}"/>`).join('');
+    const lit = c.on.map(k => MAP[k] ? `<path d="${MAP[k]}" fill="${acc}"/>` : '').join('');
+    const cx = m.x + 210 * m.s, cy = m.y + 205 * m.s;
+    const grid = Array.from({ length: Math.ceil(w / 60) }, (_, i) => `<path d="M${i * 60} 0V${h}"/>`).join('') + Array.from({ length: Math.ceil(h / 60) }, (_, i) => `<path d="M0 ${i * 60}H${w}"/>`).join('');
+    const rings = [300, 390, 480].map((r, i) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${acc}" stroke-opacity="${0.26 - i * 0.07}" stroke-width="2"${i === 1 ? ' stroke-dasharray="4 14"' : ''}/>`).join('');
+    const no = `${c.issue} ${c.no}`;
+    const ts = tall ? 96 : 76, t1 = fit(F.display, c.name[0], ts, tw), t2 = fit(F.display, c.name[1], ts, tw);
+    const top = tall ? 300 : 118;
+    const pl = pill(rtl ? no : no.toUpperCase(), X, tall ? 214 : 72, { bg: acc, size: tall ? 28 : 22, anchor });
+    const y1 = top + (tall ? 80 : 88);
+    let out = pl.svg + txt(F.display, c.name[0], X, y1, t1, C.white, { anchor }) + txt(F.display, c.name[1], X, y1 + ts * 1.14, t2, acc, { anchor });
+    const dates = txt(F.semi, c.dates, X + dir * (pl.w + 22), (tall ? 214 : 72) + (tall ? 38 : 30), tall ? 32 : 26, C.mist, { anchor });
+    // three facts: flag, figure, label
+    const fy = tall ? 1278 : 408, fh = tall ? 150 : 142, gap = tall ? 14 : 14, flags = [];
+    c.facts.forEach(([flag, n, l], i) => {
+      const y = fy + i * (fh + gap), fw = tall ? 116 : 100, fhh = fw * 0.75, fx = rtl ? tx + tw - 26 - fw : tx + 26, x2 = rtl ? fx - 26 : fx + fw + 26, room = tw - fw - 78;
+      out += `<rect x="${tx}" y="${y}" width="${tw}" height="${fh}" rx="24" fill="#0f1d3d" fill-opacity=".9" stroke="${acc}" stroke-opacity=".38" stroke-width="2"/><rect x="${rtl ? tx + tw - 8 : tx}" y="${y + 24}" width="8" height="${fh - 48}" rx="4" fill="${acc}"/>`
+        + txt(F.display, n, x2, y + fh * 0.5, fit(F.display, n, tall ? 58 : 52, room), acc, { anchor }) + txt(F.semi, l, x2, y + fh * 0.8, fit(F.semi, l, tall ? 31 : 27, room), C.white, { anchor });
+      if (flag) flags.push({ flag, x: Math.round(fx), y: Math.round(y + (fh - fhh) / 2), w: fw, h: Math.round(fhh) });
+      else out += `<svg x="${fx}" y="${y + (fh - fw) / 2}" width="${fw}" height="${fw}" viewBox="0 0 420 410">${Object.values(MAP).map(d => `<path d="${d}" fill="${acc}"/>`).join('')}</svg>`;
+    });
+    const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs>
+      <radialGradient id="r" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${tall ? 900 : 820}"><stop offset="0" stop-color="#1b3f6e"/><stop offset=".55" stop-color="#101f42"/><stop offset="1" stop-color="${C.night}"/></radialGradient></defs>
+      <rect width="${w}" height="${h}" fill="url(#r)"/><g stroke="#fff" stroke-opacity=".035">${grid}</g>${rings}
+      <g transform="translate(${m.x} ${m.y}) scale(${m.s})">${land}</g></svg>`);
+    const glow = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><g transform="translate(${m.x} ${m.y}) scale(${m.s})">${lit}</g></svg>`)).blur(20).png().toBuffer();
+    const front = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${out}${dates}${tall ? `<svg x="84" y="96" width="318" height="84" viewBox="0 -6 498 132">${LOGO}</svg>` : brand(rtl ? 90 : 90, 938)}</svg>`);
+    const fl = await Promise.all(flags.map(async f => ({ left: f.x, top: f.y, input: await sharp(fs.readFileSync(path.join('node_modules/flag-icons/flags/4x3', f.flag + '.svg'))).resize(f.w, f.h, { fit: 'fill' }).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${f.w}" height="${f.h}"><rect width="${f.w}" height="${f.h}" rx="12"/></svg>`), blend: 'dest-in' }]).png().toBuffer() })));
+    return [layer(bg), layer(glow), layer(front), ...fl];
+  },
   // two places side by side, cut by a diagonal in the pillar colour, an arc between them and a key figure
   async split(c, a) {
     const t = title(a.title, 90, 610, 1220, 60, 3);
@@ -559,8 +627,10 @@ for (const [slug, c] of Object.entries(COVERS)) {
     const kicker = lang === 'fr' ? `${PILLAR[v]} · ${kind}` : `${PILLAR_I18N[lang][v]} · ${KIND_I18N[kind]?.[li] ?? kind}`;
     const a = { title: (lang === 'fr' ? art.title : art[lang]?.title) || art.title, acc: ACCENT[v], kicker: lang === 'tr' ? kicker.toLocaleUpperCase('tr') : kicker.toUpperCase() };
     const cl = Object.fromEntries(Object.entries(c).map(([k, x]) => [k, trC(x, lang, k)]));
+    if (c.t === 'week') Object.assign(cl, { issue: trS('N°', lang), name: [trS('La semaine tech', lang), trS('en Afrique', lang)] });
     try {
       const layers = await T[c.t](cl, a);
+      if (c.t === 'week') fs.writeFileSync(path.join(dir, `${slug}-reel${lang === 'fr' ? '' : '-' + lang}.jpg`), await sharp({ create: { width: 1080, height: 1920, channels: 3, background: C.night } }).composite(await T.week(cl, a, true)).jpeg({ quality: 84, mozjpeg: true }).toBuffer());
       const buf = await sharp({ create: { width: W, height: H, channels: 3, background: C.night } }).composite(layers).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
       fs.writeFileSync(path.join(dir, slug + (lang === 'fr' ? '' : '-' + lang) + '.jpg'), buf); if (lang === 'fr') built++;
     } catch (err) { console.warn(`Cover not built (${err.message}): ${slug} [${lang}]`); }

@@ -173,7 +173,8 @@ Chaque brouillon reçoit une couverture générée par `scripts/covers.mjs`, dan
    - `split` : deux lieux ou deux situations à comparer (`a`, `labelA`, `b`, `labelB`, `badge`) ;
    - `lens` : un sujet, un objet (`lens`, `chips`, `sub`) ;
    - `card` : un chiffre ou une liste (`stats`, `stamp`, `chips`) ;
-   - `full` : une grande photo (`photo`, `badge`, `sub`).
+   - `full` : une grande photo (`photo`, `badge`, `sub`) ;
+   - `week` : **réservé et obligatoire pour la revue « La semaine tech en Afrique »** (décision du 25 décembre 2026). Pas de photo : carte de l'Afrique avec les pays de la semaine allumés (`on` : codes ISO des pays traités), `dates`, 3 `facts` (`[drapeau, chiffre, libellé]`, drapeau vide = tout le continent), `no` = numéro de la semaine (n° 5 = 25 décembre 2026, puis +1 chaque semaine) et `color` différente de la semaine d'avant (palette : `#d8ff48`, `#3ddc97`, `#b79bff`, `#ffb547`, `#55e3eb`, `#ff7ad9`). La version verticale 9:16 pour le reel et les stories est créée en même temps : `<slug>-reel.jpg`, `-reel-ar.jpg`, etc.
    S'inspirer d'une entrée existante du même modèle. Textes courts : 1 à 4 mots par libellé.
 3. **Traductions** : ajouter chaque texte français de la couverture dans `COVER_I18N` avec ses versions `[anglais, arabe, turc]`. Pas de parenthèses ni de guillemets dans l'arabe (utiliser « · »). Les noms propres et chiffres identiques dans toutes les langues peuvent être omis.
 4. **Vérifier** : `COVERS_OFFLINE=1 npm run build` doit afficher `Covers built` sans « Cover not built ». Les photos ne se chargent pas dans le bac à sable (fond bleu uni) : c'est normal, elles se chargent lors de la publication sur GitHub.
