@@ -40,6 +40,7 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  'de douane sur les panneaux': ['customs duty on panels', 'رسوم ديوانية على الألواح', 'panellerde gümrük vergisi'], '10 000 DT': ['10,000 TND', '10,000 دينار', '10.000 TND'], 'de déduction par installation': ['deduction per installation', 'طرح لكلّ تركيز', 'kurulum başına indirim'], '10 %': ['10%', '10%', '%10'],
   '910 GWh': ['910 GWh', '910 غيغاواط ساعة', '910 GWh'], 'solaire autoproduit en 10 mois': ['self-generated solar in 10 months', 'إنتاج ذاتي شمسي في 10 أشهر', '10 ayda öz üretim güneş'],
   '+46 %': ['+46%', '+46%', '+%46'], '557 MW': ['557 MW', '557 ميغاواط', '557 MW'], 'sur les toits des ménages': ['on household rooftops', 'على أسطح المساكن', 'hane çatılarında'],
   '1 200 MW': ['1,200 MW', '1,200 ميغاواط', '1.200 MW'], 'manquants à la pointe': ['short at the peak', 'ناقصة في الذروة', 'zirvede eksik'],
@@ -168,6 +169,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'solaire-loi-de-finances-2027-douane-10-pourcent-deduction-10000-dinars': { t: 'diag',
+    photo: 'f:solar-panels-roof-solar-cell_335224-1312', illus: true,
+    stats: [['10 %', 'de douane sur les panneaux'], ['10 000 DT', 'de déduction par installation'], ['1er janv. 2027', 'entrée en vigueur']], source: 'Tunisie · loi de finances 2027' },
   'autoproduction-solaire-910-gwh-plus-46-pourcent-eolien-steg-divise-par-deux': { t: 'diag',
     photo: 'f:aerial-view-private-houses-with-solar-panels-roofs_181624-14567', illus: true,
     stats: [['910 GWh', 'solaire autoproduit en 10 mois'], ['+46 %', 'en un an'], ['557 MW', 'sur les toits des ménages']], source: 'Tunisie · fin octobre 2026 · ONEM' },

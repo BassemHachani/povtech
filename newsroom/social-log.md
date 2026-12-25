@@ -28,7 +28,7 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-16 | atb-tappy-smartphone-terminal-de-paiement-45-900-tpe | Facebook | FR | 10:32 |
 | 2026-12-16 | atb-tappy-smartphone-terminal-de-paiement-45-900-tpe | Facebook | AR | 10:37 |
 | 2026-12-16 | daqiqa-tech-atb-tappy (Reel vidéo) | Facebook | AR | 20:00 — NON publié : limite du compte Metricool atteinte |
-| 2026-12-18 | tunisie-algerie-500-mw-electricite-ete-2027 | Facebook | FR | 08:10 |
+| 2026-12-18 | tunisie-algerie-500-mw-electricite-ete-2027 | Facebook | FR | 08:10 — NON publié : erreur Metricool « account limit » |
 | 2026-12-18 | tunisie-algerie-500-mw-electricite-ete-2027 | Facebook | AR | 08:15 |
 | 2026-12-18 | pme-tunisiennes-potentiel-solaire-1818-gwh-674-millions-dinars | Facebook | FR | 21:32 |
 | 2026-12-18 | pme-tunisiennes-potentiel-solaire-1818-gwh-674-millions-dinars | Facebook | AR | 21:37 |
@@ -36,3 +36,5 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-21 | tunisie-redevance-gaz-algerien-moins-17-pourcent-deficit-energie | Facebook | AR | 09:36 |
 | 2026-12-22 | afrique-reseaux-electriques-75-milliards-aie | Facebook | FR | 13:31 |
 | 2026-12-22 | afrique-reseaux-electriques-75-milliards-aie | Facebook | AR | 13:36 |
+| 2026-12-25 | autoproduction-solaire-910-gwh-plus-46-pourcent-eolien-steg-divise-par-deux | Facebook | FR | 08:10 — NON publié : erreur Metricool « account limit » |
+| 2026-12-25 | autoproduction-solaire-910-gwh-plus-46-pourcent-eolien-steg-divise-par-deux | Facebook | AR | 08:15 — programmé ; même limite Metricool, échec probable |
