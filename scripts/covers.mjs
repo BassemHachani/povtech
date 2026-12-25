@@ -40,6 +40,8 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  'GHANA · TEST 5G': ['GHANA · 5G TEST', 'غانا · اختبار الجيل الخامس', 'GANA · 5G TESTİ'], 'KENYA · M-PESA SANS FRONTIÈRES': ['KENYA · M-PESA ACROSS BORDERS', 'كينيا · M-Pesa عابر للحدود', 'KENYA · SINIR ÖTESİ M-PESA'],
+  '240 M$': ['$240M', '240 مليون $', '240 milyon $'], 'de fréquences 5G au Ghana': ['of 5G spectrum in Ghana', 'من ترددات الجيل الخامس في غانا', 'Gana’da 5G frekansı'],
   'de douane sur les panneaux': ['customs duty on panels', 'رسوم ديوانية على الألواح', 'panellerde gümrük vergisi'], '10 000 DT': ['10,000 TND', '10,000 دينار', '10.000 TND'], 'de déduction par installation': ['deduction per installation', 'طرح لكلّ تركيز', 'kurulum başına indirim'], '10 %': ['10%', '10%', '%10'],
   '910 GWh': ['910 GWh', '910 غيغاواط ساعة', '910 GWh'], 'solaire autoproduit en 10 mois': ['self-generated solar in 10 months', 'إنتاج ذاتي شمسي في 10 أشهر', '10 ayda öz üretim güneş'],
   '+46 %': ['+46%', '+46%', '+%46'], '557 MW': ['557 MW', '557 ميغاواط', '557 MW'], 'sur les toits des ménages': ['on household rooftops', 'على أسطح المساكن', 'hane çatılarında'],
@@ -169,6 +171,10 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'la-semaine-tech-en-afrique-25-decembre-2026': { t: 'split',
+    a: 'f:cellphone-tower-with-clouds-background_1353-96', labelA: 'GHANA · TEST 5G',
+    b: 'f:high-angle-shot-buildings-cloudy-sky-captured-kenya-nairobi-samburu_181624-8111', labelB: 'KENYA · M-PESA SANS FRONTIÈRES',
+    badge: ['240 M$', 'de fréquences 5G au Ghana'] },
   'solaire-loi-de-finances-2027-douane-10-pourcent-deduction-10000-dinars': { t: 'diag',
     photo: 'f:solar-panels-roof-solar-cell_335224-1312', illus: true,
     stats: [['10 %', 'de douane sur les panneaux'], ['10 000 DT', 'de déduction par installation'], ['1er janv. 2027', 'entrée en vigueur']], source: 'Tunisie · loi de finances 2027' },
