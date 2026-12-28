@@ -38,3 +38,5 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-22 | afrique-reseaux-electriques-75-milliards-aie | Facebook | AR | 13:36 |
 | 2026-12-25 | autoproduction-solaire-910-gwh-plus-46-pourcent-eolien-steg-divise-par-deux | Facebook | FR | 08:10 — NON publié : erreur Metricool « account limit » |
 | 2026-12-25 | autoproduction-solaire-910-gwh-plus-46-pourcent-eolien-steg-divise-par-deux | Facebook | AR | 08:15 — programmé ; même limite Metricool, échec probable |
+| 2026-12-28 | solaire-loi-de-finances-2027-douane-10-pourcent-deduction-10000-dinars | Facebook | FR | 08:11 — NON publié : erreur Metricool « account limit » |
+| 2026-12-28 | solaire-loi-de-finances-2027-douane-10-pourcent-deduction-10000-dinars | Facebook | AR | 08:16 — programmé ; même limite Metricool, échec probable |

@@ -40,6 +40,9 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '640 MDT': ['TND 640M', '640 مليون دينار', '640 milyon dinar'], 'pour la turbine TG3': ['for the TG3 turbine', 'للتوربين TG3', 'TG3 türbini için'],
+  'à Borj El Amri': ['at Borj El Amri', 'في برج العامري', 'Borj El Amri’de'], 'juillet 2028': ['July 2028', 'جويلية 2028', 'Temmuz 2028'],
+  'mise en service au plus tard': ['latest commissioning', 'أقصى موعد للاستغلال', 'en geç devreye alma'], 'Tunisie · STEG · décembre 2026': ['Tunisia · STEG · December 2026', 'تونس · الستاغ · ديسمبر 2026', 'Tunus · STEG · Aralık 2026'],
   // weekly review (template 'week')
   'La semaine tech': ['The week in tech', 'أسبوع التكنولوجيا', 'Teknoloji haftası'],
   'en Afrique': ['in Africa', 'في إفريقيا', 'Afrika’da'],
@@ -204,6 +207,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'steg-borj-el-amri-330-mw-640-millions-dinars-2028': { t: 'diag',
+    photo: 'f:steel-pipelines-cables-plant_1359-978', illus: true, logo: 'l:logos/steg.png',
+    stats: [['640 MDT', 'pour la turbine TG3'], ['330 MW', 'à Borj El Amri'], ['juillet 2028', 'mise en service au plus tard']], source: 'Tunisie · STEG · décembre 2026' },
   'la-semaine-tech-en-afrique-25-decembre-2026': { t: 'week', no: 5, color: '#d8ff48', dates: '19 – 25 déc. 2026', on: ['GH', 'SN', 'KE', 'NG', 'ET', 'ZA'],
     facts: [['gh', '240 M$', 'de fréquences 5G au Ghana'], ['ke', 'M-Pesa', 'paie dans 3 pays voisins'], ['sn', '50 M€', 'pour les réseaux de Yas']] },
   'solaire-loi-de-finances-2027-douane-10-pourcent-deduction-10000-dinars': { t: 'diag',
