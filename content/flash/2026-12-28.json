@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-28",
+  "status": "published",
+  "items": [
+    {
+      "id": "nigeria-inec-couverture-mobile-elections",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Nigeria : la commission électorale demande une couverture mobile hors réseau électrique pour les scrutins de 2027",
+      "summary": "Le président de l’INEC, Joash Amupitan, a demandé le 21 décembre au régulateur NCC de pousser les opérateurs mobiles à s’équiper en diesel et en solaire plutôt que de dépendre du réseau électrique. Les élections présidentielle et législatives sont prévues le 16 janvier 2027. Selon la NCC, le taux de pénétration du haut débit atteignait 60,08 % en octobre 2026, loin de l’objectif de 70 % du plan national.",
+      "source_name": "Techpoint Africa",
+      "source_url": "https://techpoint.africa/news/inec-ncc-2027-coverage/",
+      "ar": {
+        "title": "نيجيريا: هيئة الانتخابات تطلب تغطية هاتفية لا تتوقف على الشبكة الكهربائية في اقتراع 2027",
+        "summary": "طالب رئيس الهيئة الوطنية المستقلة للانتخابات جواش أمبيتان، في 21 ديسمبر، هيئة الاتصالات NCC بحثّ المشغّلين على تأمين الديزل والطاقة الشمسية بدل الاعتماد على الشبكة الكهربائية. وتُجرى الانتخابات الرئاسية والتشريعية في 16 جانفي 2027. وبحسب الهيئة، بلغت نسبة انتشار النطاق العريض 60.08% في أكتوبر 2026، دون هدف 70% الذي حدّدته الخطة الوطنية."
+      },
+      "en": {
+        "title": "Nigeria: election body seeks off-grid mobile coverage for the 2027 polls",
+        "summary": "INEC chairman Joash Amupitan asked the regulator NCC on 21 December to push mobile operators to secure diesel and solar power rather than rely on the grid. Presidential and National Assembly elections are due on 16 January 2027. According to the NCC, broadband penetration stood at 60.08% in October 2026, short of the national plan’s 70% target."
+      },
+      "tr": {
+        "title": "Nijerya: Seçim kurulu 2027 seçimleri için şebekeden bağımsız mobil kapsama istiyor",
+        "summary": "INEC Başkanı Joash Amupitan, 21 Aralık’ta düzenleyici kurum NCC’den mobil operatörleri elektrik şebekesine güvenmek yerine dizel ve güneş enerjisi sağlamaya yönlendirmesini istedi. Cumhurbaşkanlığı ve meclis seçimleri 16 Ocak 2027’de yapılacak. NCC’ye göre geniş bant yaygınlığı Ekim 2026’da yüzde 60,08 ile ulusal planın yüzde 70 hedefinin altında kaldı."
+      }
+    },
+    {
+      "id": "tunisie-cmf-zero-papier",
+      "region": "tunisia",
+      "vertical": "fintech",
+      "title": "Tunisie : le Conseil du marché financier passe au dépôt numérique de ses documents réglementaires",
+      "summary": "Le CMF engage sa transition vers le « zéro papier », selon son premier rapport ESG. La démarche repose sur la numérisation des procédures réglementaires, le développement des échanges électroniques et de meilleures données. En 2025, le régulateur a consommé 748 rames de papier, soit 6,9 par agent.",
+      "source_name": "La Presse de Tunisie",
+      "source_url": "https://www.lapresse.tn/2026/12/27/marche-financier-tunisien-le-cmf-amorce-sa-transition-vers-le-zero-papier/",
+      "ar": {
+        "title": "تونس: هيئة السوق المالية تنتقل إلى الإيداع الرقمي لوثائقها الترتيبية",
+        "summary": "شرعت هيئة السوق المالية في التحوّل نحو “صفر ورق”، وفق تقريرها الأول حول المعايير البيئية والاجتماعية والحوكمة. ويقوم هذا التوجّه على رقمنة الإجراءات الترتيبية وتطوير المبادلات الإلكترونية وتحسين جودة المعطيات. وقد استهلكت الهيئة في 2025 ما يعادل 748 رزمة ورق، أي 6.9 رزمة لكل عون."
+      },
+      "en": {
+        "title": "Tunisia: the financial market regulator moves to digital filing of regulatory documents",
+        "summary": "The CMF is starting its shift to “zero paper”, according to its first ESG report. The plan rests on digitising regulatory procedures, expanding electronic exchanges and improving data quality. In 2025 the regulator used 748 reams of paper, or 6.9 per staff member."
+      },
+      "tr": {
+        "title": "Tunus: Sermaye piyasası düzenleyicisi mevzuat belgelerinde dijital başvuruya geçiyor",
+        "summary": "Tunus Sermaye Piyasası Kurulu (CMF), ilk ESG raporuna göre “sıfır kâğıt” dönüşümünü başlattı. Yaklaşım; mevzuat süreçlerinin dijitalleştirilmesine, elektronik yazışmaların geliştirilmesine ve veri kalitesinin artırılmasına dayanıyor. Kurum 2025’te 748 top kâğıt, yani çalışan başına 6,9 top kullandı."
+      }
+    },
+    {
+      "id": "mena-startups-bilan-2026-fintech",
+      "region": "mena",
+      "vertical": "fintech",
+      "title": "MENA : la fintech a levé plus de 2,2 milliards de dollars en 2026",
+      "summary": "Les fintechs de la région ont obtenu plus de 2,2 milliards de dollars en 102 opérations en 2026, soit un cinquième des accords de financement. Sur les onze premiers mois, les startups de la région ont levé environ 4,1 milliards de dollars en 474 opérations, dette comprise. La saoudienne Tabby a notamment porté sa valorisation à 6,5 milliards de dollars avec une série F de 233 millions.",
+      "source_name": "Arab News",
+      "source_url": "https://www.arabnews.com/startups/startup-2026-wrap-fintech-draws-22bn-as-mena-startup-funding-tops-4bn-3017655",
+      "ar": {
+        "title": "الشرق الأوسط وشمال إفريقيا: التكنولوجيا المالية تستقطب أكثر من 2.2 مليار دولار في 2026",
+        "summary": "حصلت شركات التكنولوجيا المالية في المنطقة على أكثر من 2.2 مليار دولار عبر 102 صفقة خلال 2026، أي خُمس صفقات التمويل. وجمعت الشركات الناشئة في المنطقة نحو 4.1 مليار دولار في 474 صفقة خلال الأشهر الأحد عشر الأولى، بما في ذلك التمويل بالدين. ورفعت شركة تابي السعودية تقييمها إلى 6.5 مليار دولار بجولة تمويل من الفئة F قيمتها 233 مليون دولار."
+      },
+      "en": {
+        "title": "MENA: fintech raised more than $2.2 billion in 2026",
+        "summary": "Fintech firms in the region secured more than $2.2 billion across 102 deals in 2026, a fifth of all funding agreements. Over the first eleven months, the region’s startups raised about $4.1 billion in 474 deals, including debt. Saudi Arabia’s Tabby lifted its valuation to $6.5 billion with a $233 million Series F."
+      },
+      "tr": {
+        "title": "MENA: Fintek 2026’da 2,2 milyar dolardan fazla yatırım aldı",
+        "summary": "Bölgedeki fintek şirketleri 2026’da 102 anlaşmayla 2,2 milyar dolardan fazla finansman sağladı; bu, tüm finansman anlaşmalarının beşte biri. Bölgedeki girişimler ilk on bir ayda borç finansmanı dahil 474 anlaşmayla yaklaşık 4,1 milyar dolar topladı. Suudi Tabby, 233 milyon dolarlık F serisi turuyla değerlemesini 6,5 milyar dolara çıkardı."
+      }
+    },
+    {
+      "id": "trump-ne-signera-pas-loi-puces",
+      "region": "americas",
+      "vertical": "ai",
+      "title": "États-Unis : Trump ne signera pas la loi sur les exportations de puces, mais la laissera avancer",
+      "summary": "Revenant sur ses propos de la veille de Noël, Donald Trump a écrit dimanche qu’il ne signerait pas l’Export Controls Modernization Act, jugé inutile et nuisible aux relations avec la Chine, tout en laissant le texte avancer. Le Sénat l’avait adopté à l’unanimité ce mois-ci, puis la Chambre, avec des majorités suffisantes pour surmonter un veto. Le président dispose de 10 jours, dimanches exclus, pour signer ou opposer son veto.",
+      "source_name": "CBS News",
+      "source_url": "https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/",
+      "ar": {
+        "title": "الولايات المتحدة: ترامب لن يوقّع قانون تصدير الرقائق لكنه سيتركه يمضي",
+        "summary": "تراجع دونالد ترامب عمّا قاله عشية عيد الميلاد، وكتب يوم الأحد أنه لن يوقّع قانون Export Controls Modernization Act، معتبرًا إياه غير ضروري ومضرًّا بالعلاقة مع الصين، مع السماح للنص بالمضيّ قدمًا. وكان مجلس الشيوخ قد صادق عليه بالإجماع هذا الشهر ثم مجلس النواب، بأغلبيتين تكفيان لتجاوز حق النقض. وأمام الرئيس 10 أيام، دون احتساب أيام الأحد، للتوقيع أو الاعتراض."
+      },
+      "en": {
+        "title": "US: Trump will not sign the chip export bill but will let it move forward",
+        "summary": "Reversing what he said on Christmas Eve, Donald Trump wrote on Sunday that he would not sign the Export Controls Modernization Act, calling it unnecessary and harmful to relations with China, while allowing it to move forward. The Senate passed it unanimously this month, followed by the House, both with veto-proof majorities. The president has 10 days, excluding Sundays, to sign or veto it."
+      },
+      "tr": {
+        "title": "ABD: Trump çip ihracatı yasasını imzalamayacak ama yolunu açık bırakacak",
+        "summary": "Noel arifesindeki sözlerinden dönen Donald Trump, pazar günü Export Controls Modernization Act’i gereksiz ve Çin ile ilişkilere zararlı bulduğu için imzalamayacağını, ancak yasanın ilerlemesine izin vereceğini yazdı. Senato yasayı bu ay oy birliğiyle kabul etmiş, ardından Temsilciler Meclisi de onaylamıştı; iki kanattaki çoğunluk da vetoyu aşmaya yetiyor. Başkanın imzalamak ya da veto etmek için pazar günleri hariç 10 günü var."
+      }
+    },
+    {
+      "id": "asie-pacifique-vague-fuites-donnees",
+      "region": "asia",
+      "vertical": "other",
+      "title": "Asie-Pacifique : une série de fuites de données touche le Japon, la Corée du Sud et Singapour",
+      "summary": "Au Japon, l’Agence numérique a indiqué le 25 décembre qu’une intrusion dans la plateforme Mynaportal pourrait avoir exposé les données de 300 000 personnes. Le même jour, les douanes sud-coréennes ont évoqué une attaque, soupçonnée d’être liée à l’IA, touchant environ 860 000 voyageurs. À Singapour, NHG Health et Synapxe ont signalé un accès non autorisé à un système interne concernant environ 1,1 million de personnes.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "ar": {
+        "title": "آسيا والمحيط الهادئ: سلسلة تسريبات بيانات تطال اليابان وكوريا الجنوبية وسنغافورة",
+        "summary": "أعلنت الوكالة الرقمية اليابانية في 25 ديسمبر أن اختراق منصة Mynaportal ربما كشف بيانات 300,000 شخص. وفي اليوم نفسه، تحدّثت الجمارك الكورية الجنوبية عن هجوم يُشتبه في ارتباطه بالذكاء الاصطناعي، قد يكون طال بيانات نحو 860,000 مسافر. وفي سنغافورة، أبلغت NHG Health وSynapxe عن نفاذ غير مرخّص إلى نظام داخلي يخصّ نحو 1.1 مليون شخص."
+      },
+      "en": {
+        "title": "Asia-Pacific: a string of data breaches hits Japan, South Korea and Singapore",
+        "summary": "Japan’s Digital Agency said on 25 December that a breach of the Mynaportal platform may have exposed data on 300,000 people. The same day, South Korean customs reported a suspected AI-linked attack that may have exposed about 860,000 travellers. In Singapore, NHG Health and Synapxe reported unauthorised access to an internal system covering about 1.1 million people."
+      },
+      "tr": {
+        "title": "Asya-Pasifik: Japonya, Güney Kore ve Singapur’da peş peşe veri sızıntıları",
+        "summary": "Japonya Dijital Ajansı 25 Aralık’ta, Mynaportal platformuna yönelik bir ihlalin 300 bin kişinin verilerini açığa çıkarmış olabileceğini açıkladı. Aynı gün Güney Kore gümrüğü, yapay zekâ bağlantılı olduğundan şüphelenilen bir saldırının yaklaşık 860 bin yolcuyu etkilemiş olabileceğini duyurdu. Singapur’da ise NHG Health ve Synapxe, yaklaşık 1,1 milyon kişiyi kapsayan bir iç sisteme yetkisiz erişim bildirdi."
+      }
+    },
+    {
+      "id": "google-gemini-interdit-affaiblir-cryptographie",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Google interdit l’usage de Gemini pour affaiblir les méthodes de chiffrement",
+      "summary": "Google va préciser dans sa politique d’usages interdits de l’IA générative qu’il est défendu d’utiliser ses modèles pour affaiblir les méthodes cryptographiques courantes. L’entreprise dit avoir commencé à déployer des garde-fous sur ses derniers modèles Gemini, après des consultations d’experts et des échanges avec le gouvernement américain. Selon elle, seules quelques requêtes seront touchées et les travaux défensifs, comme la migration post-quantique, restent possibles.",
+      "source_name": "Anadolu Ajansı",
+      "source_url": "https://www.aa.com.tr/tr/bilim-teknoloji/google-gemininin-kriptografik-yontemlerin-guvenligini-zayiflatmak-icin-kullanimini-kisitlayacak/4172829",
+      "ar": {
+        "title": "غوغل تحظر استخدام Gemini لإضعاف أساليب التشفير",
+        "summary": "ستوضّح غوغل في سياسة الاستخدامات المحظورة للذكاء الاصطناعي التوليدي أنه يُمنع استخدام نماذجها لإضعاف أساليب التشفير الشائعة. وتقول الشركة إنها بدأت نشر ضوابط على أحدث نماذج Gemini، بعد استشارة خبراء وتواصل مع الحكومة الأمريكية. ووفق الشركة، لن يمسّ ذلك سوى عدد محدود من الطلبات، وتبقى الأعمال الدفاعية، مثل الانتقال إلى التشفير ما بعد الكمّي، ممكنة."
+      },
+      "en": {
+        "title": "Google bars the use of Gemini to weaken encryption methods",
+        "summary": "Google will state in its generative AI prohibited use policy that using its models to weaken widely used cryptographic methods is banned. The company says it has begun deploying safeguards on its latest Gemini models, after consulting experts and talking with the US government. According to Google, only a limited number of requests will be affected, and defensive work such as post-quantum migration can continue."
+      },
+      "tr": {
+        "title": "Google, Gemini’nin şifreleme yöntemlerini zayıflatmak için kullanılmasını yasaklıyor",
+        "summary": "Google, üretken yapay zekâ yasaklı kullanım politikasında modellerinin yaygın kriptografik yöntemleri zayıflatmak için kullanılmasının yasak olduğunu daha açık biçimde belirtecek. Şirket, uzman görüşleri ve ABD hükümetiyle temasların ardından en yeni Gemini modellerinde önlemleri devreye almaya başladığını söylüyor. Google’a göre yalnızca sınırlı sayıda talep etkilenecek; kuantum sonrası şifrelemeye geçiş gibi savunma çalışmaları sürebilecek."
+      }
+    },
+    {
+      "id": "chine-profits-electronique-ia",
+      "region": "asia",
+      "vertical": "ai",
+      "title": "Chine : les bénéfices de la fabrication électronique doublent, portés par la demande liée à l’IA",
+      "summary": "Selon le Bureau national des statistiques, les bénéfices des grandes entreprises industrielles chinoises ont augmenté de 14,8 % sur un an de janvier à novembre. Ceux de la fabrication d’ordinateurs, d’équipements de communication et d’autres équipements électroniques ont progressé de 100 %, et ceux de la fabrication de haute technologie de 51,3 %. Anadolu relie cette hausse à la demande de processeurs et de mémoire pour l’IA.",
+      "source_name": "Anadolu Ajansı",
+      "source_url": "https://www.aa.com.tr/tr/bilim-teknoloji/cinde-yapay-zeka-talebi-elektronik-ve-yuksek-teknoloji-imalatinda-karliligi-artirdi/4172196",
+      "ar": {
+        "title": "الصين: أرباح صناعة الإلكترونيات تتضاعف بدفع من الطلب على الذكاء الاصطناعي",
+        "summary": "بحسب المكتب الوطني للإحصاء، ارتفعت أرباح المؤسسات الصناعية الصينية الكبرى بنسبة 14.8% على أساس سنوي بين جانفي ونوفمبر. وزادت أرباح صناعة الحواسيب ومعدّات الاتصال وسائر المعدّات الإلكترونية بنسبة 100%، وأرباح الصناعات عالية التقنية بنسبة 51.3%. وتربط وكالة الأناضول هذا الارتفاع بالطلب على المعالجات والذاكرة لتطبيقات الذكاء الاصطناعي."
+      },
+      "en": {
+        "title": "China: electronics manufacturing profits double on AI-driven demand",
+        "summary": "According to the National Bureau of Statistics, profits of China’s large industrial firms rose 14.8% year on year from January to November. Profits in computer, communication and other electronic equipment manufacturing rose 100%, and in high-tech manufacturing 51.3%. Anadolu links the increase to demand for processors and memory for AI."
+      },
+      "tr": {
+        "title": "Çin: Yapay zekâ talebiyle elektronik imalatında kârlar ikiye katlandı",
+        "summary": "Ulusal İstatistik Bürosu’na göre Çin’deki büyük sanayi işletmelerinin kârı ocak-kasım döneminde yıllık yüzde 14,8 arttı. Bilgisayar, iletişim ve diğer elektronik ekipman imalatında kârlar yüzde 100, yüksek teknoloji imalatında yüzde 51,3 yükseldi. Anadolu Ajansı bu artışı yapay zekâ için işlemci ve bellek talebine bağlıyor."
+      }
+    }
+  ]
+}
