@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-29",
+  "status": "published",
+  "items": [
+    {
+      "id": "tunisie-autorisations-photovoltaique-jort",
+      "region": "tunisia",
+      "vertical": "green",
+      "green_topic": "energy",
+      "title": "Tunisie : les autorisations d’exploitation de plusieurs centrales solaires publiées au JORT",
+      "summary": "Les autorisations d’exploitation de plusieurs projets photovoltaïques ont paru au Journal officiel n° 123 du 25 décembre 2026. Certains de ces projets avaient obtenu un accord de principe dès 2024 ou 2025. Le Groupement professionnel des énergies renouvelables salue une avancée et demande de débloquer les dossiers encore en attente.",
+      "source_name": "La Presse de Tunisie (via AllAfrica)",
+      "source_url": "https://fr.allafrica.com/stories/202612280454.html",
+      "ar": {
+        "title": "تونس: نشر تراخيص استغلال عدد من محطات الطاقة الشمسية بالرائد الرسمي",
+        "summary": "صدرت تراخيص استغلال عدد من مشاريع الطاقة الشمسية الفوطوضوئية في العدد 123 من الرائد الرسمي للجمهورية التونسية المؤرخ في 25 ديسمبر 2026، وكان بعض هذه المشاريع قد حصل على موافقة مبدئية منذ 2024 أو 2025. ورحّبت الغرفة المهنية للطاقات المتجددة بهذه الخطوة، وطالبت بتسريع البتّ في الملفات التي ما تزال عالقة."
+      },
+      "en": {
+        "title": "Tunisia: operating licences for several solar plants published in the official gazette",
+        "summary": "Operating licences for several photovoltaic projects appeared in Tunisia’s official gazette no. 123 of 25 December 2026. Some of these projects had received approval in principle as early as 2024 or 2025. The renewable energy industry group welcomed the step and called for the remaining pending files to be cleared."
+      },
+      "tr": {
+        "title": "Tunus: Birçok güneş santralinin işletme izni Resmî Gazete’de yayımlandı",
+        "summary": "Birçok fotovoltaik projenin işletme izni, 25 Aralık 2026 tarihli 123 sayılı Tunus Resmî Gazetesi’nde yayımlandı. Bu projelerin bir kısmı 2024 ya da 2025’te ön onay almıştı. Yenilenebilir enerji meslek birliği adımı memnuniyetle karşıladı ve bekleyen dosyaların da sonuçlandırılmasını istedi."
+      }
+    },
+    {
+      "id": "boad-cyberattaque-rancongiciel",
+      "region": "africa",
+      "vertical": "fintech",
+      "title": "La BOAD confirme une cyberattaque par rançongiciel avec fuite de données",
+      "summary": "La Banque ouest-africaine de développement reconnaît avoir subi une attaque par rançongiciel, suivie d’une divulgation non autorisée de données repérée sur des sources externes. Ses systèmes critiques sont placés sous surveillance renforcée et une enquête est menée avec des experts extérieurs. La banque appelle ses partenaires à se méfier des sollicitations inhabituelles.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/2812-144701-la-boad-confirme-une-cyberattaque-par-rancongiciel-et-ouvre-des-investigations",
+      "ar": {
+        "title": "البنك الغرب إفريقي للتنمية يؤكد تعرّضه لهجوم ببرمجية فدية وتسرّب بيانات",
+        "summary": "أكّد البنك الغرب إفريقي للتنمية (BOAD) تعرّضه لهجوم إلكتروني ببرمجية فدية، تبعه كشف غير مرخّص لبيانات رُصد في مصادر خارجية. ووضع البنك أنظمته الحساسة تحت مراقبة مشدّدة، فيما يُجري تحقيقًا بمساعدة خبراء من خارجه، داعيًا شركاءه إلى الحذر من أي طلبات غير معتادة."
+      },
+      "en": {
+        "title": "West African Development Bank confirms ransomware attack and data leak",
+        "summary": "The West African Development Bank (BOAD) has confirmed a ransomware attack followed by an unauthorised disclosure of data spotted on external sources. Its critical systems are under enhanced monitoring and an investigation is under way with outside experts. The bank has asked partners to beware of unusual requests."
+      },
+      "tr": {
+        "title": "Batı Afrika Kalkınma Bankası fidye yazılımı saldırısını ve veri sızıntısını doğruladı",
+        "summary": "Batı Afrika Kalkınma Bankası (BOAD), fidye yazılımı saldırısına uğradığını ve ardından verilerin izinsiz şekilde ifşa edilip dış kaynaklarda görüldüğünü doğruladı. Kritik sistemler sıkı izlemeye alındı ve dış uzmanlarla soruşturma yürütülüyor. Banka, ortaklarını olağan dışı taleplere karşı uyardı."
+      }
+    },
+    {
+      "id": "senegal-sonatel-conteste-amende-artp",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Sénégal : Sonatel conteste l’amende de 3,77 milliards de FCFA infligée par l’ARTP",
+      "summary": "Le régulateur des télécoms a sanctionné Sonatel de 3,77 milliards de FCFA, soit environ 6,16 millions de dollars et 0,63 % de son chiffre d’affaires 2025 au Sénégal, pour une promotion internet vendue sans autorisation. L’opérateur affirme avoir respecté la procédure et se réserve le droit de faire appel. Il dispose de deux mois pour saisir la Cour suprême.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/2812-144709-senegal-apres-lamende-de-6-16-millions-sonatel-conteste-les-griefs-de-l-artp",
+      "ar": {
+        "title": "السنغال: Sonatel تعترض على غرامة بـ3.77 مليار فرنك إفريقي فرضتها هيئة الاتصالات",
+        "summary": "فرضت هيئة تنظيم الاتصالات السنغالية (ARTP) على Sonatel غرامة بقيمة 3.77 مليار فرنك إفريقي، أي نحو 6.16 مليون دولار و0.63% من رقم معاملاتها في السنغال لسنة 2025، بسبب بيع عرض إنترنت ترويجي دون ترخيص. في المقابل، تؤكد الشركة أنها احترمت الإجراءات وتحتفظ بحقّ الطعن، ولها شهران للجوء إلى المحكمة العليا."
+      },
+      "en": {
+        "title": "Senegal: Sonatel contests 3.77 billion CFA franc fine from telecom regulator",
+        "summary": "Regulator ARTP fined Sonatel 3.77 billion CFA francs, about $6.16 million and 0.63% of its 2025 revenue in Senegal, for selling an internet promotion without authorisation. The operator says it followed the procedure and reserves the right to appeal. It has two months to go to the Supreme Court."
+      },
+      "tr": {
+        "title": "Senegal: Sonatel, telekom düzenleyicisinin 3,77 milyar CFA franklık cezasına itiraz ediyor",
+        "summary": "Düzenleyici ARTP, izinsiz satılan bir internet kampanyası nedeniyle Sonatel’e yaklaşık 6,16 milyon dolara ve şirketin 2025 Senegal gelirinin %0,63’üne denk gelen 3,77 milyar CFA franklık ceza verdi. Operatör prosedüre uyduğunu ve itiraz hakkını saklı tuttuğunu söylüyor. Yüksek Mahkeme’ye başvurmak için iki ayı var."
+      }
+    },
+    {
+      "id": "senegal-taxe-services-numeriques-3-pourcent",
+      "region": "africa",
+      "vertical": "other",
+      "title": "Sénégal : le projet de Code des impôts prévoit une taxe de 3 % sur les services numériques",
+      "summary": "Le projet de loi sur le Code général des impôts, soumis au vote de l’Assemblée nationale le 28 décembre après un rejet en commission, crée une taxe de 3 % visant les entreprises numériques non résidentes. Elle s’appliquerait au-delà de 50 millions de FCFA facturés par an au Sénégal ou de 1 000 utilisateurs locaux. Le texte prévoit aussi une retenue de 1 % sur les paiements aux chauffeurs VTC indépendants.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/2812-144700-senegal-le-secteur-du-numerique-vise-par-de-nouvelles-taxes",
+      "ar": {
+        "title": "السنغال: مشروع مجلة الضرائب ينصّ على ضريبة بـ3% على الخدمات الرقمية",
+        "summary": "يُحدث مشروع قانون المجلة العامة للضرائب، المعروض على تصويت الجمعية الوطنية في 28 ديسمبر بعد رفضه في اللجنة، ضريبة بنسبة 3% على الشركات الرقمية غير المقيمة، تُطبَّق إذا تجاوزت فوترتها السنوية في السنغال 50 مليون فرنك إفريقي أو تجاوز عدد مستخدميها المحليين 1,000. كما ينصّ على اقتطاع بنسبة 1% من المبالغ المدفوعة لسائقي النقل عبر التطبيقات المستقلين."
+      },
+      "en": {
+        "title": "Senegal: draft tax code includes a 3% digital services tax",
+        "summary": "The draft General Tax Code, put to a National Assembly vote on 28 December after being rejected in committee, creates a 3% tax on non-resident digital companies. It would apply above 50 million CFA francs billed in Senegal per year or 1,000 local users. The bill also sets a 1% withholding on payments to independent ride-hailing drivers."
+      },
+      "tr": {
+        "title": "Senegal: Vergi kanunu tasarısı dijital hizmetlere %3 vergi öngörüyor",
+        "summary": "Komisyonda reddedildikten sonra 28 Aralık’ta Ulusal Meclis’te oylamaya sunulan Genel Vergi Kanunu tasarısı, yerleşik olmayan dijital şirketlere %3 vergi getiriyor. Vergi, Senegal’de yıllık 50 milyon CFA frankı aşan faturalamada ya da 1.000’i aşan yerel kullanıcıda uygulanacak. Tasarı ayrıca bağımsız araç çağırma sürücülerine yapılan ödemelerden %1 kesinti öngörüyor."
+      }
+    },
+    {
+      "id": "cosumaf-consultation-actifs-numeriques-cemac",
+      "region": "africa",
+      "vertical": "fintech",
+      "title": "CEMAC : le régulateur financier prépare l’agrément des premiers prestataires de crypto-actifs",
+      "summary": "La Cosumaf soumet jusqu’au 23 janvier 2027 à consultation publique six projets d’instructions encadrant les prestataires de services sur actifs numériques. Un agrément unique leur permettrait d’opérer dans les six pays de la CEMAC. Le capital minimum irait de 50 millions à 1 milliard de FCFA selon l’activité, le plus élevé pour l’exploitation d’une plateforme d’échange.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-finance/2812-144705-la-cosumaf-prepare-l-agrement-des-1ers-prestataires-de-services-sur-actifs-numeriques-de-la-cemac",
+      "ar": {
+        "title": "وسط إفريقيا: هيئة السوق المالية تمهّد لاعتماد أول مزوّدي خدمات الأصول الرقمية",
+        "summary": "تطرح هيئة الرقابة على السوق المالية لوسط إفريقيا (Cosumaf) للاستشارة العامة، إلى غاية 23 جانفي 2027، ستّة مشاريع تعليمات تنظّم مزوّدي خدمات الأصول الرقمية، إذ يتيح لهم ترخيص واحد العمل في الدول الستّ للمجموعة الاقتصادية والنقدية لوسط إفريقيا. ويتراوح رأس المال الأدنى بين 50 مليون ومليار فرنك إفريقي بحسب النشاط، وأعلاه لتشغيل منصّات التداول."
+      },
+      "en": {
+        "title": "CEMAC: financial regulator prepares to license first crypto-asset service providers",
+        "summary": "Cosumaf has opened a public consultation, running until 23 January 2027, on six draft rules for digital asset service providers. A single licence would let them operate across the six CEMAC countries. Minimum capital would range from 50 million to 1 billion CFA francs depending on the activity, the highest for running a trading platform."
+      },
+      "tr": {
+        "title": "CEMAC: Finans düzenleyicisi ilk kripto varlık hizmet sağlayıcılarına lisans vermeye hazırlanıyor",
+        "summary": "Cosumaf, dijital varlık hizmet sağlayıcılarını düzenleyen altı taslak talimatı 23 Ocak 2027’ye kadar kamuoyu görüşüne açtı. Tek bir lisans, bu şirketlerin CEMAC’ın altı ülkesinde faaliyet göstermesine imkân tanıyacak. Asgari sermaye, faaliyete göre 50 milyon ile 1 milyar CFA frankı arasında değişecek; en yükseği alım satım platformu işletmek için."
+      }
+    },
+    {
+      "id": "turquie-rekabet-six-enquetes-google",
+      "region": "turkiye",
+      "vertical": "ai",
+      "title": "Türkiye : l’Autorité de la concurrence mène six enquêtes sur Google et surveille l’IA",
+      "summary": "Le président de l’Autorité turque de la concurrence, Birol Küle, indique que Google fait l’objet de six enquêtes sur différents marchés numériques. Des mesures provisoires visent la recherche assistée par IA de Google et Meta, soupçonné de bloquer des services d’IA concurrents sur WhatsApp. Ces enquêtes sont en cours et les griefs ne sont pas établis.",
+      "source_name": "Karar (Anadolu Ajansı)",
+      "source_url": "https://karar.com/teknoloji-haberleri/rekabet-kurumu-yapay-zeka-devlerini-radarina-aldi-googlea-6-2093141",
+      "ar": {
+        "title": "تركيا: هيئة المنافسة تفتح ستّة تحقيقات بشأن Google وتراقب سوق الذكاء الاصطناعي",
+        "summary": "أعلن رئيس هيئة المنافسة التركية بيرول كوله أنّ Google تخضع لستّة تحقيقات في أسواق رقمية مختلفة، وأنّ تدابير مؤقتة تشمل بحثها المدعوم بالذكاء الاصطناعي وكذلك Meta، المشتبه في منعها خدمات ذكاء اصطناعي منافسة على WhatsApp. غير أنّ هذه التحقيقات ما تزال جارية، ولم تثبت المآخذ بعد."
+      },
+      "en": {
+        "title": "Türkiye: competition authority runs six probes into Google and watches AI",
+        "summary": "Turkish Competition Authority head Birol Küle said Google faces six investigations in various digital markets. Interim measures cover Google’s AI-powered search and Meta, suspected of blocking rival AI services on WhatsApp. The investigations are ongoing and the allegations are unproven."
+      },
+      "tr": {
+        "title": "Türkiye: Rekabet Kurumu Google hakkında altı soruşturma yürütüyor, yapay zekâyı izliyor",
+        "summary": "Rekabet Kurumu Başkanı Birol Küle, Google’ın çeşitli dijital pazarlarda altı soruşturmayla karşı karşıya olduğunu açıkladı. Geçici tedbirler, Google’ın yapay zekâ destekli aramasını ve WhatsApp’ta rakip yapay zekâ hizmetlerini engellediği iddia edilen Meta’yı kapsıyor. Soruşturmalar sürüyor ve iddialar henüz kanıtlanmış değil."
+      }
+    },
+    {
+      "id": "failles-logicielles-ia-2026",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Cybersécurité : plus de 107 000 failles logicielles publiées en onze mois, le double de 2025",
+      "summary": "La base américaine National Vulnerability Database a publié plus de 107 000 failles de janvier à novembre 2026, plus du double de son total de 2025. Selon Epoch AI, près de 19 000 failles ont été identifiées en décembre, contre environ 5 400 un an plus tôt. L’essor des outils d’IA accroît la charge de travail des équipes de sécurité.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "ar": {
+        "title": "الأمن السيبراني: أكثر من 107 آلاف ثغرة برمجية في أحد عشر شهرًا… ضعف حصيلة 2025",
+        "summary": "نشرت قاعدة البيانات الوطنية الأمريكية للثغرات (NVD) أكثر من 107,000 ثغرة برمجية بين جانفي ونوفمبر 2026، أي أكثر من ضعف حصيلتها في 2025. وبحسب Epoch AI، رُصدت قرابة 19,000 ثغرة في ديسمبر وحده مقابل نحو 5,400 قبل عام، في ظلّ انتشار أدوات الذكاء الاصطناعي التي تزيد العبء على فرق الأمن."
+      },
+      "en": {
+        "title": "Cybersecurity: over 107,000 software flaws published in eleven months, double 2025",
+        "summary": "The US National Vulnerability Database published more than 107,000 flaws from January to November 2026, more than double its 2025 total. According to Epoch AI, nearly 19,000 flaws were identified in December, against about 5,400 a year earlier. The spread of AI tools is adding to security teams’ workload."
+      },
+      "tr": {
+        "title": "Siber güvenlik: On bir ayda 107 binden fazla yazılım açığı yayımlandı, 2025’in iki katı",
+        "summary": "ABD Ulusal Güvenlik Açığı Veritabanı (NVD), Ocak–Kasım 2026 döneminde 107 binden fazla açık yayımladı; bu, 2025 toplamının iki katından fazla. Epoch AI’ya göre aralıkta yaklaşık 19 bin açık tespit edildi; bir yıl önce bu sayı yaklaşık 5 bin 400’dü. Yapay zekâ araçlarının yaygınlaşması güvenlik ekiplerinin iş yükünü artırıyor."
+      }
+    },
+    {
+      "id": "stockage-energie-500-gwh-2026",
+      "region": "world",
+      "vertical": "green",
+      "green_topic": "energy",
+      "title": "Stockage d’énergie : près de 500 GWh installés dans le monde en 2026",
+      "summary": "Le monde est en voie d’installer près de 500 GWh de stockage d’énergie en 2026, selon Benchmark Minerals, et près de 640 GWh en 2027, selon BloombergNEF. Le lithium-ion représente encore plus de 90 % des capacités, mais le sodium-ion, le fer-air et les batteries de longue durée commencent à se déployer.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/28/energy-storage-had-a-big-2026-its-future-looks-even-brighter/",
+      "ar": {
+        "title": "تخزين الطاقة: قرابة 500 جيغاواط ساعة مركّبة في العالم خلال 2026",
+        "summary": "يتّجه العالم إلى تركيز قرابة 500 جيغاواط ساعة من قدرات تخزين الطاقة في 2026 بحسب Benchmark Minerals، ونحو 640 جيغاواط ساعة في 2027 وفق BloombergNEF. وما تزال بطاريات الليثيوم أيون تمثّل أكثر من 90% من القدرات، في حين بدأت تقنيات الصوديوم أيون والحديد-الهواء والتخزين طويل المدى في الانتشار."
+      },
+      "en": {
+        "title": "Energy storage: nearly 500 GWh installed worldwide in 2026",
+        "summary": "The world is on track to install nearly 500 GWh of energy storage in 2026, according to Benchmark Minerals, and nearly 640 GWh in 2027, according to BloombergNEF. Lithium-ion still makes up over 90% of capacity, but sodium-ion, iron-air and long-duration batteries are starting to roll out."
+      },
+      "tr": {
+        "title": "Enerji depolama: 2026’da dünya genelinde yaklaşık 500 GWh kurulum",
+        "summary": "Benchmark Minerals’a göre dünya 2026’da yaklaşık 500 GWh, BloombergNEF’e göre 2027’de yaklaşık 640 GWh enerji depolama kapasitesi kurmaya hazırlanıyor. Lityum iyon hâlâ kapasitenin %90’ından fazlasını oluşturuyor, ancak sodyum iyon, demir-hava ve uzun süreli bataryalar yaygınlaşmaya başlıyor."
+      }
+    },
+    {
+      "id": "tadjikistan-2027-annee-ia",
+      "region": "asia",
+      "vertical": "ai",
+      "title": "Tadjikistan : 2027 proclamée « Année de l’intelligence artificielle »",
+      "summary": "Le président tadjik Emomali Rahmon a signé un décret faisant de 2027 l’Année de l’intelligence artificielle, selon l’agence Anadolu, qui cite le site de la présidence. Objectifs affichés : accélérer la numérisation, développer des modèles d’IA nationaux et moderniser l’administration publique.",
+      "source_name": "Zamin (Anadolu Ajansı)",
+      "source_url": "https://zamin.uz/tr/dunya/231090-tacikistanda-2027-yili-yapay-zeka-yili-ilan-edildi.html",
+      "ar": {
+        "title": "طاجيكستان تعلن 2027 «سنة الذكاء الاصطناعي»",
+        "summary": "وقّع الرئيس الطاجيكي إمام علي رحمن مرسومًا يعلن سنة 2027 سنةً للذكاء الاصطناعي، بحسب وكالة الأناضول نقلًا عن الموقع الرسمي للرئاسة. ويهدف القرار إلى تسريع الرقمنة وتطوير نماذج ذكاء اصطناعي وطنية وتحديث الإدارة العمومية."
+      },
+      "en": {
+        "title": "Tajikistan declares 2027 the “Year of Artificial Intelligence”",
+        "summary": "Tajik President Emomali Rahmon has signed a decree making 2027 the Year of Artificial Intelligence, according to Anadolu Agency, citing the presidency’s website. The stated aims are to speed up digitalisation, develop national AI models and modernise public administration."
+      },
+      "tr": {
+        "title": "Tacikistan 2027’yi “Yapay Zekâ Yılı” ilan etti",
+        "summary": "Anadolu Ajansı’nın cumhurbaşkanlığı internet sitesine dayandırdığı habere göre Tacikistan Cumhurbaşkanı İmamali Rahman, 2027’yi Yapay Zekâ Yılı ilan eden kararnameyi imzaladı. Hedefler arasında dijitalleşmeyi hızlandırmak, ulusal yapay zekâ modelleri geliştirmek ve kamu yönetimini modernleştirmek yer alıyor."
+      }
+    }
+  ]
+}
