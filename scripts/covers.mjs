@@ -40,6 +40,8 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  'de batteries sur 7 sites': ['of batteries on 7 sites', 'بطاريات في 7 مواقع', '7 sahada batarya'], 'de stockage': ['of storage', 'سعة تخزين', 'depolama'],
+  'juillet 2027': ['July 2027', 'جويلية 2027', 'Temmuz 2027'], 'mise en service prévue': ['commissioning due', 'موعد الاستغلال', 'planlanan devreye alma'],
   '640 MDT': ['TND 640M', '640 مليون دينار', '640 milyon dinar'], 'pour la turbine TG3': ['for the TG3 turbine', 'للتوربين TG3', 'TG3 türbini için'],
   'à Borj El Amri': ['at Borj El Amri', 'في برج العامري', 'Borj El Amri’de'], 'juillet 2028': ['July 2028', 'جويلية 2028', 'Temmuz 2028'],
   'mise en service au plus tard': ['latest commissioning', 'أقصى موعد للاستغلال', 'en geç devreye alma'], 'Tunisie · STEG · décembre 2026': ['Tunisia · STEG · December 2026', 'تونس · الستاغ · ديسمبر 2026', 'Tunus · STEG · Aralık 2026'],
@@ -207,6 +209,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'steg-batteries-stockage-214-mw-421-mwh-sept-sites-juillet-2027': { t: 'diag',
+    photo: 'f:shot-part-high-voltage-electric-power-station_181624-19111', illus: true, logo: 'l:logos/steg.png',
+    stats: [['214 MW', 'de batteries sur 7 sites'], ['421 MWh', 'de stockage'], ['juillet 2027', 'mise en service prévue']], source: 'Tunisie · STEG · décembre 2026' },
   'steg-borj-el-amri-330-mw-640-millions-dinars-2028': { t: 'diag',
     photo: 'f:steel-pipelines-cables-plant_1359-978', illus: true, logo: 'l:logos/steg.png',
     stats: [['640 MDT', 'pour la turbine TG3'], ['330 MW', 'à Borj El Amri'], ['juillet 2028', 'mise en service au plus tard']], source: 'Tunisie · STEG · décembre 2026' },

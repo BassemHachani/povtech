@@ -40,3 +40,5 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-25 | autoproduction-solaire-910-gwh-plus-46-pourcent-eolien-steg-divise-par-deux | Facebook | AR | 08:15 — programmé ; même limite Metricool, échec probable |
 | 2026-12-28 | solaire-loi-de-finances-2027-douane-10-pourcent-deduction-10000-dinars | Facebook | FR | 08:11 — NON publié : erreur Metricool « account limit » |
 | 2026-12-28 | solaire-loi-de-finances-2027-douane-10-pourcent-deduction-10000-dinars | Facebook | AR | 08:16 — programmé ; même limite Metricool, échec probable |
+| 2026-12-29 | steg-borj-el-amri-330-mw-640-millions-dinars-2028 | Facebook | FR | 08:11 — NON publié : erreur Metricool « account limit » |
+| 2026-12-29 | steg-borj-el-amri-330-mw-640-millions-dinars-2028 | Facebook | AR | 08:16 — programmé ; même limite Metricool, échec probable |
