@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-30",
+  "status": "published",
+  "items": [
+    {
+      "id": "tchad-libye-fibre-1028-km",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Tchad-Libye : lancement d’une liaison en fibre optique de 1 028 km",
+      "summary": "Le ministre tchadien des Télécommunications, Haliki Choua Mahamat, a posé le 28 décembre à Amdjarass la première pierre d’une liaison en fibre optique vers Koufra, dans le sud de la Libye. Le tronçon tchadien mesure 540 km et est financé par Safitel Tchad. Le projet doit offrir au Tchad un nouvel accès aux câbles sous-marins de la Méditerranée.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-infrastructures/2912-144728-le-tchad-et-la-libye-engagent-une-interconnexion-par-fibre-optique-de-1-028-km",
+      "en": {
+        "title": "Chad and Libya launch a 1,028 km fibre-optic link",
+        "summary": "Chad’s telecommunications minister, Haliki Choua Mahamat, laid the foundation stone on 28 December in Amdjarass for a fibre-optic link to Kufra in southern Libya. The Chadian section is 540 km long and financed by Safitel Chad. The project is meant to give Chad new access to Mediterranean submarine cables."
+      },
+      "ar": {
+        "title": "تشاد وليبيا تطلقان ربطًا بالألياف البصرية بطول 1,028 كلم",
+        "summary": "وضع وزير الاتصالات التشادي حليكي شوا محمد، يوم 28 ديسمبر في أمجراس، حجر الأساس لربط بالألياف البصرية نحو الكفرة في جنوب ليبيا. ويبلغ طول الجزء التشادي 540 كلم، وتموّله شركة Safitel Tchad. ويُفترض أن يمنح المشروع تشاد منفذًا جديدًا إلى الكوابل البحرية في المتوسط."
+      },
+      "tr": {
+        "title": "Çad ve Libya 1.028 km’lik fiber optik hat başlattı",
+        "summary": "Çad Telekomünikasyon Bakanı Haliki Choua Mahamat, 28 Aralık’ta Amdjarass’ta güney Libya’daki Kufra’ya uzanacak fiber optik hattın temelini attı. Hattın Çad’daki 540 km’lik bölümü Safitel Tchad tarafından finanse ediliyor. Projenin Çad’a Akdeniz’deki denizaltı kablolarına yeni bir erişim sağlaması bekleniyor."
+      }
+    },
+    {
+      "id": "nigeria-ncc-reattribution-frequences-4g",
+      "region": "africa",
+      "vertical": "telecom",
+      "title": "Nigeria : le régulateur réattribue les fréquences 4G inexploitées",
+      "summary": "La NCC a approuvé le transfert à MTN Nigeria des fréquences 2,1 GHz et 3,5 GHz détenues par Mafab Communications, pour environ 754 milliards de nairas (541,5 millions de dollars). Airtel Nigeria doit reprendre, à titre provisoire, celles de NATCOM. Le régulateur veut ainsi désengorger les réseaux, alors que presque tout le spectre 4G est déjà attribué.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/2912-144729-nigeria-la-ncc-lance-la-reattribution-des-frequences-4g-allouees-mais-inexploitees",
+      "en": {
+        "title": "Nigeria: regulator reassigns unused 4G spectrum",
+        "summary": "The NCC approved the transfer to MTN Nigeria of the 2.1 GHz and 3.5 GHz spectrum held by Mafab Communications, for about 754 billion naira ($541.5 million). Airtel Nigeria is to take over NATCOM’s spectrum on a provisional basis. The regulator aims to ease network congestion, as almost all 4G spectrum has already been allocated."
+      },
+      "ar": {
+        "title": "نيجيريا: هيئة الاتصالات تعيد توزيع ترددات الجيل الرابع غير المستغلّة",
+        "summary": "وافقت هيئة الاتصالات النيجيرية NCC على نقل ترددات 2.1 و3.5 غيغاهرتز التي تملكها Mafab Communications إلى MTN Nigeria، مقابل نحو 754 مليار نايرا (541.5 مليون دولار). وستستعيد Airtel Nigeria، بصفة مؤقتة، ترددات NATCOM. وتسعى الهيئة بذلك إلى تخفيف الضغط على الشبكات، في حين وُزّع تقريبًا كامل طيف الجيل الرابع."
+      },
+      "tr": {
+        "title": "Nijerya: Düzenleyici kullanılmayan 4G frekanslarını yeniden dağıtıyor",
+        "summary": "NCC, Mafab Communications’a ait 2,1 GHz ve 3,5 GHz frekanslarının yaklaşık 754 milyar naira (541,5 milyon dolar) karşılığında MTN Nigeria’ya devrini onayladı. Airtel Nigeria ise NATCOM’un frekanslarını geçici olarak devralacak. Neredeyse tüm 4G spektrumu dağıtılmışken düzenleyici, ağlardaki yoğunluğu azaltmayı amaçlıyor."
+      }
+    },
+    {
+      "id": "hammamet-sommet-cybersecurite-ia-maghreb",
+      "region": "tunisia",
+      "vertical": "ai",
+      "title": "Hammamet accueille un sommet Tunisie-Algérie-Libye sur la cybersécurité et l’IA",
+      "summary": "Un sommet régional consacré à la cybersécurité et à l’intelligence artificielle s’est ouvert à Hammamet pour trois jours, organisé par le Conseil de coopération scientifique arabe. Chercheurs et spécialistes de Tunisie, d’Algérie et de Libye y travaillent sur la protection des données et des infrastructures informatiques critiques. Des recommandations doivent être remises aux institutions officielles.",
+      "source_name": "Webmanagercenter (TAP)",
+      "source_url": "https://www.webmanagercenter.com/2026/12/29/580131/tunisie-algerie-libye-un-sommet-regional-sur-la-cybersecurite-et-lintelligence-artificielle/",
+      "en": {
+        "title": "Hammamet hosts a Tunisia-Algeria-Libya summit on cybersecurity and AI",
+        "summary": "A regional summit on cybersecurity and artificial intelligence has opened in Hammamet for three days, organised by the Arab Scientific Cooperation Council. Researchers and specialists from Tunisia, Algeria and Libya are working on protecting data and critical IT infrastructure. Recommendations are to be submitted to official institutions."
+      },
+      "ar": {
+        "title": "الحمّامات تحتضن قمة تونسية جزائرية ليبية حول الأمن السيبراني والذكاء الاصطناعي",
+        "summary": "انطلقت في الحمّامات قمة إقليمية حول الأمن السيبراني والذكاء الاصطناعي تتواصل ثلاثة أيام، بتنظيم من مجلس التعاون العلمي العربي. ويعمل فيها باحثون ومختصون من تونس والجزائر وليبيا على حماية البيانات والبنى التحتية المعلوماتية الحيوية. ومن المنتظر أن تُرفع توصياتها إلى المؤسسات الرسمية."
+      },
+      "tr": {
+        "title": "Hammamet, siber güvenlik ve yapay zekâ üzerine Tunus-Cezayir-Libya zirvesine ev sahipliği yapıyor",
+        "summary": "Arap Bilimsel İşbirliği Konseyi’nin düzenlediği, siber güvenlik ve yapay zekâya odaklanan bölgesel zirve Hammamet’te üç günlüğüne başladı. Tunus, Cezayir ve Libya’dan araştırmacılar ve uzmanlar, verilerin ve kritik bilişim altyapılarının korunması üzerine çalışıyor. Önerilerin resmî kurumlara sunulması bekleniyor."
+      }
+    },
+    {
+      "id": "arabie-saoudite-cst-temps-reponse-ia",
+      "region": "mena",
+      "vertical": "ai",
+      "title": "Arabie saoudite : le régulateur publie un classement des temps de réponse de l’IA",
+      "summary": "La Commission des communications, de l’espace et de la technologie (CST) a publié son rapport 2026 sur les temps de réponse des services d’IA dans le royaume. HUMAIN Chat affiche le temps de réponse moyen le plus court, 533 millisecondes, et DeepSeek la latence d’accès API la plus faible, 21 millisecondes. Le régulateur veut ainsi renforcer la concurrence et aider les usagers à choisir.",
+      "source_name": "GCC Business News",
+      "source_url": "https://www.gccbusinessnews.com/saudi-cst-2026-report-ai-response-times/",
+      "en": {
+        "title": "Saudi Arabia: regulator ranks AI services by response time",
+        "summary": "The Communications, Space and Technology Commission (CST) has released its 2026 report on the response times of AI services in the Kingdom. HUMAIN Chat recorded the shortest average response time, at 533 milliseconds, and DeepSeek the lowest API access latency, at 21 milliseconds. The regulator aims to strengthen competition and help users choose."
+      },
+      "ar": {
+        "title": "السعودية: هيئة الاتصالات تنشر تقريرًا عن سرعة استجابة خدمات الذكاء الاصطناعي",
+        "summary": "نشرت هيئة الاتصالات والفضاء والتقنية تقريرها لسنة 2026 حول زمن استجابة خدمات الذكاء الاصطناعي ونماذجه في المملكة. وسجّل HUMAIN Chat أقصر متوسط زمن استجابة بـ533 جزءًا من الألف من الثانية، فيما سجّل DeepSeek أدنى زمن نفاذ عبر واجهة البرمجة بـ21 جزءًا من الألف من الثانية. وتسعى الهيئة إلى تعزيز المنافسة ومساعدة المستخدمين على الاختيار."
+      },
+      "tr": {
+        "title": "Suudi Arabistan: Düzenleyici, yapay zekâ hizmetlerini yanıt süresine göre sıraladı",
+        "summary": "İletişim, Uzay ve Teknoloji Komisyonu (CST), krallıktaki yapay zekâ hizmetlerinin yanıt sürelerine ilişkin 2026 raporunu yayımladı. En kısa ortalama yanıt süresini 533 milisaniyeyle HUMAIN Chat, en düşük API erişim gecikmesini ise 21 milisaniyeyle DeepSeek kaydetti. Düzenleyici, rekabeti güçlendirmeyi ve kullanıcıların seçimine yardımcı olmayı amaçlıyor."
+      }
+    },
+    {
+      "id": "google-code-gemini-vole",
+      "region": "world",
+      "vertical": "other",
+      "title": "Google confirme le vol du code de deux modèles Gemini",
+      "summary": "Google a annoncé qu’un pirate s’était introduit pendant les fêtes de Noël dans un environnement de test cloud et avait copié du code de Gemini 4 Hydrogen et Gemini 4 Carbon. L’intrusion a exploité une faille liée à un identifiant d’employé, et l’entreprise travaille avec les forces de l’ordre. L’action Alphabet a reculé de près de 2 % avant de réduire ses pertes.",
+      "source_name": "Dawn (Reuters)",
+      "source_url": "https://www.dawn.com/news/2054590",
+      "en": {
+        "title": "Google confirms theft of code from two Gemini models",
+        "summary": "Google said a hacker broke into a cloud testing environment over the Christmas holiday and copied code from Gemini 4 Hydrogen and Gemini 4 Carbon. The intrusion exploited a vulnerability involving an employee credential, and the company is working with law enforcement. Alphabet shares fell nearly 2% before paring losses."
+      },
+      "ar": {
+        "title": "Google تؤكد سرقة شيفرة نموذجين من Gemini",
+        "summary": "أعلنت Google أنّ قرصانًا اخترق خلال عطلة عيد الميلاد بيئة اختبار سحابية ونسخ شيفرة من نموذجي Gemini 4 Hydrogen وGemini 4 Carbon. واستغلّ الاختراق ثغرة مرتبطة ببيانات اعتماد أحد الموظفين، وتعمل الشركة مع أجهزة إنفاذ القانون. وتراجع سهم Alphabet بنحو 2% قبل أن يقلّص خسائره."
+      },
+      "tr": {
+        "title": "Google, iki Gemini modelinin kodunun çalındığını doğruladı",
+        "summary": "Google, bir korsanın Noel tatilinde bulut test ortamına sızarak Gemini 4 Hydrogen ve Gemini 4 Carbon modellerinden kod kopyaladığını açıkladı. Saldırı, bir çalışanın kimlik bilgisiyle ilgili bir açıktan yararlandı; şirket kolluk kuvvetleriyle birlikte çalışıyor. Alphabet hisseleri, kayıplarını azaltmadan önce yaklaşık yüzde 2 geriledi."
+      }
+    },
+    {
+      "id": "meta-alexandr-wang-propos-prives-ia",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Meta : les propos privés de son responsable de l’IA contredisent le discours public",
+      "summary": "Selon un enregistrement obtenu par le New York Times, Alexandr Wang, responsable de l’IA chez Meta, a affirmé devant des fondateurs de startups que l’IA ferait mieux que les humains pour bâtir des entreprises. Un discours éloigné de celui de Mark Zuckerberg, pour qui l’IA doit renforcer les travailleurs plutôt que les remplacer. Wang s’est excusé sur X pour son langage, tout en jugeant ses propos sortis de leur contexte.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+      "en": {
+        "title": "Meta: its AI chief’s private remarks contradict the public message",
+        "summary": "According to a recording obtained by The New York Times, Meta’s chief AI officer Alexandr Wang told startup founders that AI would be better than people at building businesses. That is far from Mark Zuckerberg’s line that AI should empower workers rather than replace them. Wang apologised on X for his language, while saying his remarks were taken out of context."
+      },
+      "ar": {
+        "title": "Meta: تصريحات خاصة لمسؤول الذكاء الاصطناعي تناقض خطابها العلني",
+        "summary": "بحسب تسجيل حصلت عليه صحيفة New York Times، قال ألكسندر وانغ، مسؤول الذكاء الاصطناعي في Meta، أمام مؤسّسي شركات ناشئة إنّ الذكاء الاصطناعي سيتفوّق على البشر في بناء الشركات. وهو خطاب بعيد عن خطاب مارك زوكربيرغ الذي يرى أنّ الذكاء الاصطناعي يجب أن يدعم العاملين لا أن يحلّ محلّهم. واعتذر وانغ على X عن ألفاظه، معتبرًا في الوقت ذاته أنّ كلامه أُخرج من سياقه."
+      },
+      "tr": {
+        "title": "Meta: Yapay zekâ sorumlusunun özel sözleri şirketin kamuoyu söylemiyle çelişiyor",
+        "summary": "New York Times’ın elde ettiği bir kayda göre Meta’nın yapay zekâ sorumlusu Alexandr Wang, girişim kurucularına yapay zekânın şirket kurmada insanlardan daha iyi olacağını söyledi. Bu, yapay zekânın çalışanların yerini almak yerine onları güçlendirmesi gerektiğini savunan Mark Zuckerberg’in söyleminden oldukça uzak. Wang, kullandığı dil için X’te özür diledi ancak sözlerinin bağlamından koparıldığını söyledi."
+      }
+    },
+    {
+      "id": "erdogan-ia-bilge-tubitak",
+      "region": "turkiye",
+      "vertical": "ai",
+      "title": "Türkiye : Erdoğan met en garde contre la face cachée de l’IA et salue le modèle national BİLGE",
+      "summary": "Lors de la cérémonie des prix scientifiques TÜBA et TÜBİTAK à Ankara, le président Recep Tayyip Erdoğan a appelé à encadrer l’IA par des limites éthiques et juridiques claires, face à une « crise de la vérité ». Il a mis en avant BİLGE, famille de modèles d’IA à poids ouverts lancée le 11 décembre par le TÜBİTAK. Les universités pourront l’entraîner sur leurs propres données et les garder sur des systèmes nationaux.",
+      "source_name": "Karar (Anadolu)",
+      "source_url": "https://www.karar.com/guncel-haberler/erdogandan-yapay-zeka-uyarisi-karanlikta-kalan-yonleri-de-var-2093460",
+      "en": {
+        "title": "Türkiye: Erdoğan warns of AI’s hidden side and praises the national BİLGE model",
+        "summary": "At the TÜBA and TÜBİTAK science awards ceremony in Ankara, President Recep Tayyip Erdoğan called for AI to be kept within clear ethical and legal limits in the face of a “truth crisis”. He highlighted BİLGE, a family of open-weight AI models released by TÜBİTAK on 11 December. Universities will be able to train it on their own data and keep that data on domestic systems."
+      },
+      "ar": {
+        "title": "تركيا: أردوغان يحذّر من الجانب الخفيّ للذكاء الاصطناعي ويشيد بالنموذج الوطني BİLGE",
+        "summary": "دعا الرئيس رجب طيب أردوغان، خلال حفل جوائز TÜBA وTÜBİTAK العلمية في أنقرة، إلى ضبط الذكاء الاصطناعي بحدود أخلاقية وقانونية واضحة في مواجهة “أزمة حقيقة”. وأبرز BİLGE، وهي عائلة نماذج ذكاء اصطناعي مفتوحة الأوزان أطلقتها TÜBİTAK في 11 ديسمبر. وستتمكّن الجامعات من تدريبها على بياناتها الخاصة والاحتفاظ بها على أنظمة وطنية."
+      },
+      "tr": {
+        "title": "Erdoğan, yapay zekânın karanlık yüzüne karşı uyardı ve yerli model BİLGE’yi övdü",
+        "summary": "Cumhurbaşkanı Recep Tayyip Erdoğan, Ankara’daki TÜBA ve TÜBİTAK Bilim Ödülleri töreninde, bir “hakikat krizi” karşısında yapay zekânın açık etik ve hukuki sınırlar içinde tutulması çağrısında bulundu. TÜBİTAK’ın 11 Aralık’ta yayımladığı açık ağırlıklı yapay zekâ model ailesi BİLGE’yi öne çıkardı. Üniversiteler modeli kendi verileriyle eğitebilecek ve bu verileri yerli sistemlerde tutabilecek."
+      }
+    }
+  ]
+}
