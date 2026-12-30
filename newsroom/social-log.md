@@ -43,6 +43,6 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-29 | steg-borj-el-amri-330-mw-640-millions-dinars-2028 | Facebook | FR | 08:11 — NON publié : erreur Metricool « account limit » |
 | 2026-12-29 | steg-borj-el-amri-330-mw-640-millions-dinars-2028 | Facebook | AR | 08:16 — programmé ; même limite Metricool, échec probable |
 | 2026-12-30 | steg-batteries-stockage-214-mw-421-mwh-sept-sites-juillet-2027 | Facebook | FR | 08:10 — NON publié : erreur Metricool « account limit » |
-| 2026-12-30 | steg-batteries-stockage-214-mw-421-mwh-sept-sites-juillet-2027 | Facebook | AR | 08:15 |
-| 2026-12-30 | steg-deficit-1200-mw-pointe-ete-2027-2028 | Facebook | FR | 08:11 |
-| 2026-12-30 | steg-deficit-1200-mw-pointe-ete-2027-2028 | Facebook | AR | 08:16 |
+| 2026-12-30 | steg-batteries-stockage-214-mw-421-mwh-sept-sites-juillet-2027 | Facebook | AR | 08:15 — NON publié : erreur Metricool « account limit » |
+| 2026-12-30 | steg-deficit-1200-mw-pointe-ete-2027-2028 | Facebook | FR | 08:11 — NON publié : erreur Metricool « account limit » |
+| 2026-12-30 | steg-deficit-1200-mw-pointe-ete-2027-2028 | Facebook | AR | 08:16 — NON publié : erreur Metricool « account limit » |
