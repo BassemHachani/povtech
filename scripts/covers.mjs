@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '3 890 MDT': ['TND 3,890M', '3,890 مليون دينار', '3.890 milyon dinar'], 'de subventions pour la STEG': ['in subsidies for STEG', 'دعم للستاغ', 'STEG’e sübvansiyon'],
+  '3 103 MDT': ['TND 3,103M', '3,103 مليون دينار', '3.103 milyon dinar'], 'pour les céréales': ['for cereals', 'للحبوب', 'tahıllar için'],
+  'des dépenses de compensation à l’énergie': ['of compensation spending on energy', 'من نفقات الدعم للطاقة', 'sübvansiyon harcamalarının enerjiye'],
+  'Tunisie · subventions 2025 · CGCDP': ['Tunisia · 2025 subsidies · CGCDP', 'تونس · الدعم 2025 · CGCDP', 'Tunus · 2025 sübvansiyonları · CGCDP'],
   'de batteries sur 7 sites': ['of batteries on 7 sites', 'بطاريات في 7 مواقع', '7 sahada batarya'], 'de stockage': ['of storage', 'سعة تخزين', 'depolama'],
   'juillet 2027': ['July 2027', 'جويلية 2027', 'Temmuz 2027'], 'mise en service prévue': ['commissioning due', 'موعد الاستغلال', 'planlanan devreye alma'],
   '640 MDT': ['TND 640M', '640 مليون دينار', '640 milyon dinar'], 'pour la turbine TG3': ['for the TG3 turbine', 'للتوربين TG3', 'TG3 türbini için'],
@@ -209,6 +213,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'steg-3890-millions-dinars-subventions-2025-plus-que-les-cereales': { t: 'diag',
+    photo: 'f:wide-angle-shot-many-electric-posts-dry-landscape-cloudy-sky_181624-12178', illus: true, logo: 'l:logos/steg.png',
+    stats: [['3 890 MDT', 'de subventions pour la STEG'], ['3 103 MDT', 'pour les céréales'], ['62 %', 'des dépenses de compensation à l’énergie']], source: 'Tunisie · subventions 2025 · CGCDP' },
   'steg-batteries-stockage-214-mw-421-mwh-sept-sites-juillet-2027': { t: 'diag',
     photo: 'f:shot-part-high-voltage-electric-power-station_181624-19111', illus: true, logo: 'l:logos/steg.png',
     stats: [['214 MW', 'de batteries sur 7 sites'], ['421 MWh', 'de stockage'], ['juillet 2027', 'mise en service prévue']], source: 'Tunisie · STEG · décembre 2026' },
