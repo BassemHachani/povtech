@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-31",
+  "status": "published",
+  "items": [
+    {
+      "id": "tunisie-steg-stockage-214-mw",
+      "region": "tunisia",
+      "vertical": "green",
+      "green_topic": "energy",
+      "title": "Tunisie : la STEG signe pour 214 MW de stockage par batteries d’ici juillet 2027",
+      "summary": "La STEG a signé le 28 décembre deux contrats de stockage par batteries, de 50,1 millions de dollars et de 34,3 millions de dinars. Le projet totalise 214 MW et 421 MWh sur sept sites, avec une mise en service prévue en juillet 2027. Il doit aider à passer les pointes d’été : la demande a atteint 6 400 MW en juillet 2026, contre 5 175 MW en 2025.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites/3012-144741-tunisie-la-steg-prevoit-214-mw-de-capacites-de-stockage-electrique-d-ici-juillet-2027",
+      "en": {
+        "title": "Tunisia: STEG signs for 214 MW of battery storage by July 2027",
+        "summary": "Tunisia’s utility STEG signed two battery-storage contracts on 28 December, worth $50.1 million and 34.3 million dinars. The project totals 214 MW and 421 MWh across seven sites, with commissioning planned for July 2027. It is meant to help cover summer peaks: demand reached 6,400 MW in July 2026, against 5,175 MW in 2025."
+      },
+      "ar": {
+        "title": "تونس: الستاغ توقّع لتخزين 214 ميغاواط بالبطاريات قبل جويلية 2027",
+        "summary": "وقّعت الشركة التونسية للكهرباء والغاز يوم 28 ديسمبر عقدين لتخزين الكهرباء بالبطاريات، بقيمة 50.1 مليون دولار و34.3 مليون دينار. ويبلغ حجم المشروع 214 ميغاواط و421 ميغاواط ساعة موزّعة على سبعة مواقع، على أن يدخل حيّز الاستغلال في جويلية 2027. ويهدف إلى مواجهة ذروة الصيف، إذ بلغ الطلب 6,400 ميغاواط في جويلية 2026 مقابل 5,175 ميغاواط في 2025."
+      },
+      "tr": {
+        "title": "Tunus: STEG, Temmuz 2027’ye kadar 214 MW’lık batarya depolama için imza attı",
+        "summary": "Tunus elektrik ve gaz şirketi STEG, 28 Aralık’ta 50,1 milyon dolar ve 34,3 milyon dinar değerinde iki batarya depolama sözleşmesi imzaladı. Proje yedi sahada toplam 214 MW ve 421 MWh kapasiteye sahip ve Temmuz 2027’de devreye girmesi planlanıyor. Amaç yaz zirvelerini karşılamak: talep Temmuz 2026’da 6.400 MW’a ulaştı, 2025’te ise 5.175 MW’tı."
+      }
+    },
+    {
+      "id": "tunisie-telecom-dividendes-etat-2025",
+      "region": "tunisia",
+      "vertical": "telecom",
+      "title": "Tunisie Telecom a versé 49,7 millions de dinars de dividendes à l’État pour 2025",
+      "summary": "Selon un communiqué de l’opérateur, Tunisie Telecom a versé 49,7 millions de dinars de dividendes à l’État au titre de l’exercice 2025. Ce montant, tiré du rapport sur les entreprises publiques annexé au projet de loi de finances 2027, représente 46,1 % des dividendes recensés dans ce rapport, ce qui place l’opérateur en tête.",
+      "source_name": "THD – Tunisie Haut Débit",
+      "source_url": "https://www.thd.tn/tunisie-telecom-497-millions-de-dinars-de-dividendes-verses-a-letat-en-2025/",
+      "en": {
+        "title": "Tunisie Telecom paid 49.7 million dinars in dividends to the State for 2025",
+        "summary": "According to a statement from the operator, Tunisie Telecom paid 49.7 million dinars in dividends to the State for the 2025 financial year. The figure, taken from the report on public enterprises annexed to the 2027 finance bill, accounts for 46.1% of the dividends listed in that report, putting the operator at the top."
+      },
+      "ar": {
+        "title": "اتصالات تونس دفعت 49.7 مليون دينار من الأرباح للدولة بعنوان 2025",
+        "summary": "بحسب بلاغ صادر عن المشغّل، دفعت اتصالات تونس 49.7 مليون دينار من الأرباح الموزّعة للدولة بعنوان السنة المالية 2025. ويمثّل هذا المبلغ، الوارد في التقرير حول المؤسسات العمومية المرفق بمشروع قانون المالية لسنة 2027، نسبة 46.1% من مجموع الأرباح المدرجة في التقرير، ما يضع المشغّل في المرتبة الأولى."
+      },
+      "tr": {
+        "title": "Tunisie Telecom, 2025 için devlete 49,7 milyon dinar temettü ödedi",
+        "summary": "Operatörün açıklamasına göre Tunisie Telecom, 2025 mali yılı için devlete 49,7 milyon dinar temettü ödedi. 2027 bütçe tasarısına ekli kamu kuruluşları raporunda yer alan bu tutar, rapordaki temettülerin yüzde 46,1’ine denk geliyor ve operatörü listenin başına yerleştiriyor."
+      }
+    },
+    {
+      "id": "tanzanie-paiements-numeriques-tourisme",
+      "region": "africa",
+      "vertical": "fintech",
+      "title": "Tanzanie : le paiement numérique devient obligatoire dans le tourisme au 1er janvier 2027",
+      "summary": "À partir du 1er janvier 2027, les opérateurs touristiques tanzaniens devront encaisser uniquement par voie électronique, rappelle l’administration fiscale (TRA). L’obligation découle d’un décret en vigueur depuis juillet 2026, qui laissait six mois aux entreprises pour s’adapter. Le secteur pèse environ 17 % du PIB et ses recettes ont atteint 4,57 milliards de dollars sur les douze mois à fin octobre 2026.",
+      "source_name": "Agence Ecofin",
+      "source_url": "https://www.agenceecofin.com/actualites-numerique/3012-144746-la-tanzanie-impose-les-paiements-numeriques-dans-le-secteur-touristique-des-2027",
+      "en": {
+        "title": "Tanzania: digital payments become mandatory in tourism from 1 January 2027",
+        "summary": "From 1 January 2027, Tanzanian tourism operators must accept only electronic payments, the Tanzania Revenue Authority (TRA) has reminded them. The rule comes from a decree in force since July 2026, which gave firms six months to comply. Tourism accounts for about 17% of GDP, and its receipts reached $4.57 billion in the twelve months to October 2026."
+      },
+      "ar": {
+        "title": "تنزانيا: الدفع الرقمي إجباري في قطاع السياحة بداية من غرّة جانفي 2027",
+        "summary": "ذكّرت هيئة الضرائب التنزانية بأنّ مشغّلي السياحة لن يقبلوا بداية من غرّة جانفي 2027 سوى الدفع الإلكتروني. ويستند هذا الإلزام إلى مرسوم ساري المفعول منذ جويلية 2026 منح المؤسسات ستة أشهر للتأقلم. ويمثّل القطاع نحو 17% من الناتج المحلي الإجمالي، وبلغت إيراداته 4.57 مليار دولار خلال الأشهر الاثني عشر المنتهية في أكتوبر 2026."
+      },
+      "tr": {
+        "title": "Tanzanya: Turizmde dijital ödeme 1 Ocak 2027’den itibaren zorunlu",
+        "summary": "Tanzanya Gelir İdaresi (TRA), turizm işletmelerinin 1 Ocak 2027’den itibaren yalnızca elektronik ödeme kabul edeceğini hatırlattı. Zorunluluk, Temmuz 2026’dan beri yürürlükte olan ve şirketlere uyum için altı ay tanıyan bir kararnameden kaynaklanıyor. Turizm, GSYH’nin yaklaşık yüzde 17’sini oluşturuyor ve Ekim 2026’ya kadarki on iki ayda gelirleri 4,57 milyar dolara ulaştı."
+      }
+    },
+    {
+      "id": "turk-telekom-brevets-bulletin-decembre",
+      "region": "turkiye",
+      "vertical": "telecom",
+      "title": "Türkiye : Türk Telekom en tête du bulletin des brevets de décembre avec 266 demandes",
+      "summary": "Türk Telekom totalise 266 des 1 422 demandes de brevet publiées dans le bulletin officiel du 28 décembre, soit 18,7 %. Turkcell Teknoloji suit avec 205 demandes. Parmi les demandes de Türk Telekom, 61 portent sur l’intelligence artificielle dans leur titre et 28 sur la 6G.",
+      "source_name": "Endeks24",
+      "source_url": "https://www.endeks24.com/aralik-patent-bulteninde-ilk-sira-turk-telekom-un-yayimlanan-basvuru-266",
+      "en": {
+        "title": "Türkiye: Türk Telekom tops December patent bulletin with 266 applications",
+        "summary": "Türk Telekom accounted for 266 of the 1,422 patent applications published in the official bulletin of 28 December, or 18.7%. Turkcell Teknoloji came second with 205. Of Türk Telekom’s applications, 61 mention artificial intelligence in their title and 28 mention 6G."
+      },
+      "ar": {
+        "title": "تركيا: ترك تيليكوم تتصدّر نشرة براءات الاختراع لشهر ديسمبر بـ266 طلبًا",
+        "summary": "استحوذت ترك تيليكوم على 266 طلبًا من أصل 1,422 طلب براءة اختراع نُشرت في النشرة الرسمية الصادرة يوم 28 ديسمبر، أي ما نسبته 18.7%. وجاءت تورك سيل تكنولوجي في المرتبة الثانية بـ205 طلبات. ومن بين طلبات ترك تيليكوم، يتضمّن 61 طلبًا عبارة الذكاء الاصطناعي في عنوانه و28 طلبًا تقنية الجيل السادس."
+      },
+      "tr": {
+        "title": "Türk Telekom, aralık patent bülteninde 266 başvuruyla ilk sırada",
+        "summary": "Türk Telekom, 28 Aralık tarihli resmî bültende yayımlanan 1.422 patent başvurusunun 266’sını, yani yüzde 18,7’sini aldı. Turkcell Teknoloji 205 başvuruyla ikinci sırada yer aldı. Türk Telekom’un başvurularından 61’inin başlığında yapay zekâ, 28’inde 6G geçiyor."
+      }
+    },
+    {
+      "id": "google-puces-ia-volume-nvidia-2027",
+      "region": "world",
+      "vertical": "ai",
+      "title": "Google compte faire fabriquer autant de puces d’IA que Nvidia en 2027",
+      "summary": "Selon Reuters, qui cite deux sources, Google s’attend à ce que les fondeurs comme TSMC produisent pour lui en 2027 à peu près autant de puces d’IA que pour Nvidia. JPMorgan prévoit 9,5 millions de puces pour Google, contre 4,6 millions cette année, et 10,3 millions pour Nvidia. Le signe d’une concurrence plus frontale sur les puces des centres de données.",
+      "source_name": "The Next Web (d’après Reuters)",
+      "source_url": "https://thenextweb.com/news/google-ai-chips-tpu-match-nvidia-volume-2027",
+      "en": {
+        "title": "Google expects to have as many AI chips made as Nvidia in 2027",
+        "summary": "According to Reuters, citing two sources, Google expects contract chipmakers such as TSMC to make roughly as many AI chips for it in 2027 as for Nvidia. JPMorgan forecasts 9.5 million chips for Google, up from 4.6 million this year, and 10.3 million for Nvidia. It points to more direct competition over data-centre chips."
+      },
+      "ar": {
+        "title": "غوغل تتوقّع تصنيع عدد من رقائق الذكاء الاصطناعي يعادل ما تصنّعه إنفيديا في 2027",
+        "summary": "بحسب رويترز نقلًا عن مصدرين، تتوقّع غوغل أن تصنّع لها شركات سبك الرقائق مثل TSMC في 2027 عددًا من رقائق الذكاء الاصطناعي يقارب ما تصنّعه لإنفيديا. ويتوقّع بنك JPMorgan أن يبلغ نصيب غوغل 9.5 مليون رقاقة مقابل 4.6 مليون هذا العام، و10.3 مليون رقاقة لإنفيديا. وهو مؤشّر على منافسة أكثر مباشرة على رقائق مراكز البيانات."
+      },
+      "tr": {
+        "title": "Google, 2027’de Nvidia kadar yapay zekâ çipi ürettirmeyi bekliyor",
+        "summary": "İki kaynağa dayanan Reuters’a göre Google, TSMC gibi sözleşmeli üreticilerin 2027’de kendisi için Nvidia’ya ürettikleri kadar yapay zekâ çipi üreteceğini öngörüyor. JPMorgan, Google için bu yılki 4,6 milyondan 9,5 milyon çipe, Nvidia için ise 10,3 milyon çipe ulaşılmasını bekliyor. Bu, veri merkezi çiplerinde daha doğrudan bir rekabete işaret ediyor."
+      }
+    },
+    {
+      "id": "wyoming-etat-urgence-cyberattaques",
+      "region": "americas",
+      "vertical": "other",
+      "title": "États-Unis : le Wyoming déclare l’état d’urgence après une série de cyberattaques",
+      "summary": "Le gouverneur du Wyoming a déclaré l’état d’urgence après quatre cyberattaques en décembre, dont la dernière le 25 décembre, qui ont permis de dérober des données personnelles. Selon le service informatique de l’État, cette dernière attaque était sophistiquée et assistée par l’IA. Une attaque antérieure avait touché le système de paie et retardé des paiements aux fournisseurs.",
+      "source_name": "WyoFile / Associated Press (via Action News 5)",
+      "source_url": "https://www.actionnews5.com/2026/12/31/state-says-personal-data-compromised-cyberattacks-government-servers/",
+      "en": {
+        "title": "US: Wyoming declares a state of emergency after a series of cyberattacks",
+        "summary": "Wyoming’s governor declared a state of emergency after four cyberattacks in December, the latest on 25 December, in which personal data was taken. According to the state’s IT agency, the latest attack was sophisticated and assisted by AI. An earlier attack hit the payroll system and delayed payments to vendors."
+      },
+      "ar": {
+        "title": "الولايات المتحدة: وايومنغ تعلن حالة الطوارئ إثر سلسلة من الهجمات الإلكترونية",
+        "summary": "أعلن حاكم ولاية وايومنغ حالة الطوارئ بعد أربع هجمات إلكترونية خلال ديسمبر، آخرها يوم 25 ديسمبر، أدّت إلى سرقة بيانات شخصية. وبحسب مصلحة الإعلامية في الولاية، كان الهجوم الأخير متطوّرًا واستعان بالذكاء الاصطناعي. وكان هجوم سابق قد أصاب منظومة الأجور وأخّر خلاص المزوّدين."
+      },
+      "tr": {
+        "title": "ABD: Wyoming, bir dizi siber saldırının ardından olağanüstü hal ilan etti",
+        "summary": "Wyoming valisi, aralık ayındaki dört siber saldırının ardından olağanüstü hal ilan etti; sonuncusu 25 Aralık’ta gerçekleşen saldırılarda kişisel veriler çalındı. Eyaletin bilişim birimine göre son saldırı gelişmişti ve yapay zekâ desteği aldı. Daha önceki bir saldırı ise bordro sistemini vurmuş ve tedarikçi ödemelerini geciktirmişti."
+      }
+    },
+    {
+      "id": "coree-samsung-sk-hynix-recul-dram",
+      "region": "asia",
+      "vertical": "other",
+      "title": "Corée du Sud : Samsung et SK hynix reculent avant la dernière séance de l’année",
+      "summary": "Samsung Electronics et SK hynix perdaient respectivement 2,21 % et 2,85 % en pré-séance le 30 décembre, après une septième baisse consécutive de Micron à Wall Street. TrendForce prévoit une hausse des prix contractuels de la DRAM de 3 à 8 % au premier trimestre 2027, contre 10 à 15 % au quatrième trimestre 2026. Le ralentissement attendu pèse sur les fabricants de mémoire.",
+      "source_name": "Seoul Economic Daily",
+      "source_url": "https://en.sedaily.com/market/2026/12/30/chip-stocks-slide-on-final-trading-day-samsung-sk-hynix",
+      "en": {
+        "title": "South Korea: Samsung and SK hynix slip ahead of the year’s last session",
+        "summary": "Samsung Electronics and SK hynix were down 2.21% and 2.85% respectively in pre-market trading on 30 December, after Micron’s seventh straight fall on Wall Street. TrendForce expects DRAM contract prices to rise 3% to 8% in the first quarter of 2027, against 10% to 15% in the fourth quarter of 2026. The expected slowdown is weighing on memory makers."
+      },
+      "ar": {
+        "title": "كوريا الجنوبية: تراجع سهمي سامسونغ وSK hynix قبل آخر جلسة تداول في السنة",
+        "summary": "تراجع سهم سامسونغ للإلكترونيات بنسبة 2.21% وسهم SK hynix بنسبة 2.85% في تداولات ما قبل الافتتاح يوم 30 ديسمبر، إثر تراجع سهم Micron للمرّة السابعة على التوالي في وول ستريت. وتتوقّع مؤسسة TrendForce ارتفاع الأسعار التعاقدية لذاكرة DRAM بنسبة 3 إلى 8% في الربع الأول من 2027، مقابل 10 إلى 15% في الربع الرابع من 2026. ويثقل هذا التباطؤ المنتظر على مصنّعي الذاكرة."
+      },
+      "tr": {
+        "title": "Güney Kore: Samsung ve SK hynix yılın son seansı öncesinde geriledi",
+        "summary": "Samsung Electronics ve SK hynix, Micron’un Wall Street’teki yedinci üst üste düşüşünün ardından 30 Aralık’taki seans öncesi işlemlerde sırasıyla yüzde 2,21 ve yüzde 2,85 değer kaybetti. TrendForce, DRAM sözleşme fiyatlarının 2027’nin ilk çeyreğinde yüzde 3 ila 8 artmasını bekliyor; 2026’nın dördüncü çeyreğinde bu artış yüzde 10 ila 15’ti. Beklenen yavaşlama bellek üreticileri üzerinde baskı oluşturuyor."
+      }
+    }
+  ]
+}
