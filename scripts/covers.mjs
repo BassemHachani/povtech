@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '418 km': ['418 km', '418 كم', '418 km'], 'de lignes à 400 kV': ['of 400 kV lines', 'خطوط 400 كيلوفولت', '400 kV hat'],
+  '364 MDH': ['MAD 364M', '364 مليون درهم', '364 milyon dirhem'], 'hors taxes': ['excluding tax', 'دون الأداءات', 'vergiler hariç'],
+  '10 429 MW': ['10,429 MW', '10,429 ميغاواط', '10.429 MW'], 'absorbables en 2030': ['absorbable by 2030', 'قابلة للاستيعاب في 2030', '2030’da alınabilir'],
+  'Maroc · ONEE · décembre 2026': ['Morocco · ONEE · December 2026', 'المغرب · ONEE · ديسمبر 2026', 'Fas · ONEE · Aralık 2026'],
   '3 890 MDT': ['TND 3,890M', '3,890 مليون دينار', '3.890 milyon dinar'], 'de subventions pour la STEG': ['in subsidies for STEG', 'دعم للستاغ', 'STEG’e sübvansiyon'],
   '3 103 MDT': ['TND 3,103M', '3,103 مليون دينار', '3.103 milyon dinar'], 'pour les céréales': ['for cereals', 'للحبوب', 'tahıllar için'],
   'des dépenses de compensation à l’énergie': ['of compensation spending on energy', 'من نفقات الدعم للطاقة', 'sübvansiyon harcamalarının enerjiye'],
@@ -213,6 +217,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'maroc-418-km-lignes-400-kv-tiznit-tan-tan-renouvelables-sud': { t: 'diag',
+    photo: 'f:high-voltage-electric-transmission-tower-against-sky-sunrise_181624-22720', illus: true,
+    stats: [['418 km', 'de lignes à 400 kV'], ['364 MDH', 'hors taxes'], ['10 429 MW', 'absorbables en 2030']], source: 'Maroc · ONEE · décembre 2026' },
   'steg-3890-millions-dinars-subventions-2025-plus-que-les-cereales': { t: 'diag',
     photo: 'f:wide-angle-shot-many-electric-posts-dry-landscape-cloudy-sky_181624-12178', illus: true, logo: 'l:logos/steg.png',
     stats: [['3 890 MDT', 'de subventions pour la STEG'], ['3 103 MDT', 'pour les céréales'], ['62 %', 'des dépenses de compensation à l’énergie']], source: 'Tunisie · subventions 2025 · CGCDP' },
