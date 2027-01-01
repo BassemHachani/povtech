@@ -46,3 +46,7 @@ Une ligne par post programmé. L'agent lit ce fichier avant de poster pour ne ja
 | 2026-12-30 | steg-batteries-stockage-214-mw-421-mwh-sept-sites-juillet-2027 | Facebook | AR | 08:15 — NON publié : erreur Metricool « account limit » |
 | 2026-12-30 | steg-deficit-1200-mw-pointe-ete-2027-2028 | Facebook | FR | 08:11 — NON publié : erreur Metricool « account limit » |
 | 2026-12-30 | steg-deficit-1200-mw-pointe-ete-2027-2028 | Facebook | AR | 08:16 — NON publié : erreur Metricool « account limit » |
+| 2027-01-01 | steg-3890-millions-dinars-subventions-2025-plus-que-les-cereales | Facebook | FR | 08:10 — rattrapage (agent du matin) |
+| 2027-01-01 | steg-3890-millions-dinars-subventions-2025-plus-que-les-cereales | Facebook | AR | 08:15 — rattrapage (agent du matin) |
+| 2027-01-01 | maroc-418-km-lignes-400-kv-tiznit-tan-tan-renouvelables-sud | Facebook | FR | 08:10 — rattrapage (agent du matin) |
+| 2027-01-01 | maroc-418-km-lignes-400-kv-tiznit-tan-tan-renouvelables-sud | Facebook | AR | 08:15 — rattrapage (agent du matin) |

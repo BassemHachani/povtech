@@ -40,6 +40,10 @@ const TAGLINE = { fr: 'le point de vue technologique', en: 'the tech point of vi
 const CREDIT = { fr: ['Photo : Freepik', 'Photos : Freepik', 'Photos : Freepik, POV Tech'], en: ['Photo: Freepik', 'Photos: Freepik', 'Photos: Freepik, POV Tech'], ar: ['صورة Freepik', 'صور Freepik', 'صور Freepik و POV Tech'], tr: ['Fotoğraf: Freepik', 'Fotoğraflar: Freepik', 'Fotoğraflar: Freepik, POV Tech'] };
 // French text on covers → [English, Arabic, Turkish]. Names and figures that read the same in every language are left out.
 const COVER_I18N = {
+  '1,21 Md DT': ['TND 1.21bn', '1.21 مليار دينار', '1,21 milyar TND'], 'investis en 2026': ['invested in 2026', 'استثمارات 2026', '2026’da yatırım'],
+  '+10,1 %': ['+10.1%', '+10.1%', '+%10,1'], 'contre +4,9 % de revenus': ['vs +4.9% revenue', 'مقابل +4.9% مداخيل', 'ciroda +%4,9’a karşı'],
+  '−204 000': ['−204,000', 'خسارة 204 آلاف', '−204.000'],
+  'Tunisie · télécoms 2026 · INT': ['Tunisia · telecoms 2026 · INT', 'تونس · الاتصالات 2026 · الهيئة الوطنية للاتصالات', 'Tunus · telekom 2026 · INT'],
   '418 km': ['418 km', '418 كم', '418 km'], 'de lignes à 400 kV': ['of 400 kV lines', 'خطوط 400 كيلوفولت', '400 kV hat'],
   '364 MDH': ['MAD 364M', '364 مليون درهم', '364 milyon dirhem'], 'hors taxes': ['excluding tax', 'دون الأداءات', 'vergiler hariç'],
   '10 429 MW': ['10,429 MW', '10,429 ميغاواط', '10.429 MW'], 'absorbables en 2030': ['absorbable by 2030', 'قابلة للاستيعاب في 2030', '2030’da alınabilir'],
@@ -217,6 +221,9 @@ let CUR = 'fr';
 // ---------- the covers: one entry per article ----------
 // f: = Freepik photo (slug of img.magnific.com/free-photo/<slug>.jpg), l: = file in src/assets/uploads
 const COVERS = {
+  'telecoms-tunisie-2026-investissements-1-21-milliard-adsl-moins-204000': { t: 'diag',
+    photo: 'f:red-white-tower-communications-with-lot-different-antennas-blue-sky-clouds_1127-3496', illus: true,
+    stats: [['1,21 Md DT', 'investis en 2026'], ['+10,1 %', 'contre +4,9 % de revenus'], ['−204 000', 'abonnés ADSL en un an']], source: 'Tunisie · télécoms 2026 · INT' },
   'maroc-418-km-lignes-400-kv-tiznit-tan-tan-renouvelables-sud': { t: 'diag',
     photo: 'f:high-voltage-electric-transmission-tower-against-sky-sunrise_181624-22720', illus: true,
     stats: [['418 km', 'de lignes à 400 kV'], ['364 MDH', 'hors taxes'], ['10 429 MW', 'absorbables en 2030']], source: 'Maroc · ONEE · décembre 2026' },
